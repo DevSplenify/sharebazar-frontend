@@ -8,43 +8,72 @@ const watchlistData = [
     { name: "BOP", icon: <BOPIcon />, ldcp: "6.39", open: "6.39", high: "6.39", current: "6.39", volume: "+10.15%" },
     { name: "HASCOL", icon: <HASCOLIcon />, ldcp: "6.39", open: "6.39", high: "6.39", current: "6.39", volume: "+10.15%" },
     { name: "PRL", icon: <PRLIcon />, ldcp: "6.39", open: "6.39", high: "6.39", current: "6.39", volume: "+10.15%" },
+    { name: "HASCOL", icon: <HASCOLIcon />, ldcp: "6.39", open: "6.39", high: "6.39", current: "6.39", volume: "+10.15%" },
+    { name: "HASCOL", icon: <HASCOLIcon />, ldcp: "6.39", open: "6.39", high: "6.39", current: "6.39", volume: "+10.15%" },
+    { name: "HASCOL", icon: <HASCOLIcon />, ldcp: "6.39", open: "6.39", high: "6.39", current: "6.39", volume: "+10.15%" },
 ];
 
 export default function WatchList() {
     return (
         <div className="w-full h-full bg-white border border-gray-200 rounded-lg flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="px-4 sm:px-6 py-4 flex items-center justify-between  shrink-0">
+            <div className="px-4 sm:px-4 py-4 flex items-center justify-between shrink-0">
                 <h3 className="text-lg sm:text-xl font-bold text-gray-900">Watchlist</h3>
-                <button className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm text-[#010409] hover:bg-gray-100 transition-colors flex items-center gap-2">
+                <button className="px-3 py-2 border border-gray-200 rounded-full text-sm text-[#010409] hover:bg-gray-100 transition-colors flex items-center gap-2">
                     <span>Watchlist name</span>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16.6004 7.45801L11.1671 12.8913C10.5254 13.533 9.47539 13.533 8.83372 12.8913L3.40039 7.45801" stroke="#010409" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16.6004 7.45801L11.1671 12.8913C10.5254 13.533 9.47539 13.533 8.83372 12.8913L3.40039 7.45801" stroke="#010409" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-
                 </button>
             </div>
 
             {/* Table */}
-            <div className="flex-1 overflow-x-auto px-2">
-                <table className="w-full">
+            <div className="flex-1 overflow-x-auto custom-scrollbar pb-2 overflow-y-auto px-2 min-h-0" style={{ maxHeight: 'calc(6 * 3.5rem + 4rem)' }}>
+                <table className="w-full" style={{ borderCollapse: 'separate', borderSpacing: 0 }}>
                     {/* Table Header */}
-                    <thead className="  border-t-2 border-b-2 border-gray-200">
+                    <thead className="sticky top-0 z-10">
                         <tr>
-                            <th className="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-medium text-[#8E95A6]">
+                            <th 
+                                className="px-4 sm:px-6 py-4 text-left text-xs sm:text-sm font-medium text-[#8E95A6] bg-white"
+                                style={{ boxShadow: 'inset 0 2px 0 #e5e7eb, inset 0 -2px 0 #e5e7eb' }}
+                            >
                                 <div className="flex items-center gap-2">
                                     <span>Stock Name</span>
                                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M4.81039 6.75H13.1894C13.3377 6.75003 13.4827 6.79404 13.606 6.87645C13.7293 6.95886 13.8254 7.07598 13.8821 7.21301C13.9389 7.35003 13.9538 7.50081 13.9248 7.64627C13.8959 7.79174 13.8245 7.92536 13.7196 8.03025L9.53014 12.2197C9.38949 12.3603 9.19876 12.4393 8.99989 12.4393C8.80101 12.4393 8.61028 12.3603 8.46964 12.2197L4.28014 8.03025C4.17528 7.92536 4.10388 7.79174 4.07495 7.64627C4.04602 7.50081 4.06088 7.35003 4.11763 7.21301C4.17438 7.07598 4.27049 6.95886 4.39379 6.87645C4.5171 6.79404 4.66207 6.75003 4.81039 6.75Z" fill="#8E95A6" />
                                     </svg>
-
                                 </div>
                             </th>
-                            <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6]">LDCP</th>
-                            <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6]">OPEN</th>
-                            <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6]">HIGH</th>
-                            <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6]">Current</th>
-                            <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6]">Volume</th>
+                            <th 
+                                className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6] bg-white"
+                                style={{ boxShadow: 'inset 0 2px 0 #e5e7eb, inset 0 -2px 0 #e5e7eb' }}
+                            >
+                                LDCP
+                            </th>
+                            <th 
+                                className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6] bg-white"
+                                style={{ boxShadow: 'inset 0 2px 0 #e5e7eb, inset 0 -2px 0 #e5e7eb' }}
+                            >
+                                OPEN
+                            </th>
+                            <th 
+                                className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6] bg-white"
+                                style={{ boxShadow: 'inset 0 2px 0 #e5e7eb, inset 0 -2px 0 #e5e7eb' }}
+                            >
+                                HIGH
+                            </th>
+                            <th 
+                                className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6] bg-white"
+                                style={{ boxShadow: 'inset 0 2px 0 #e5e7eb, inset 0 -2px 0 #e5e7eb' }}
+                            >
+                                Current
+                            </th>
+                            <th 
+                                className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-medium text-[#8E95A6] bg-white"
+                                style={{ boxShadow: 'inset 0 2px 0 #e5e7eb, inset 0 -2px 0 #e5e7eb' }}
+                            >
+                                Volume
+                            </th>
                         </tr>
                     </thead>
 
@@ -80,4 +109,3 @@ export default function WatchList() {
         </div>
     );
 }
-

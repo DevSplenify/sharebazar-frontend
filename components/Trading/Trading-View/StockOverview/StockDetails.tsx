@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -23,6 +24,8 @@ ChartJS.register(
 );
 
 interface StockDetailsProps {
+  buttonTitle?: string;
+  buttonNavigateTo?: string;
   stock?: {
     id: string;
     name: string;
@@ -33,7 +36,12 @@ interface StockDetailsProps {
   };
 }
 
-export default function StockDetails({ stock }: StockDetailsProps) {
+export default function StockDetails({ 
+  stock,
+  buttonTitle = "View Stock Details",
+  buttonNavigateTo = "/dashboard/view-stock-details"
+}: StockDetailsProps) {
+  const router = useRouter();
   const chartRef = useRef<ChartJS<"line">>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedTab, setSelectedTab] = useState<"Price" | "Market Cap">("Price");
@@ -326,8 +334,11 @@ export default function StockDetails({ stock }: StockDetailsProps) {
 
       {/* View Stock Details Button */}
       <div className="px-3 sm:px-4 md:px-6 py-4 sm:py-4 border-t border-gray-200">
-        <button className="w-full bg-primary text-white px-4 py-3 rounded-full flex items-center justify-center gap-2 text-sm font-medium hover:bg-purple-700">
-          View Stock Details
+        <button 
+          onClick={() => router.push(buttonNavigateTo)}
+          className="w-full bg-primary text-white px-4 py-3 rounded-full flex items-center justify-center gap-2 text-sm font-medium hover:bg-purple-700 cursor-pointer"
+        >
+          {buttonTitle}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14.4305 18.8201C14.6205 18.8201 14.8105 18.7501 14.9605 18.6001L21.0305 12.5301C21.3205 12.2401 21.3205 11.7601 21.0305 11.4701L14.9605 5.40012C14.6705 5.11012 14.1905 5.11012 13.9005 5.40012C13.6105 5.69012 13.6105 6.17012 13.9005 6.46012L19.4405 12.0001L13.9005 17.5401C13.6105 17.8301 13.6105 18.3101 13.9005 18.6001C14.0405 18.7501 14.2405 18.8201 14.4305 18.8201Z" fill="white" />
             <path d="M3.50008 12.75H20.3301C20.7401 12.75 21.0801 12.41 21.0801 12C21.0801 11.59 20.7401 11.25 20.3301 11.25H3.50008C3.09008 11.25 2.75008 11.59 2.75008 12C2.75008 12.41 3.09008 12.75 3.50008 12.75Z" fill="white" />

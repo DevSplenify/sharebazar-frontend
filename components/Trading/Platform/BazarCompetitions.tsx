@@ -3,7 +3,7 @@
 import React from "react";
 import { PodcastSvg } from "../../Svgs/Platform/PlatformSvg";
 import PodcastCard from "../../Bazar-Podcasts/PodcastCard";
-import CountdownTimer from "./CountdownTimer";
+import CountdownTimer from "../Platform/CountdownTimer";
 
 
 

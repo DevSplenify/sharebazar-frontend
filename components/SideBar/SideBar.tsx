@@ -135,7 +135,7 @@ const iconButtons = [
   { id: "ai-chat", icon: AIIcon, href: "/ai-chat" },
   { id: "bazar-podcasts", icon: SettingsIcon, href: "/bazar-podcasts" },
   { id: "trading", icon: DashboardIcon, href: "/trading/platform" },
-  { id: "portfolio", icon: PortfolioIcon, href: "/portfolio" },
+  { id: "portfolio", icon: PortfolioIcon, href: "/dashboard" },
   { id: "users", icon: UsersIcon, href: "/users" },
   { id: "notifications", icon: NotificationIcon, href: "/notifications" },
   { id: "charts", icon: ChartIcon, href: "/charts" },

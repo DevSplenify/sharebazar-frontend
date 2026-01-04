@@ -162,10 +162,10 @@ const menuItems: MenuItem[] = [
       { label: "Platform", href: "/trading/platform" },
       { label: "Trading", href: "/trading/trading-view" },
       { label: "Bots", href: "/trading/bots" },
-      { label: "Copy Trading", href: "/trading/copy" },
+      { label: "Copy Trading", href: "/trading/copy-trading" },
     ]
   },
-  { id: "bazaar", label: "Bazaar", icon: PortfolioIcon, href: "/bazaar" },
+  { id: "bazaar", label: "Bazaar", icon: PortfolioIcon, href: "/dashboard" },
   { id: "competitions", label: "Competitions", icon: UsersIcon, href: "/competitions" },
   {
     id: "announcements",
@@ -212,6 +212,9 @@ export default function ExpandedSideBar() {
     if (href === "/trading") {
       return pathname.startsWith("/trading/");
     }
+    if (href === "/dashboard") {
+      return pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+    }
     return pathname === href || pathname.startsWith(href + "/");
   };
 
@@ -251,7 +254,7 @@ export default function ExpandedSideBar() {
                 }`}
             >
               {/* All icons in expanded sidebar use primary color */}
-              <item.icon color="primary" />
+              <item.icon color="primary" active={isActive(item.href)} />
               <span className={`text-sm font-medium ${isActive(item.href) ? "text-gray-900 font-semibold" : "text-gray-700"}`}>
                 {item.label}
               </span>

@@ -35,7 +35,7 @@ export const SettingsIcon = ({ active = false, color }: { active?: boolean; colo
 };
 
 export const DashboardIcon = ({ active = false, color }: { active?: boolean; color?: IconColor }) => {
-  const fillColor = color ? getColor(color) : (active ? "#FFFFFF" : "#010409");
+  const fillColor = active ? "#FFFFFF" : (color ? getColor(color) : "#010409");
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M5.25 11.0174C4.9425 11.0174 4.6875 10.7624 4.6875 10.4549V8.04736C4.6875 7.73986 4.9425 7.48486 5.25 7.48486C5.5575 7.48486 5.8125 7.73986 5.8125 8.04736V10.4549C5.8125 10.7699 5.5575 11.0174 5.25 11.0174Z" fill={fillColor}/>

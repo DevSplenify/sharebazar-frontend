@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import BotCard from "./BotCard";
 import DeployedBotCard from "./DeployedBotCard";
 import Activity from "./Activity";
+import AddNewBotModal from "./AddNewBotModal";
 import { botCardsData } from "./botCardsData";
 import {
   AggressiveBotCardSvgBackground,
@@ -43,6 +44,7 @@ const deployedBotsData = [
 
 export default function BotsPage() {
   const [activeTab, setActiveTab] = useState<"bot-lab" | "deployed">("bot-lab");
+  const [isAddNewBotModalOpen, setIsAddNewBotModalOpen] = useState(false);
 
   return (
     <div className="w-full h-full flex flex-col">
@@ -50,7 +52,10 @@ export default function BotsPage() {
       <div className="px-4 py-4 shrink-0 flex items-center justify-between">
         <h1 className="text-lg font-bold text-gray-900">Bots</h1>
         {activeTab === "deployed" && (
-          <button className="bg-[#8025EC] text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-[#6b1fc4] transition-colors">
+          <button
+            onClick={() => setIsAddNewBotModalOpen(true)}
+            className="bg-[#8025EC] text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-[#6b1fc4] transition-colors cursor-pointer"
+          >
             Add New Bot
           </button>
         )}
@@ -130,6 +135,12 @@ export default function BotsPage() {
           </>
         )}
       </div>
+
+      {/* Add New Bot Modal */}
+      <AddNewBotModal
+        isOpen={isAddNewBotModalOpen}
+        onClose={() => setIsAddNewBotModalOpen(false)}
+      />
     </div>
   );
 }

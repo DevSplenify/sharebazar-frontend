@@ -9,16 +9,29 @@ interface StockItem {
 }
 
 interface StockTickerMarqueeProps {
-  stocks: StockItem[];
   speed?: number;
   pauseOnHover?: boolean;
 }
 
+// Internal stock data
+const defaultStocks: StockItem[] = [
+  { symbol: "BNL", price: 1.29, change: 10.03 },
+  { symbol: "KOSM", price: 0.47, change: 6.90 },
+  { symbol: "PTC", price: 2.06, change: 4.57 },
+  { symbol: "KEL", price: 0.16, change: 2.95 },
+  { symbol: "FNEL", price: 0.65, change: 3.10 },
+  { symbol: "SEARL", price: 3.32, change: 3.13 },
+  { symbol: "WTL", price: 0.00, change: 0.54 },
+  { symbol: "TELE", price: -0.03, change: -0.25 },
+  { symbol: "PIAHCLA", price: 0.85, change: 1.97 },
+  { symbol: "CNERGY", price: 0.13, change: 1.65 },
+];
+
 export default function StockTickerMarquee({
-  stocks,
   speed = 30,
   pauseOnHover = true,
 }: StockTickerMarqueeProps) {
+  const stocks = defaultStocks;
   const formatChange = (change: number) => {
     const prefix = change >= 0 ? "▲" : "▼";
     return `${prefix}${Math.abs(change).toFixed(2)}%`;
