@@ -37,13 +37,13 @@ export default function StockTickerMarquee({
     return `${prefix}${Math.abs(change).toFixed(2)}%`;
   };
 
-  // Duplicate for seamless loop
-  const duplicatedStocks = [...stocks, ...stocks];
+  // Duplicate multiple times for seamless loop on all screen sizes
+  const duplicatedStocks = [...stocks, ...stocks, ...stocks, ...stocks];
 
   return (
     <div className="w-full overflow-hidden bg-[#f2e9fd] rounded-sm">
       <div
-        className={`flex whitespace-nowrap py-2.5 px-4 ${pauseOnHover ? "hover:[animation-play-state:paused]" : ""}`}
+        className={`flex whitespace-nowrap py-2.5 px-4 will-change-transform ${pauseOnHover ? "hover:[animation-play-state:paused]" : ""}`}
         style={{
           animation: `marquee ${speed}s linear infinite`,
         }}
@@ -51,7 +51,7 @@ export default function StockTickerMarquee({
         {duplicatedStocks.map((stock, index) => (
           <div
             key={`${stock.symbol}-${index}`}
-            className="inline-flex items-center gap-1 mr-4"
+            className="inline-flex items-center gap-1 mr-4 shrink-0"
           >
             {/* Stock Symbol */}
             <span className="text-xs font-medium text-[#80868B]">
@@ -81,7 +81,7 @@ export default function StockTickerMarquee({
             transform: translateX(0);
           }
           100% {
-            transform: translateX(-50%);
+            transform: translateX(-25%);
           }
         }
       `}</style>
