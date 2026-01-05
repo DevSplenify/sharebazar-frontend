@@ -5,7 +5,10 @@ import AdvancedTradingViewChart from "./SuperChart";
 import ChartToolbar from "./ChartToolbar";
 import ChartSidebar from "./ChartSidebar";
 import OrderPanel from "./OrderPanel";
-
+import ChartBottomBar from "./ChartBottomBar";
+import AccountStatsData from "./AccountStatsData";
+import TradingTabs from "./TradingTabs";
+import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
 // Back Arrow Icon
 const BackArrowIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -78,6 +81,7 @@ function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
 
             {/* Main Content Area */}
             {activeTab === "super-chart" && (
+                <>
                 <div className="flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 min-h-[600px]">
                     {/* Chart Section - Full width on mobile, 60% on desktop */}
                     <div className="flex-1 lg:flex-6 min-w-0 flex flex-col min-h-[400px] lg:min-h-[600px] overflow-visible">
@@ -105,9 +109,15 @@ function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
                             </div>
                             
                             {/* Chart Content - Full remaining space */}
-                            <div className="flex-1 relative min-h-[400px] lg:min-h-[600px] overflow-visible pb-2">
-                                <AdvancedTradingViewChart symbol={symbol} theme="Light" />
+                            <div className="flex-1 relative min-h-[400px] lg:min-h-[600px] overflow-hidden flex flex-col">
+                                <div className="flex-1 min-h-0">
+                                    <AdvancedTradingViewChart symbol={symbol} theme="Light" />
+                                </div>
+                                <div className="shrink-0">
+                                    <ChartBottomBar />
+                                </div>
                             </div>
+                            
                         </div>
                     </div>
 
@@ -124,13 +134,19 @@ function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
                         </div>
                     </div>
                 </div>
+                <div className="w-full mt-4 relative z-10">
+                    <AccountStatsData />
+                </div>
+                <div className="w-full mt-4 relative z-10">
+                    <TradingTabs />
+                </div>
+                </>
+                
             )}
 
             {activeTab === "bazaar-ai" && (
-                <div className="flex-1 min-h-[600px] flex items-center justify-center text-gray-500">
-                    <div className="text-center">
-                        <p className="mt-2">Bazaar AI Chatbot Coming Soon</p>
-                    </div>
+                <div className="flex-1 min-h-[600px]">
+                    <BazaarAIChatWrapper hideSidebar={true} />
                 </div>
             )}
         </div>

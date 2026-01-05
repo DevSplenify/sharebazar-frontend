@@ -165,7 +165,20 @@ const menuItems: MenuItem[] = [
       { label: "Copy Trading", href: "/trading/copy-trading" },
     ]
   },
-  { id: "bazaar", label: "Bazaar", icon: PortfolioIcon, href: "/dashboard" },
+  {
+    id: "bazaar",
+    label: "Bazaar",
+    icon: PortfolioIcon,
+    href: "/dashboard",
+    submenu: [
+      { label: "Gainers and Decliners", href: "/dashboard/gainers-and-decliners" },
+      { label: "Watchlist", href: "/dashboard/watch-list" },
+      { label: "Sectors", href: "/dashboard/sectors" },
+      { label: "Bazaar Map", href: "/dashboard/bazar-map" },
+      { label: "Bazaar Screener", href: "/dashboard/screener" },
+      { label: "Historical Data", href: "/dashboard/historical-data" },
+    ]
+  },
   { id: "competitions", label: "Competitions", icon: UsersIcon, href: "/competitions" },
   {
     id: "announcements",
@@ -193,10 +206,14 @@ export default function ExpandedSideBar() {
 
   // Auto-expand trading if on trading routes
   const isTradingRoute = pathname.startsWith("/trading/");
+  const isDashboardRoute = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   const [expandedItems, setExpandedItems] = useState<string[]>(() => {
     const initial = ["announcements"];
     if (isTradingRoute) {
       initial.push("trading");
+    }
+    if (isDashboardRoute) {
+      initial.push("bazaar");
     }
     return initial;
   });
@@ -205,6 +222,9 @@ export default function ExpandedSideBar() {
   useEffect(() => {
     if (isTradingRoute && !expandedItems.includes("trading")) {
       setExpandedItems(prev => [...prev, "trading"]);
+    }
+    if (isDashboardRoute && !expandedItems.includes("bazaar")) {
+      setExpandedItems(prev => [...prev, "bazaar"]);
     }
   }, [pathname]);
 
@@ -239,13 +259,17 @@ export default function ExpandedSideBar() {
         {menuItems.map((item) => (
           <div key={item.id}>
             <Link
-              href={item.submenu ? item.submenu[0].href : item.href}
+              href={item.submenu ? (item.id === "bazaar" ? item.href : item.submenu[0].href) : item.href}
               onClick={(e) => {
                 if (item.submenu) {
                   e.preventDefault();
                   toggleExpand(item.id);
-                  // Navigate to first submenu item (Platform for trading)
-                  router.push(item.submenu[0].href);
+                  // For Bazaar, navigate to /dashboard, for others navigate to first submenu item
+                  if (item.id === "bazaar") {
+                    router.push(item.href);
+                  } else {
+                    router.push(item.submenu[0].href);
+                  }
                 }
               }}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors mb-1 ${isActive(item.href)

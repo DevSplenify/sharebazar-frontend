@@ -15,9 +15,10 @@ interface ActionMenuProps {
   isOpen: boolean;
   onClose: () => void;
   position: { top: number; left: number };
+  onAddToWatchlist?: () => void;
 }
 
-export default function ActionMenu({ isOpen, onClose, position }: ActionMenuProps) {
+export default function ActionMenu({ isOpen, onClose, position, onAddToWatchlist }: ActionMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const [maxHeight, setMaxHeight] = useState<number>(300);
 
@@ -45,9 +46,17 @@ export default function ActionMenu({ isOpen, onClose, position }: ActionMenuProp
   if (!isOpen) return null;
 
   const menuItems = [
-    { label: "Add to Watchlist", icon: <RightArrowIcon />, isPurple: false },
-    { label: "View on supermap", icon: <RightArrowIcon />, isPurple: false },
-    { label: "Ask Bazaar AI", icon: <RightArrowIcon />, isPurple: true },
+    { 
+      label: "Add to Watchlist", 
+      icon: <RightArrowIcon />, 
+      isPurple: false,
+      onClick: () => {
+        onClose();
+        onAddToWatchlist?.();
+      }
+    },
+    { label: "View on supermap", icon: <RightArrowIcon />, isPurple: false, onClick: onClose },
+    { label: "Ask Bazaar AI", icon: <RightArrowIcon />, isPurple: true, onClick: onClose },
   ];
 
   return (
@@ -64,7 +73,7 @@ export default function ActionMenu({ isOpen, onClose, position }: ActionMenuProp
         <div key={index}>
           <button
             className="w-full flex items-center justify-between px-4 py-3 text-left text-sm hover:bg-gray-50 transition-colors cursor-pointer"
-            onClick={onClose}
+            onClick={item.onClick}
           >
             <span className={item.isPurple ? "text-primary font-medium text-xs" : "text-gray-900 text-xs"}>
               {item.label}

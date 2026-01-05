@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import StockDetailsContent from "@components/DashBoard/ViewStockDetails/Tabs/StockDetailsContent/MainComponent";
+import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
 
 // Back Arrow Icon
 const BackArrowIcon = () => (
@@ -88,9 +89,8 @@ export default function ViewStockDetailsHome() {
         )}
 
         {activeTab === "bazaar-ai" && (
-          <div className="p-4 sm:px-6">
-            {/* Bazaar AI Chatbot Content will go here */}
-            <p className="text-gray-500">Bazaar AI Chatbot content</p>
+          <div className="flex-1 min-h-[600px]">
+            <BazaarAIChatWrapper hideSidebar={true} />
           </div>
         )}
       </div>

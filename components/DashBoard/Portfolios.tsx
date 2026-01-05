@@ -130,7 +130,7 @@ export default function Portfolios() {
         <div className="w-full h-full border border-gray-200 rounded-lg ">
             {/* Header */}
             <div className="px-4 sm:px-4 py-4 flex items-center justify-between  shrink-0">
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900">Watchlist</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900">Portfolios</h3>
                 <button className="px-3 py-2  border border-gray-200 rounded-full text-sm text-[#010409] hover:bg-gray-100 transition-colors flex items-center gap-2">
                     <span>All</span>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

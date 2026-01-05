@@ -266,6 +266,48 @@ export default function OrderPanel({ symbol = "CNERGY" }: OrderPanelProps) {
                                 label="Fill take profit outside RTH"
                             />
                         </div>
+
+                        {/* Order Info Section */}
+                        <div className="pt-5 border-t border-gray-200 mt-12">
+                            {/* Header */}
+                            <h3 className="text-sm font-bold text-gray-900 mb-4">Order Info</h3>
+                            
+                            {/* Order Details */}
+                            <div className="space-y-3 mb-5">
+                                {/* Leverage */}
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-500">Leverage</span>
+                                    <span className="text-sm font-medium text-gray-900">1:1</span>
+                                </div>
+                                
+                                {/* Tick Value */}
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-500">Tick Value</span>
+                                    <span className="text-sm font-medium text-gray-900">0.007 USD</span>
+                                </div>
+                                
+                                {/* Trade Value */}
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-500">Trade Value</span>
+                                    <span className="text-sm font-medium text-gray-900">0.003 USD</span>
+                                </div>
+                            </div>
+                            
+                            {/* Action Buttons */}
+                            <div className="space-y-3">
+                                {/* Buy Button */}
+                                <button className="w-full bg-primary hover:bg-[#7020D4] transition-colors rounded-full py-3 px-8 flex items-center justify-between text-white ">
+                                    <span className="text-sm">Buy</span>
+                                    <span className="text-sm">1 CNE | MKT</span>
+                                </button>
+                                
+                                {/* Sell Button */}
+                                <button className="w-full  bg-[#FF3B30] hover:bg-red-600 transition-colors rounded-full py-3 px-8 flex items-center justify-between text-white ">
+                                    <span className="text-sm">Sell</span>
+                                    <span className="text-sm">1 CNE | MKT</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 )}
 

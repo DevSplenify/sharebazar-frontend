@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { CNERGYIcon, BOPIcon, HASCOLIcon, PRLIcon, PAELIcon } from "@components/Svgs/StockName/StockName";
 import ActionMenu from "./ActionMenu";
+import AddToWatchlistModal from "./AddToWatchlistModal";
 
 // Live Market Icon (Red square with white graph)
 const LiveMarketIcon = () => (
@@ -74,6 +75,8 @@ export default function LiveMarketTable() {
     const [openMenuId, setOpenMenuId] = useState<number | null>(null);
     const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
     const [mounted, setMounted] = useState(false);
+    const [isWatchlistModalOpen, setIsWatchlistModalOpen] = useState(false);
+    const [selectedStockForWatchlist, setSelectedStockForWatchlist] = useState<string>("");
     const buttonRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
     const tableContainerRef = useRef<HTMLDivElement>(null);
 
@@ -176,6 +179,12 @@ export default function LiveMarketTable() {
 
     const handleCloseMenu = () => {
         setOpenMenuId(null);
+    };
+
+    const handleAddToWatchlist = (stockIndex: number) => {
+        const stock = stockData[stockIndex];
+        setSelectedStockForWatchlist(stock.name);
+        setIsWatchlistModalOpen(true);
     };
 
     return (
@@ -298,9 +307,20 @@ export default function LiveMarketTable() {
                     isOpen={true}
                     onClose={handleCloseMenu}
                     position={menuPosition}
+                    onAddToWatchlist={() => handleAddToWatchlist(openMenuId)}
                 />,
                 document.body
             )}
+
+            {/* Add to Watchlist Modal */}
+            <AddToWatchlistModal
+                isOpen={isWatchlistModalOpen}
+                onClose={() => {
+                    setIsWatchlistModalOpen(false);
+                    setSelectedStockForWatchlist("");
+                }}
+                stockName={selectedStockForWatchlist}
+            />
         </div>
     );
 }
