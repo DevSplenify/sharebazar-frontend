@@ -175,7 +175,7 @@ const menuItems: MenuItem[] = [
       { label: "Watchlist", href: "/dashboard/watch-list" },
       { label: "Sectors", href: "/dashboard/sectors" },
       { label: "Bazaar Map", href: "/dashboard/bazar-map" },
-      { label: "Bazaar Screener", href: "/dashboard/screener" },
+      { label: "Bazaar Screener", href: "/dashboard/bazar-screeners" },
       { label: "Historical Data", href: "/dashboard/historical-data" },
     ]
   },

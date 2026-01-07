@@ -1,13 +1,16 @@
 import React from 'react'
 import BazarMapHeader from './BazarMapHeader'
 import HeatMap from '../HeatMap'
+import FloatingAIButton from './FloatingAIButton'
+
 function Home() {
   return (
-    <div>
+    <div className="relative">
         <BazarMapHeader />
-        <div className="w-full h-[600px] mt-4 py-4 ">
+        <div className="w-full h-screen mt-4  ">
             <HeatMap />
         </div>
+        <FloatingAIButton />
     </div>
   )
 }

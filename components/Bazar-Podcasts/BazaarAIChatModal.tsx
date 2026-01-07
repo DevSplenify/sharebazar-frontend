@@ -85,14 +85,14 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
     }, 1500);
   };
 
-  // For inline mode, render even without podcast. For modal mode, require podcast.
-  if (!inline && (!isOpen || !podcast)) return null;
+  // For inline mode, render even without podcast. For modal mode, allow null podcast for empty state.
+  if (!inline && !isOpen) return null;
   if (inline && !isOpen) return null;
 
   // Container classes: inline vs fixed modal
   const containerClasses = inline
-    ? "w-full h-full bg-white rounded-xl flex flex-col  border border-gray-200 overflow-hidden font-sans"
-    : "fixed bottom-6 right-6 z-50 bg-white rounded-3xl w-full max-w-[400px] h-[550px] flex flex-col shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-10 duration-300 font-sans";
+    ? "w-full h-full bg-white rounded-lg flex flex-col  border border-gray-200 overflow-hidden font-sans"
+    : "fixed bottom-24 right-6 z-[60] bg-white rounded-lg w-full max-w-[400px] h-[550px] flex flex-col shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-10 duration-300 font-sans";
 
   return (
     <div className={containerClasses}>
@@ -121,13 +121,13 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
       <div
         ref={scrollRef}
         className={`flex-1 overflow-y-auto ${
-          inline && messages.length === 0
+          messages.length === 0 && !podcast
             ? "bg-white p-6 flex flex-col items-center justify-center gap-4"
             : "bg-[#f8f9fa] p-4 flex flex-col gap-6"
         } custom-scrollbar`}
       >
-        {/* Initial greeting for inline mode when no messages */}
-        {inline && messages.length === 0 && !podcast && (
+        {/* Initial greeting when no messages */}
+        {messages.length === 0 && !podcast && (
           <>
             <div className="w-24 h-24 flex items-center justify-center">
               <SphereIcon width={96} height={96} />

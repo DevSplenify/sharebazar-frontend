@@ -47,6 +47,8 @@ export default function AddNewWatchlistModal({ isOpen, onClose }: AddNewWatchlis
                 ? prev.filter((v) => v !== value)
                 : [...prev, value]
         );
+        // Close dropdown after selection so user can see the chips
+        setIsDropdownOpen(false);
     };
 
     const handleRemoveStock = (value: string) => {
