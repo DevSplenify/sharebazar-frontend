@@ -18,7 +18,11 @@ interface CompanyProfileData {
     website: string;
 }
 
-export default function CompanyProfile() {
+interface CompanyProfileProps {
+    title?: string;
+}
+
+export default function CompanyProfile({ title = "Company Profile" }: CompanyProfileProps) {
     const companyData: CompanyProfileData = {
         keyPeople: [
             {
@@ -47,11 +51,11 @@ export default function CompanyProfile() {
     return (
         <div className="w-full bg-white rounded-lg p-6 border border-gray-200">
             {/* Company Profile Header */}
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">Company Profile</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-6">{title}</h3>
 
             {/* Key People Section */}
             <div className="mb-8">
-                <h4 className="text-lg font-normal text-gray-400 mb-4">Key People</h4>
+                <h4 className="text-lg font-normal text-[#5F6368] mb-4">Key People</h4>
                 <div className="space-y-5">
                     {companyData.keyPeople.map((person, index) => (
                         <div key={index} className="flex items-center w-full">
@@ -86,7 +90,7 @@ export default function CompanyProfile() {
 
             {/* Business Description Section */}
             <div className="mb-8">
-                <h4 className="text-lg font-normal text-gray-400 mb-3">Business Description</h4>
+                <h4 className="text-lg font-normal text-[#5F6368] mb-3">Business Description</h4>
                 <p className="text-base text-gray-900 leading-relaxed">{companyData.businessDescription}</p>
             </div>
 
@@ -94,11 +98,11 @@ export default function CompanyProfile() {
             {/* REGISTRAR and Address Row */}
             <div className="grid grid-cols-2 gap-8 mb-8">
                 <div>
-                    <h4 className="text-lg font-normal text-gray-400 mb-3">REGISTRAR</h4>
+                    <h4 className="text-lg font-normal text-[#5F6368] mb-3">REGISTRAR</h4>
                     <p className="text-base text-gray-900">{companyData.registrar}</p>
                 </div>
                 <div className="border-l border-gray-200 pl-8">
-                    <h4 className="text-lg font-normal text-gray-400 mb-3">Address</h4>
+                    <h4 className="text-lg font-normal text-[#5F6368] mb-3">Address</h4>
                     <p className="text-base text-gray-900">{companyData.address}</p>
                 </div>
             </div>
@@ -106,11 +110,11 @@ export default function CompanyProfile() {
             {/* Auditor and Website Row */}
             <div className="grid grid-cols-2 gap-8">
                 <div>
-                    <h4 className="text-lg font-normal text-gray-400 mb-3">Auditor</h4>
+                    <h4 className="text-lg font-normal text-[#5F6368] mb-3">Auditor</h4>
                     <p className="text-base text-gray-900">{companyData.auditor}</p>
                 </div>
                 <div className="border-l border-gray-200 pl-8">
-                    <h4 className="text-lg font-normal text-gray-400 mb-3">Website</h4>
+                    <h4 className="text-lg font-normal text-[#5F6368] mb-3">Website</h4>
                     <a
                         href={`https://${companyData.website}`}
                         target="_blank"
