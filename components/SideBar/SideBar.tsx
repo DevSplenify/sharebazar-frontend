@@ -140,9 +140,9 @@ const iconButtons = [
   { id: "notifications", icon: NotificationIcon, href: "/bazar-announcements" },
   { id: "charts", icon: ChartIcon, href: "/bazar-charts" },
   { id: "crypto", icon: CryptoIcon, href: "/bazar-research" },
-  { id: "news", icon: NewsIcon, href: "/news" },
-  { id: "alerts", icon: AlertIcon, href: "/alerts" },
-  { id: "info", icon: InfoIcon, href: "/info" },
+  { id: "news", icon: NewsIcon, href: "/bazar-news" },
+  { id: "alerts", icon: AlertIcon, href: "/bazar-baatcheet" },
+  { id: "info", icon: InfoIcon, href: "/help-support" },
 ];
 
 export default function SideBar() {

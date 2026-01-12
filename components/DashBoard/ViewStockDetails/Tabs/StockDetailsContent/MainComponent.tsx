@@ -3,8 +3,7 @@
 import React, { useState } from 'react';
 import { CNERGYIcon } from "@components/Svgs/StockName/StockName";
 import StockDetails from "@components/Trading/Trading-View/StockOverview/StockDetails";
-import RelatedTopics from "./RelatedTopics";
-import InnovateTechSection from "./InnovateTechSection";
+import RelatedTopicsColumn from "./RelatedTopicsColumn";
 import CompanyProfile from "./CompanyProfile";
 import EquityProfile from "./EquityProfile";
 import Financials from "./Financials";
@@ -139,18 +138,7 @@ function StockDetailsContent() {
           </div>
 
           {/* Right Column - Related Topics (4 columns) */}
-          <div className="lg:col-span-4 flex flex-col">
-            {/* Related Topics Heading - Right Column */}
-            <div className="py-4 flex items-center h-[52px] shrink-0">
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900">Related Topics</h3>
-            </div>
-
-            {/* Related Topics Cards */}
-            <div className="w-full space-y-4">
-              <RelatedTopics />
-              <InnovateTechSection />
-            </div>
-          </div>
+          <RelatedTopicsColumn />
         </div>
       </div>
     </div>

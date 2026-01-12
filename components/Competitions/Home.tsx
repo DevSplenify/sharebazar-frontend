@@ -47,11 +47,11 @@ function CompetitionsHome() {
     return (
         <div className="w-full min-h-full flex flex-col px-4 pb-6 bg-white overflow-auto">
         {/* Header Section */}
-        <div className="w-full py-6 shrink-0">
-            <h1 className="text-md sm:text-lg font-bold text-gray-900 mb-0">Competitions</h1>
+        <div className="w-full pb-6 pt-3 shrink-0">
+            <h1 className="text-md sm:text-lg font-bold text-gray-900 mb-2">Competitions</h1>
     
             {/* Banner SVG */}
-            <div className="w-full overflow-hidden rounded-lg -mt-2">
+            <div className="w-full overflow-hidden rounded-lg ">
                 <HeaderIcon />
             </div>
         </div>

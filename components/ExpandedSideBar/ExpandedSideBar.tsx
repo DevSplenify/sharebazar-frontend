@@ -195,9 +195,9 @@ const menuItems: MenuItem[] = [
   },
   { id: "charts", label: "Bazaar Charts", icon: ChartIcon, href: "/bazar-charts" },
   { id: "research", label: "Bazaar Research", icon: CryptoIcon, href: "/bazar-research" },
-  { id: "news", label: "News", icon: NewsIcon, href: "/news" },
-  { id: "chat", label: "Bazaar Baat Cheet", icon: AlertIcon, href: "/baat-cheet" },
-  { id: "help", label: "Help & Support", icon: InfoIcon, href: "/help" },
+  { id: "news", label: "News", icon: NewsIcon, href: "/bazar-news" },
+  { id: "chat", label: "Bazaar Baat Cheet", icon: AlertIcon, href: "/bazar-baatcheet" },
+  { id: "help", label: "Help & Support", icon: InfoIcon, href: "/help-support" },
 ];
 
 export default function ExpandedSideBar() {
