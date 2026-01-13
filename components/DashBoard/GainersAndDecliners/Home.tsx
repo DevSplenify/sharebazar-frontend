@@ -11,7 +11,7 @@ export default function GainersAndDecliners() {
     const [activeTab, setActiveTab] = useState<"gainers-decliners" | "bazaar-ai">("gainers-decliners");
 
     return (
-        <div className="w-full h-full flex flex-col bg-white px-6 py-4">
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto">
             {/* Header Section */}
             <PageHeader title="Top Gainers & Decliners">
                 {/* Tabs */}
@@ -50,9 +50,9 @@ export default function GainersAndDecliners() {
             </PageHeader>
 
             {/* Content Area */}
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1">
                 {activeTab === "gainers-decliners" && (
-                    <div className="p-4 sm:p-6">
+                    <div>
                         {/* 2 Column Layout - Responsive */}
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
                             {/* Top Gainers */}
@@ -69,7 +69,7 @@ export default function GainersAndDecliners() {
                 )}
 
                 {activeTab === "bazaar-ai" && (
-                    <div className="flex-1 min-h-[600px]">
+                    <div className="min-h-[600px]">
                         <BazaarAIChatWrapper hideSidebar={true} />
                     </div>
                 )}
