@@ -8,6 +8,7 @@ import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
 import SearchAnnouncementsModal from "@components/Bazar-Announcements/SearchAnnouncementsModal";
 import ExploreNews from "@components/Bazar-News/UI/ExploreNews";
 import { CNERGYIcon, BOPIcon, PAELIcon } from "@components/Svgs/StockName/StockName";
+import PageHeader from "@components/Layout/PageHeader";
 
 // News Articles Data
 const newsArticles = [
@@ -95,14 +96,11 @@ export default function BazarNewsHome() {
     const [showSearchModal, setShowSearchModal] = useState(false);
 
     return (
-        <div className="w-full h-full flex flex-col bg-white overflow-y-auto">
+        <div className="w-full h-full flex flex-col bg-white overflow-y-auto px-6 py-4">
             {/* Bazaar News Section */}
-            <div className="px-4 sm:px-6 py-4 shrink-0">
-                {/* Title */}
-                <h1 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Bazaar News</h1>
-
+            <PageHeader title="Bazaar News">
                 {/* Tabs and Search Input Row */}
-                <div className={`flex items-center ${activeTab === "following" ? "justify-between" : ""} gap-4 mb-4`}>
+                <div className="flex items-center justify-between gap-4 mt-4">
                     {/* Tabs */}
                     <div className="flex items-center gap-6 relative">
                         {/* Following Tab */}
@@ -163,18 +161,18 @@ export default function BazarNewsHome() {
                         </button>
                     </div>
 
-                    {/* Search Input - Only show on Following tab */}
-                    {activeTab === "following" && (
-                        <div className="shrink-0">
-                            <SearchInput
-                                placeholder="Write prompt to search!"
-                                onSearch={() => setShowSearchModal(true)}
-                            />
-                        </div>
-                    )}
+                    {/* Search Input - Always present but conditionally visible */}
+                    <div className={`shrink-0 ${activeTab === "following" ? "visible" : "invisible"}`}>
+                        <SearchInput
+                            placeholder="Write prompt to search!"
+                            onSearch={() => setShowSearchModal(true)}
+                        />
+                    </div>
                 </div>
+            </PageHeader>
 
-                {/* Tab Content */}
+            {/* Tab Content */}
+            <div >
                 {activeTab === "bazaar-ai" ? (
                     <div className="flex-1 min-h-[600px]">
                         <BazaarAIChatWrapper hideSidebar={true} />
@@ -228,7 +226,7 @@ export default function BazarNewsHome() {
 
             {/* Important Announcements Section - Only show when on Following tab */}
             {activeTab === "following" && (
-                <div className="px-4 sm:px-6 py-4 shrink-0 ">
+                 <div className="shrink-0 ">
                     {/* Section Header */}
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-lg sm:text-xl font-bold text-gray-900">Important Announcements</h2>

@@ -45,7 +45,7 @@ export default function FundaMentalAnalysis() {
     const [marketSentiment, setMarketSentiment] = useState("");
 
     return (
-        <div className="w-full flex flex-col lg:flex-row items-start gap-6 px-4 sm:px-6 pb-4">
+        <div className="w-full flex flex-col lg:flex-row items-start gap-6 ">
             {/* Left Panel - Select Stock */}
             <div className="w-full lg:w-[420px] lg:shrink-0 bg-white rounded-2xl p-3 border border-gray-200">
                 {/* Header */}

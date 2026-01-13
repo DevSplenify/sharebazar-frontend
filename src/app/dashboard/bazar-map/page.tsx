@@ -3,7 +3,7 @@ import BazarMapHome from '@components/DashBoard/BazarMap/Home'
 function BazarMapPage() {
   return (
     <AppLayout>
-      <div className="w-full h-full p-4">
+      <div className="w-full h-full pb-4">
          <BazarMapHome />
       </div>
     </AppLayout>

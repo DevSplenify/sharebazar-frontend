@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import ChallengeCard from './ChallengeCard';
+import PageHeader from "@components/Layout/PageHeader";
 
 function CompetitionsHome() {
     const [activeTab, setActiveTab] = useState<"ready-to-join" | "joined">("ready-to-join");
@@ -45,16 +46,14 @@ function CompetitionsHome() {
         );
     }
     return (
-        <div className="w-full min-h-full flex flex-col px-4 pb-6 bg-white overflow-auto">
+        <div className="w-full min-h-full flex flex-col bg-white overflow-auto px-6 py-4">
         {/* Header Section */}
-        <div className="w-full pb-6 pt-3 shrink-0">
-            <h1 className="text-md sm:text-lg font-bold text-gray-900 mb-2">Competitions</h1>
-    
+        <PageHeader title="Competitions">
             {/* Banner SVG */}
             <div className="w-full overflow-hidden rounded-lg ">
                 <HeaderIcon />
             </div>
-        </div>
+        </PageHeader>
     
         {/* Tab Switcher */}
         <div className="w-full rounded-lg border border-gray-200 p-4">

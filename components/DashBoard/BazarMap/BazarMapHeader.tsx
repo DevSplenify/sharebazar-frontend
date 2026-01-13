@@ -37,9 +37,9 @@ export default function BazaarMapHeader({
     };
 
     return (
-        <div className="w-full">
+        <div className="mb-4 shrink-0">
             {/* Title */}
-            <h2 className="text-base font-semibold text-gray-900 mb-3">Bazaar Map</h2>
+            <h1 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Bazaar Map</h1>
 
             {/* Controls Row */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

@@ -5,9 +5,9 @@ import FloatingAIButton from './FloatingAIButton'
 
 function Home() {
   return (
-    <div className="relative">
+    <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto relative">
         <BazarMapHeader />
-        <div className="w-full h-screen mt-4  ">
+        <div className="w-full flex-1 mt-">
             <HeatMap />
         </div>
         <FloatingAIButton />

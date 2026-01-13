@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import StockDetailsContent from "@components/DashBoard/ViewStockDetails/Tabs/StockDetailsContent/MainComponent";
 import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
+import PageHeader from "@components/Layout/PageHeader";
 
 // Back Arrow Icon
 const BackArrowIcon = () => (
@@ -30,9 +31,9 @@ export default function ViewStockDetailsHome() {
   const [activeTab, setActiveTab] = useState<"stock-details" | "bazaar-ai">("stock-details");
 
   return (
-    <div className="w-full h-full flex flex-col bg-white">
+    <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto">
       {/* Header Section */}
-      <div className="px-4 sm:px-6 py-4  shrink-0">
+      <div className="mb-4 shrink-0">
         {/* Top Row - Back Arrow and Title */}
         <div className="flex items-center gap-3 mb-4">
           <button
@@ -41,7 +42,7 @@ export default function ViewStockDetailsHome() {
           >
             <BackArrowIcon />
           </button>
-          <h1 className="text-md sm:text-lg font-bold text-gray-900">Stock Details</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-gray-900">Stock Details</h1>
         </div>
 
         {/* Tabs */}
@@ -80,9 +81,9 @@ export default function ViewStockDetailsHome() {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1">
         {activeTab === "stock-details" && (
-          <div className="p-4 sm:px-6">
+          <div >
             {/* Stock Details Content will go here */}
             <StockDetailsContent />
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import ProfileDropdown from "./ProfileDropdown";
 
 // Search Icon
 const SearchIcon = () => (
@@ -22,6 +23,8 @@ export default function NavBar() {
   const [language] = useState("English");
   const [dateStr, setDateStr] = useState("");
   const [timeStr, setTimeStr] = useState("");
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -40,6 +43,23 @@ export default function NavBar() {
     const intervalId = setInterval(updateDateTime, 1000);
     return () => clearInterval(intervalId);
   }, []);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setIsProfileDropdownOpen(false);
+      }
+    };
+
+    if (isProfileDropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isProfileDropdownOpen]);
 
   return (
     <nav className="h-16 bg-white border-b border-[#dadce0] flex items-center justify-between px-4 md:px-6">
@@ -70,18 +90,36 @@ export default function NavBar() {
         </button>
 
         {/* Profile */}
-        <div className="flex items-center gap-2 px-2 py-2 lg:px-2 lg:py-1 border border-[#dadce0] rounded-full cursor-pointer hover:bg-gray-50 transition-colors">
-          {/* Avatar with image */}
-          <div className="w-5 h-5 rounded-full overflow-hidden bg-pink-200 flex items-center justify-center">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="16" fill="#F9A8D4"/>
-              <circle cx="16" cy="12" r="5" fill="#92400E"/>
-              <ellipse cx="16" cy="26" rx="8" ry="6" fill="#92400E"/>
-              <circle cx="16" cy="12" r="4" fill="#D4A574"/>
-              <path d="M12 10C12 10 13 8 16 8C19 8 20 10 20 10" stroke="#1A1A1A" strokeWidth="0.5"/>
-            </svg>
+        <div 
+          ref={profileRef}
+          className="relative"
+          onMouseEnter={() => setIsProfileDropdownOpen(true)}
+          onMouseLeave={() => setIsProfileDropdownOpen(false)}
+        >
+          <div 
+            className="flex items-center gap-2 px-2 py-2 lg:px-2 lg:py-1 border border-[#dadce0] rounded-full cursor-pointer hover:bg-gray-50 transition-colors"
+            onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+          >
+            {/* Avatar with image */}
+            <div className="w-5 h-5 rounded-full overflow-hidden bg-pink-200 flex items-center justify-center">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#F9A8D4"/>
+                <circle cx="16" cy="12" r="5" fill="#92400E"/>
+                <ellipse cx="16" cy="26" rx="8" ry="6" fill="#92400E"/>
+                <circle cx="16" cy="12" r="4" fill="#D4A574"/>
+                <path d="M12 10C12 10 13 8 16 8C19 8 20 10 20 10" stroke="#1A1A1A" strokeWidth="0.5"/>
+              </svg>
+            </div>
+            <span className="text-sm font-medium text-gray-700 hidden lg:block">Hi, Jackie Brad!</span>
           </div>
-          <span className="text-sm font-medium text-gray-700 hidden lg:block">Hi, Jackie Brad!</span>
+
+          {/* Profile Dropdown */}
+          <div className="absolute right-0 top-full pt-2">
+            <ProfileDropdown 
+              isOpen={isProfileDropdownOpen} 
+              onClose={() => setIsProfileDropdownOpen(false)} 
+            />
+          </div>
         </div>
       </div>
     </nav>

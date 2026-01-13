@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import TopicCard from "./TopicCard";
+import PageHeader from "@components/Layout/PageHeader";
 
 // Search icon
 const SearchIcon = () => (
@@ -108,16 +109,14 @@ export default function HelpSupportHome() {
   const selectedArticle = articleContent[selectedTopic as keyof typeof articleContent];
 
   return (
-    <div className="w-full flex flex-col bg-white">
+    <div className="w-full flex flex-col bg-white px-6 py-4">
       {/* Header */}
-      <div className="px-4 pb-1 pt-4 shrink-0">
-        <h1 className="text-lg font-bold text-gray-900">Help & Support</h1>
-      </div>
+      <PageHeader title="Help & Support" />
 
       {/* Two Column Layout */}
-      <div className="w-full flex">
+      <div className="w-full flex gap-6">
         {/* Left Panel - Topics List */}
-        <div className="w-1/2 px-4 py-4 flex flex-col bg-white">
+        <div className="w-1/2 flex flex-col bg-white">
           {/* Search Bar */}
         <div className="border-[#dadce0] border rounded-xl">
           <div className="px-3 py-4 shrink-0">
@@ -156,7 +155,7 @@ export default function HelpSupportHome() {
 
         {/* Right Panel - Article Content */}
         <div className="w-1/2 flex flex-col bg-white">
-        <div className="px-4 py-3">
+        <div>
           {/* Article Title */}
 
           {/* Article Content */}

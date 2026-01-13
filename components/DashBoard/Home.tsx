@@ -10,20 +10,19 @@ import MarketCap from "@components/DashBoard/MarketCap";
 import TrendingTopics from "@components/DashBoard/TrendingTopics";
 import Warning from "@components/DashBoard/Warning";
 import LiveMarketTable from "@components/DashBoard/LiveMarketTable";
+import PageHeader from "@components/Layout/PageHeader";
 interface TradingHeaderProps {
     title?: string;
 }
 
 export default function DashboardHome({ title = "Dashboard" }: TradingHeaderProps) {
     return (
-        <div className="w-full h-full flex flex-col ">
+        <div className="w-full h-full flex flex-col px-6 py-4">
             {/* Heading Section */}
-            <div className="px-4 py-4 shrink-0">
-                <h1 className="text-lg font-bold text-gray-900">{title}</h1>
-            </div>
+            <PageHeader title={title} />
 
             {/* Content Area - Scrollable */}
-            <div className="flex-1 overflow-y-auto px-4 pb-4">
+            <div className="flex-1 overflow-y-auto">
                 {/* Stock Ticker Marquee */}
                 <div className="shrink-0">
                     <StockTickerMarquee speed={25} pauseOnHover={true} />

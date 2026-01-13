@@ -4,7 +4,9 @@ import BazarBaatcheetHome from "@components/Bazar-Baatcheet/Home";
 const BazarBaatcheetPage = () => {
   return (
     <AppLayout>
-      <BazarBaatcheetHome />
+      <div className="w-full h-full pb-4">
+        <BazarBaatcheetHome />
+      </div>
     </AppLayout>
   )
 }

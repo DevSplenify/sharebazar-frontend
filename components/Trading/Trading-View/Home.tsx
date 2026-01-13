@@ -5,6 +5,7 @@ import StockTickerMarquee from "./Stocktickermarquee";
 import StockIndicesScroll from "./Stockindicesscroll";
 import PortfolioOverview from "./PortFolioOverview/PortfolioOverview";
 import StockOverview from "./StockOverview/StockOverview";
+import PageHeader from "@components/Layout/PageHeader";
 
 interface TradingHeaderProps {
   title?: string;
@@ -12,14 +13,12 @@ interface TradingHeaderProps {
 
 export default function TradingViewHome({ title = "Trading" }: TradingHeaderProps) {
   return (
-    <div className="w-full h-full flex flex-col ">
+    <div className="w-full h-full flex flex-col px-6 py-4 overflow-y-auto">
       {/* Heading Section */}
-      <div className="px-4 py-4 shrink-0">
-        <h1 className="text-lg font-bold text-gray-900">{title}</h1>
-      </div>
+      <PageHeader title={title} />
       
-      {/* Content Area - Scrollable */}
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
+      {/* Content Area */}
+      <div className="flex-1">
         {/* Stock Ticker Marquee */}
         <div className="shrink-0">
           <StockTickerMarquee speed={25} pauseOnHover={true} />

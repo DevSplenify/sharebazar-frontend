@@ -13,13 +13,15 @@ export default function SectorsPage() {
   const [performersPeriod, setPerformersPeriod] = useState("4 Weeks");
 
   return (
-    <div className="min-h-screen bg-white p-4 lg:p-6">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Page Title */}
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">Sectors</h1>
+    <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto">
+      <div className="max-w-[1400px] mx-auto w-full flex flex-col">
+        {/* Header Section */}
+        <div className="mb-4 shrink-0">
+          {/* Title */}
+          <h1 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Sectors</h1>
 
-        {/* Tabs */}
-        <div className="flex items-center gap-6 border-b border-gray-200 relative mb-6">
+          {/* Tabs */}
+          <div className="flex items-center gap-6 border-b border-gray-200 relative">
           {/* Sectors Tab */}
           <button
             onClick={() => setActiveTab("sectors")}
@@ -51,8 +53,10 @@ export default function SectorsPage() {
             )}
           </button>
         </div>
+        </div>
 
         {/* Content Area */}
+        <div className="flex-1">
         {activeTab === "sectors" && (
           <>
             {/* Top Section - Chart and Market Performers */}
@@ -80,6 +84,7 @@ export default function SectorsPage() {
             <BazaarAIChatWrapper hideSidebar={true} />
           </div>
         )}
+        </div>
       </div>
     </div>
   );

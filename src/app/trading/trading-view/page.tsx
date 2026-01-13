@@ -4,7 +4,9 @@ import TradingViewHome from '@components/Trading/Trading-View/Home'
 function TradingView() {
   return (
     <AppLayout>
-      <TradingViewHome />
+      <div className="w-full h-full pb-4">
+            <TradingViewHome />
+      </div>
     </AppLayout>
   )
 }

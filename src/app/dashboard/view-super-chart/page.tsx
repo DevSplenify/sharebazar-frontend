@@ -4,7 +4,7 @@ import SuperChartView from '@components/DashBoard/ViewStockDetails/Tabs/StockDet
 function page() {
   return (
     <AppLayout>
-      <div className="w-full h-full p-4">
+      <div className="w-full h-full pb-4">
         <SuperChartView />
       </div>
     </AppLayout>

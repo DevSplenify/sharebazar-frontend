@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, memo } from "react";
+import { useRouter } from "next/navigation";
 import AdvancedTradingViewChart from "./SuperChart";
 import ChartToolbar from "./ChartToolbar";
 import ChartSidebar from "./ChartSidebar";
@@ -32,21 +33,27 @@ interface SuperChartViewProps {
 }
 
 function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
+    const router = useRouter();
     const [activeTab, setActiveTab] = useState<"super-chart" | "bazaar-ai">("super-chart");
     const [activeSidebarIcon, setActiveSidebarIcon] = useState("chart");
 
     return (
-        <div className="w-full min-h-full flex flex-col pb-8">
-            {/* Header with Arrow and Title */}
-            <div className="py-4 flex items-center gap-2 ">
-                <button className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer">
-                    <BackArrowIcon />
-                </button>
-                <h1 className="text-md sm:text-lg font-bold text-gray-900">Super Chart</h1>
-            </div>
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto">
+            {/* Header Section */}
+            <div className="mb-4 shrink-0">
+                {/* Top Row - Back Arrow and Title */}
+                <div className="flex items-center gap-3 mb-4">
+                    <button
+                        onClick={() => router.back()}
+                        className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
+                    >
+                        <BackArrowIcon />
+                    </button>
+                    <h1 className="text-lg sm:text-xl font-bold text-gray-900">Super Chart</h1>
+                </div>
 
-            {/* Tabs */}
-            <div className="flex items-center gap-6 border-b border-gray-200 relative mb-5">
+                {/* Tabs */}
+                <div className="flex items-center gap-6 border-b border-gray-200 relative">
                 {/* Super Chart Tab */}
                 <button
                     onClick={() => setActiveTab("super-chart")}
@@ -78,8 +85,10 @@ function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
                     )}
                 </button>
             </div>
+            </div>
 
             {/* Main Content Area */}
+            <div className="flex-1">
             {activeTab === "super-chart" && (
                 <>
                 <div className="flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 min-h-[600px]">
@@ -149,6 +158,7 @@ function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
                     <BazaarAIChatWrapper hideSidebar={true} />
                 </div>
             )}
+            </div>
         </div>
     );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PageHeader from "@components/Layout/PageHeader";
 
 // New Chat Icon (pencil/edit icon)
 const NewChatIcon = () => (
@@ -47,9 +48,9 @@ export default function ChatPanel() {
   const [activeChat, setActiveChat] = useState(0);
 
   return (
-    <div className="w-72 flex flex-col h-full pt-4 pb-4 pl-4">
+    <div className="w-72 flex flex-col h-full px-6 py-4">
       {/* Header */}
-      <h2 className="text-lg font-semibold text-[#1A1A1A] mb-4">Bazaar AI Chat</h2>
+      <PageHeader title="Bazaar AI Chat" />
 
       {/* Panel with rounded corners */}
       <div className="flex-1 bg-[#F9FAFB] rounded-2xl flex flex-col overflow-hidden">

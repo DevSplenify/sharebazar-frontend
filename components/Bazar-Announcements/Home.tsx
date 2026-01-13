@@ -6,6 +6,7 @@ import TimelineOverviewCard from "./TimelineOverviewCard";
 import TimelineSection from "./TimelineSection";
 import AnnouncementsList from "./AnnouncementsList";
 import FloatingAIButton from "@components/DashBoard/BazarMap/FloatingAIButton";
+import PageHeader from "@components/Layout/PageHeader";
 
 export default function Home() {
     const pathname = usePathname();
@@ -38,10 +39,10 @@ export default function Home() {
     };
 
     return (
-        <div className="w-full h-screen bg-white p-6 flex flex-col">
+        <div className="w-full h-screen bg-white flex flex-col px-6 py-4">
             <div className="max-w-auto mx-auto w-full h-full flex flex-col">
                 {/* Title */}
-                <h1 className="text-2xl font-bold text-gray-900 mb-6 shrink-0">Bazaar Announcements</h1>
+                <PageHeader title="Bazaar Announcements"  />
 
                 {/* Two Column Layout */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 min-h-0 relative" >

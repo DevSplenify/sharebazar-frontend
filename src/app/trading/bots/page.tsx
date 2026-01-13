@@ -6,7 +6,9 @@ import BotsPage from '@components/Trading/Bots/BotsPage';
 export default function BotsPageRoute() {
   return (
     <AppLayout>
-      <BotsPage />
+      <div className="w-full h-full pb-4">
+        <BotsPage />
+      </div>
     </AppLayout>
   );
 }   

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import ChatList from "./ChatList";
 import ChatArea from "./ChatArea";
+import PageHeader from "@components/Layout/PageHeader";
 
 export interface ChatData {
     id: number;
@@ -18,11 +19,9 @@ export default function BazarBaatcheetHome() {
     const [selectedChat, setSelectedChat] = useState<ChatData | null>(null);
 
     return (
-        <div className="w-full h-full flex flex-col bg-white p-4">
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4">
             {/* Title - Outside columns */}
-            <div className="  pb-4 ">
-                <h1 className="text-lg sm:text-xl font-bold text-[#010409]">Bazaar Baat Cheet</h1>
-            </div>
+            <PageHeader title="Bazaar Baat Cheet" />
 
             {/* Two Column Layout - Both columns aligned from top */}
             <div className="flex-1 space-x-4 flex overflow-hidden">

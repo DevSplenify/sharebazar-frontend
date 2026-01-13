@@ -4,7 +4,9 @@ import BazarNewsHome from "@components/Bazar-News/Home";
 const BazarNewsPage = () => {
   return (
     <AppLayout>
-      <BazarNewsHome />
+      <div className="w-full h-full pb-4">
+        <BazarNewsHome />
+      </div>
     </AppLayout>
   );
 };

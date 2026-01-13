@@ -4,19 +4,17 @@ import React, { useState } from "react";
 import Stocks from "./Stocks";
 import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
 import FundaMentalAnalysis from "./FundaMentalAnalysis";
+import PageHeader from "@components/Layout/PageHeader";
 
 export default function BazarResearchHome() {
     const [activeTab, setActiveTab] = useState<"stock-analyzer" | "smart-research" | "bazaar-fundamental-analysis">("stock-analyzer");
 
     return (
-        <div className="w-full h-full flex flex-col bg-white">
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4">
             {/* Header Section */}
-            <div className="px-4 sm:px-6 py-4 shrink-0">
-                {/* Title */}
-                <h1 className="text-md sm:text-lg font-bold text-gray-900 mb-4">Bazaar Research</h1>
-
+            <PageHeader title="Bazaar Research">
                 {/* Tabs */}
-                <div className="flex items-center gap-6 border-b border-gray-200 relative">
+                <div className="flex items-center gap-6 border-b border-gray-200 relative mt-6">
                     {/* Stock Analyzer Tab */}
                     <button
                         onClick={() => setActiveTab("stock-analyzer")}
@@ -62,12 +60,12 @@ export default function BazarResearchHome() {
                         )}
                     </button>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Content Area */}
             <div className="flex-1 overflow-y-auto">
                 {activeTab === "stock-analyzer" && (
-                    <div className="p-4 sm:p-6">
+                    <div >
                         <Stocks />
                     </div>
                 )}

@@ -5,19 +5,17 @@ import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
 import StockTable from "./StockTable";
 import { BazaarAIIcon } from "./Icons";
 import { sampleGainers, sampleDecliners } from "./data";
+import PageHeader from "@components/Layout/PageHeader";
 
 export default function GainersAndDecliners() {
     const [activeTab, setActiveTab] = useState<"gainers-decliners" | "bazaar-ai">("gainers-decliners");
 
     return (
-        <div className="w-full h-full flex flex-col bg-white">
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4">
             {/* Header Section */}
-            <div className="px-4 sm:px-6 py-4 shrink-0">
-                {/* Title */}
-                <h1 className="text-md sm:text-lg font-bold text-gray-900 mb-4">Top Gainers & Decliners</h1>
-
+            <PageHeader title="Top Gainers & Decliners">
                 {/* Tabs */}
-                <div className="flex items-center gap-6 border-b border-gray-200 relative">
+                <div className="flex items-center gap-6 border-b border-gray-200 relative mt-6">
                     {/* Top Gainers & Decliners Tab */}
                     <button
                         onClick={() => setActiveTab("gainers-decliners")}
@@ -49,7 +47,7 @@ export default function GainersAndDecliners() {
                         )}
                     </button>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Content Area */}
             <div className="flex-1 overflow-y-auto">

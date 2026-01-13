@@ -1,11 +1,11 @@
 import React from 'react'
 import AppLayout from '@components/Layout/AppLayout'    
-import BazaarPodcasts from '@components/Bazar-Podcasts/BazaarPodcasts'
+import Home from '@components/Bazar-Podcasts/Home'
 
 const page = () => {
   return (
     <AppLayout>
-      <BazaarPodcasts />
+      <Home />
     </AppLayout>
   )
 }

@@ -5,7 +5,9 @@ import ViewStockDetailsHome from '@components/DashBoard/ViewStockDetails/Home'
 function ViewStockDetails() {
   return (
     <AppLayout>
-      <ViewStockDetailsHome />
+      <div className="w-full h-full pb-4">
+        <ViewStockDetailsHome />
+      </div>
     </AppLayout>
   )
 }

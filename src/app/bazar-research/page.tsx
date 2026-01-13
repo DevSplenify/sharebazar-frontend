@@ -4,7 +4,7 @@ import BazarResearchHome from '@components/Bazar-Research/Home'
 function BazarResearchPage() {
   return (
     <AppLayout>
-      <div className="w-full h-full">
+      <div className="w-full h-full pb-4">
         <BazarResearchHome />
       </div>
     </AppLayout>

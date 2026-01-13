@@ -9,6 +9,7 @@ import ChartBottomBar from "@components/DashBoard/ViewStockDetails/Tabs/StockDet
 import AccountStatsData from "@components/DashBoard/ViewStockDetails/Tabs/StockDetailsContent/AccountStatsData";
 import TradingTabs from "@components/DashBoard/ViewStockDetails/Tabs/StockDetailsContent/TradingTabs";
 import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
+import PageHeader from "@components/Layout/PageHeader";
 // Back Arrow Icon
 const BackArrowIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -36,9 +37,9 @@ function SuperChartView({ symbol = "CNERGY" }: SuperChartViewProps) {
     const [activeSidebarIcon, setActiveSidebarIcon] = useState("chart");
 
     return (
-        <div className="w-full min-h-full flex flex-col pb-8">
+        <div className="w-full min-h-full flex flex-col pb-8 px-6 py-4">
             {/* Main Content Area */}
-
+            <PageHeader title="Bazaar Charts" />
             <div className="flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 min-h-[600px]">
                 {/* Chart Section - Full width on mobile, 60% on desktop */}
                 <div className="flex-1 lg:flex-6 min-w-0 flex flex-col min-h-[400px] lg:min-h-[600px] overflow-visible">

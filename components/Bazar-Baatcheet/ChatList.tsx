@@ -172,7 +172,7 @@ export default function ChatList({ selectedChatId, onChatSelect }: ChatListProps
             </div>
 
             {/* Chat List - Scrollable */}
-            <div className="flex-1 overflow-y-auto scrollbar-hide pt-4 px-2">
+            <div className="flex-1 overflow-y-auto scrollbar-hide pt-4 ">
                 <div className="space-y-1">
                     {chatListData.map((chat) => (
                         <ChatListItem

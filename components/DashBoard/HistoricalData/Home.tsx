@@ -5,24 +5,19 @@ import BazaarAIChatWrapper from "@components/Ai-Chat/BazaarAIChatWrapper";
 import StockIndicesScroll from '../../Trading/Trading-View/Stockindicesscroll';
 import { BazaarAIIcon } from "../GainersAndDecliners/Icons";
 import ScreenerList from "../BazarScreeners/ScreenerList";
+import PageHeader from "@components/Layout/PageHeader";
 
 export default function Home() {
     const [activeTab, setActiveTab] = useState<"historical-data" | "bazaar-ai">("historical-data");
 
     return (
-        <div className="w-full h-full flex flex-col px-4 bg-white">
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto">
             {/* Stock Indices Scroll - Always at top */}
            
             {/* Header Section */}
-            <div className=" py-6 shrink-0">
-                {/* Title and Create New Button */}
-                <div className="flex items-center justify-between mb-4">
-                    <h1 className="text-md sm:text-lg font-bold text-gray-900">Historical Data</h1>
-                   
-                </div>
-
+            <PageHeader title="Historical Data">
                 {/* Tabs */}
-                <div className="flex items-center gap-6 border-b border-gray-200 relative">
+                <div className="flex items-center gap-6 border-b border-gray-200 relative mt-6">
                     {/* Screener Tab */}
                     <button
                         onClick={() => setActiveTab("historical-data")}
@@ -52,7 +47,7 @@ export default function Home() {
                         )}
                     </button>
                 </div>
-            </div>
+            </PageHeader>
 
             {/* Content Area */}
             <div className="flex-1">

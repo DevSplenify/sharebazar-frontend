@@ -34,7 +34,7 @@ export default function ChatListItem({
     return (
         <div
             onClick={onClick}
-            className={`flex items-start gap-3 py-3 px-3 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors ${
+            className={`flex items-start gap-3 py-3 pl-1 pr-2 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors ${
                 isSelected ? "bg-gray-100  " : ""
             }`}
         >

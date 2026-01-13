@@ -6,6 +6,7 @@ import WatchlistCard from "./WatchlistCard";
 import AddNewWatchlistModal from "./AddNewWatchlistModal";
 import { BazaarAIIcon } from "./Icons";
 import { sampleWatchlists } from "./data";
+import PageHeader from "@components/Layout/PageHeader";
 
 export default function WatchList() {
     const [activeTab, setActiveTab] = useState<"watchlist" | "bazaar-ai">("watchlist");
@@ -29,12 +30,12 @@ export default function WatchList() {
     };
 
     return (
-        <div className="w-full h-full flex flex-col bg-white">
+        <div className="w-full h-full flex flex-col bg-white px-6 py-4 overflow-y-auto">
             {/* Header Section */}
-            <div className="px-4 sm:px-6 py-4 shrink-0">
-                {/* Title and Add New Button */}
+            <div className="mb-4 shrink-0">
+                {/* Top Row - Title and Add New Button */}
                 <div className="flex items-center justify-between mb-4">
-                    <h1 className="text-md sm:text-lg font-bold text-gray-900">Watchlist</h1>
+                    <h1 className="text-lg sm:text-xl font-bold text-gray-900">Watchlist</h1>
                     {activeTab === "watchlist" && (
                         <button 
                             onClick={() => setIsAddNewModalOpen(true)}
@@ -81,9 +82,9 @@ export default function WatchList() {
             </div>
 
             {/* Content Area */}
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1">
                 {activeTab === "watchlist" && (
-                    <div className="p-4 sm:p-6 space-y-4">
+                    <div className="space-y-4">
                         {sampleWatchlists.map((watchlist) => (
                             <WatchlistCard
                                 key={watchlist.id}
