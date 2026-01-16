@@ -50,18 +50,21 @@ export default function BotsPage() {
   return (
     <div className="w-full h-full flex flex-col px-6 py-4 overflow-y-auto">
       {/* Heading Section */}
-      <PageHeader title="Bots">
-        {activeTab === "deployed" && (
-          <div className="flex justify-end -mt-8 mb-4">
-            <button
-              onClick={() => setIsAddNewBotModalOpen(true)}
-              className="bg-[#8025EC] text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-[#6b1fc4] transition-colors cursor-pointer"
-            >
-              Add New Bot
-            </button>
-          </div>
-        )}
-      </PageHeader>
+      <div className="mb-4 shrink-0">
+        <div className="flex items-center justify-between gap-4 flex-nowrap">
+          <h1 className="text-lg sm:text-xl font-bold text-gray-900 truncate">Bots</h1>
+          <button
+            onClick={() => setIsAddNewBotModalOpen(true)}
+            className={`bg-[#8025EC] text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-[#6b1fc4] transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+              activeTab === "deployed" 
+                ? "opacity-100 visible pointer-events-auto" 
+                : "opacity-0 invisible pointer-events-none"
+            }`}
+          >
+            Add New Bot
+          </button>
+        </div>
+      </div>
 
       {/* Content Area */}
       <div className="flex-1">
@@ -114,7 +117,7 @@ export default function BotsPage() {
         {activeTab === "deployed" && (
           <>
             {/* Deployed Bot Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
               {deployedBotsData.map((bot) => (
                 <DeployedBotCard
                   key={bot.id}

@@ -22,7 +22,7 @@ export default function ProfileDropdown({ isOpen, onClose }: ProfileDropdownProp
 
     return (
         <div
-            className="w-[300px] bg-white rounded-[20px] shadow-[0_4px_24px_rgba(0,0,0,0.12)] overflow-visible p-4"
+            className="w-[300px] bg-white rounded-[20px] shadow-[0_4px_24px_rgba(0,0,0,0.12)] overflow-visible p-4 z-[9999] relative"
             style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}
         >
             {/* Top Section - Avatar Pill */}
@@ -74,7 +74,7 @@ export default function ProfileDropdown({ isOpen, onClose }: ProfileDropdownProp
                 </div>
 
                 {/* Greeting */}
-                <span className="text-sm  text-[#1a1a1a] tracking-[-0.01em]">
+                <span className="text-sm text-[#1a1a1a] tracking-[-0.01em]">
                     Hi, Jackie Brad!
                 </span>
             </div>

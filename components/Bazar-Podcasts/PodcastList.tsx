@@ -40,7 +40,7 @@ export default function PodcastList({ podcasts, selectedPodcastId, onSelectPodca
       {/* Header */}
       <div className="shrink-0 pb-2">
        
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Podcast List</h2>
+        <h2 className="text-[20px] font-bold leading-[20px] tracking-normal text-gray-900 mb-6 mt-3">Podcast List</h2>
 
         {/* Tabs */}
         <div className="flex gap-6 mb-4">

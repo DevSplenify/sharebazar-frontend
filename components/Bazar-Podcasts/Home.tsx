@@ -248,7 +248,7 @@ export default function BazaarPodcasts() {
         </div>
 
         {/* Right Panel - Now Playing */}
-        <div className="w-full lg:w-1/2 mb-2 border border-[#dadce0] rounded-2xl bg-white lg:overflow-hidden lg:flex lg:flex-col lg:min-h-0">
+        <div className={`w-full lg:w-1/2 mb-2 rounded-2xl bg-white lg:overflow-hidden lg:flex lg:flex-col lg:min-h-0 ${selectedPodcast ? '' : 'border border-[#dadce0]'}`}>
           <NowPlaying podcast={selectedPodcast} transcript={sampleTranscript} />
         </div>
       </div>

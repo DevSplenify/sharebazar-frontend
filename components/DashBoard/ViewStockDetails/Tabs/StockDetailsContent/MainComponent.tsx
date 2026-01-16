@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { CNERGYIcon } from "@components/Svgs/StockName/StockName";
 import StockDetails from "@components/Trading/Trading-View/StockOverview/StockDetails";
 import RelatedTopicsColumn from "./RelatedTopicsColumn";
@@ -36,6 +37,7 @@ const GreenUpArrowIcon = () => (
 );
 
 function StockDetailsContent() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"Charts" | "Company Profile" | "Equity Profile" | "Financials" | "Ratios">("Charts");
 
   const tabs = ["Charts", "Company Profile", "Equity Profile", "Financials", "Ratios"];
@@ -71,7 +73,10 @@ function StockDetailsContent() {
           </button>
 
           {/* View On Super Charts Button */}
-          <button className="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-purple-700 transition-colors flex items-center gap-2 cursor-pointer">
+          <button 
+            onClick={() => router.push('/dashboard/view-super-chart')}
+            className="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-purple-700 transition-colors flex items-center gap-2 cursor-pointer"
+          >
             <span>View On Super Charts</span>
             <RightArrowIcon />
           </button>

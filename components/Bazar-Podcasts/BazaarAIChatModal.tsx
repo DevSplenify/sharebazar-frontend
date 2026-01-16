@@ -92,7 +92,7 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
   // Container classes: inline vs fixed modal
   const containerClasses = inline
     ? "w-full h-full bg-white rounded-lg flex flex-col  border border-gray-200 overflow-hidden font-sans"
-    : "fixed bottom-24 right-6 z-[60] bg-white rounded-lg w-full max-w-[400px] h-[550px] flex flex-col shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-10 duration-300 font-sans";
+    : "fixed bottom-8 right-6 z-[60] bg-white rounded-lg w-full max-w-[450px] h-[600px] flex flex-col shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-10 duration-300 font-sans";
 
   return (
     <div className={containerClasses}>

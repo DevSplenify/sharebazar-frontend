@@ -35,7 +35,7 @@ const FeatureBadge = ({ label, color }: { label: string; color: string }) => {
 
 export default function BotCard({ title, badgeLabel, badgeColor, SvgComponent }: BotCardProps) {
     return (
-        <div className="relative overflow-hidden group hover:shadow-md transition-shadow h-full bg-white">
+        <div className="relative overflow-hidden cursor-pointer h-full bg-white">
             <div className="absolute inset-0 z-0">
                 <SvgComponent className="w-full h-full object-cover" />
             </div>

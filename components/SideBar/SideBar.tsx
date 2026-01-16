@@ -164,7 +164,7 @@ export default function SideBar() {
         className="w-16 bg-white border-r-[0.02rem] border-[#dadce0] flex flex-col items-center h-full"
       >
         {/* Logo at top - matches navbar height (h-16 = 64px) */}
-        <div className="h-16 w-full flex flex-col items-center justify-center">
+        <div className="h-18 w-full flex flex-col items-center justify-center">
           <div className="flex-1 flex items-center justify-center">
             <LogoIcon />
           </div>

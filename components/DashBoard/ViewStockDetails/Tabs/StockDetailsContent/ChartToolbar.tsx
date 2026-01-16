@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 
 import { CNERGYIcon } from "@components/Svgs/StockName/StockName";
+import StockSelectionModal from "./StockSelectionModal";
 
 const MenuIcon = () => (
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -131,6 +132,7 @@ export default function ChartToolbar({
     showRightSection = true
 }: ChartToolbarProps) {
     const [isSaveChecked, setIsSaveChecked] = useState(false);
+    const [isStockModalOpen, setIsStockModalOpen] = useState(false);
 
     return (
         <div className={`w-full px-2 py-2 flex flex-wrap items-center gap-2 ${showLeftCenter && showRightSection ? 'justify-between md:justify-start' : showLeftCenter ? 'justify-start' : 'justify-end md:justify-start'} shrink-0`}>
@@ -153,7 +155,10 @@ export default function ChartToolbar({
 
 
                     {/* Symbol Button - Pill with border */}
-                    <button className="px-4 py-2 bg-[#f2e9fd]  border border-primary rounded-md text-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2 cursor-pointer">
+                    <button
+                        onClick={() => setIsStockModalOpen(true)}
+                        className="px-4 py-2 bg-[#f2e9fd]  border border-primary rounded-md text-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2 cursor-pointer"
+                    >
                         <CNERGYIcon />
                         <span className="text-gray-900">{symbol}</span>
                     </button>
@@ -237,6 +242,16 @@ export default function ChartToolbar({
                     </button>
                 </div>
             )}
+
+            {/* Stock Selection Modal */}
+            <StockSelectionModal
+                isOpen={isStockModalOpen}
+                onClose={() => setIsStockModalOpen(false)}
+                onSelectStock={(stock) => {
+                    // Handle stock selection here if needed
+                    console.log("Selected stock:", stock);
+                }}
+            />
         </div>
     );
 }

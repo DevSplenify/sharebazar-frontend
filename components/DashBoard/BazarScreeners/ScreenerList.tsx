@@ -8,13 +8,15 @@ import FiltersModal from "./FiltersModal";
 
 interface ScreenerStock {
   stockName: string;
-  ldcp: string;
-  open: string;
-  high: string;
-  how: string;
-  current: string;
+  close: string;
+  sma1d20: string;
+  sma1d50: string;
+  bb: string;
+  sma1d200: string;
+  s1: string;
+  pp: string;
+  r1: string;
   volume: string;
-  change: string;
 }
 
 interface ScreenerListProps {
@@ -55,6 +57,13 @@ const ReorderIcon = () => (
 
 );
 
+// Six Dot Reorder Icon (grid of 6 dots)
+const SixDotIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7.33268 11.9993C7.33268 12.7327 6.73268 13.3327 5.99935 13.3327C5.26602 13.3327 4.66602 12.7327 4.66602 11.9993C4.66602 11.266 5.26602 10.666 5.99935 10.666C6.73268 10.666 7.33268 11.266 7.33268 11.9993ZM5.99935 6.66602C5.26602 6.66602 4.66602 7.26602 4.66602 7.99935C4.66602 8.73268 5.26602 9.33268 5.99935 9.33268C6.73268 9.33268 7.33268 8.73268 7.33268 7.99935C7.33268 7.26602 6.73268 6.66602 5.99935 6.66602ZM5.99935 2.66602C5.26602 2.66602 4.66602 3.26602 4.66602 3.99935C4.66602 4.73268 5.26602 5.33268 5.99935 5.33268C6.73268 5.33268 7.33268 4.73268 7.33268 3.99935C7.33268 3.26602 6.73268 2.66602 5.99935 2.66602ZM9.99935 5.33268C10.7327 5.33268 11.3327 4.73268 11.3327 3.99935C11.3327 3.26602 10.7327 2.66602 9.99935 2.66602C9.26602 2.66602 8.66602 3.26602 8.66602 3.99935C8.66602 4.73268 9.26602 5.33268 9.99935 5.33268ZM9.99935 6.66602C9.26602 6.66602 8.66602 7.26602 8.66602 7.99935C8.66602 8.73268 9.26602 9.33268 9.99935 9.33268C10.7327 9.33268 11.3327 8.73268 11.3327 7.99935C11.3327 7.26602 10.7327 6.66602 9.99935 6.66602ZM9.99935 10.666C9.26602 10.666 8.66602 11.266 8.66602 11.9993C8.66602 12.7327 9.26602 13.3327 9.99935 13.3327C10.7327 13.3327 11.3327 12.7327 11.3327 11.9993C11.3327 11.266 10.7327 10.666 9.99935 10.666Z" fill="#9AA0A6"/>
+  </svg>
+);
+
 // Up Arrow Icon for Volume
 const UpArrowIcon = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -72,14 +81,14 @@ const ViewArrowIcon = () => (
 
 // Sample data
 const screenerData: ScreenerStock[] = [
-  { stockName: "CNERGY", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "BOP", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "HASCOL", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "PRL", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "PAEL", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "HASCOL", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "PRL", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
-  { stockName: "HASCOL", ldcp: "6.39", open: "6.39", high: "6.39", how: "6.39", current: "6.39", volume: "+10.15%", change: "6.39 %" },
+  { stockName: "CNERGY", close: "5.74", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "BOP", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "HASCOL", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "PRL", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "PAEL", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "HASCOL", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "PRL", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
+  { stockName: "HASCOL", close: "6.39", sma1d20: "6.38", sma1d50: "6.38", bb: "6.38", sma1d200: "6.38", s1: "4.90", pp: "6.38", r1: "4.90", volume: "1.36x" },
 ];
 
 // Helper function to get stock icon
@@ -232,36 +241,68 @@ export default function ScreenerList({ showFilterButtons = false, title = "Scree
         <table className="w-full border-collapse">
           {/* Table Header */}
           <thead>
-            <tr className="border-b border-gray-200 bg-white">
-              <th className="px-4 py-5 text-left">
-                <div className="flex items-center gap-4">
-                  <span className="text-xs font-semibold text-[#727A90] uppercase">Stock Name</span>
+            <tr className="border-b border-t-2 border-gray-200 bg-white">
+              <th className="px-4 py-4 text-left">
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">Stocks</span>
                   <ChevronHeadIcon />
                 </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">LDCP</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">Close</span>
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">OPEN</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">SMA (1d,20)</span>
+                  <ChevronHeadIcon />
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">HIGH</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">SMA (1d,50)</span>
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">How</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">BB, (Id,20,2,U)</span>
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">Current</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">SMA (1d,200)</span>
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">Volume</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">S1</span>
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">Change</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">PP</span>
+                </div>
               </th>
               <th className="px-4 py-5 text-left">
-                <span className="text-xs font-semibold text-[#727A90] uppercase">Action</span>
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">R1</span>
+                </div>
+              </th>
+              <th className="px-4 py-5 text-left">
+                <div className="flex items-center gap-2">
+                  <SixDotIcon />
+                  <span className="text-xs font-semibold text-[#727A90] uppercase">Volume</span>
+                </div>
               </th>
             </tr>
           </thead>
@@ -271,8 +312,11 @@ export default function ScreenerList({ showFilterButtons = false, title = "Scree
             {filteredData.map((stock, index) => (
               <tr
                 key={index}
-                className={`${index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  } hover:bg-gray-100 transition-colors`}
+                className={`${
+                  index !== filteredData.length - 1 ? "border-b border-gray-200" : ""
+                } ${
+                  index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                } hover:bg-gray-100 transition-colors`}
               >
                 <td className="px-4 py-5 text-sm whitespace-nowrap">
                   <div className="flex items-center gap-2">
@@ -280,24 +324,15 @@ export default function ScreenerList({ showFilterButtons = false, title = "Scree
                     <span className="text-[#010409] font-medium">{stock.stockName}</span>
                   </div>
                 </td>
-                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.ldcp}</td>
-                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.open}</td>
-                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.high}</td>
-                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.how}</td>
-                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.current}</td>
-                <td className="px-4 py-5 text-sm whitespace-nowrap">
-                  <div className="flex items-center gap-1">
-                    <UpArrowIcon />
-                    <span className="text-[#34C759] font-medium">{stock.volume}</span>
-                  </div>
-                </td>
-                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.change}</td>
-                <td className="px-4 py-5 text-sm whitespace-nowrap">
-                  <div className="flex items-center gap-1.5 cursor-pointer hover:opacity-70 transition-opacity">
-                    <ViewArrowIcon />
-                    <span className="text-primary text-sm font-medium">View</span>
-                  </div>
-                </td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.close}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.sma1d20}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.sma1d50}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.bb}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.sma1d200}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.s1}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.pp}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.r1}</td>
+                <td className="px-4 py-5 text-sm text-[#010409] whitespace-nowrap">{stock.volume}</td>
               </tr>
             ))}
           </tbody>

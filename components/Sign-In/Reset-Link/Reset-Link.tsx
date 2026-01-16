@@ -47,7 +47,7 @@ export default function ResetLink() {
           </h1>
 
           {/* Description */}
-          <p className="text-gray-500 text-sm leading-relaxed mb-8">
+          <p className="text-gray-500 font-normal leading-[140%] tracking-normal mb-8">
             A reset password link has been sent to your email (abc@gmail.com). Please check your inbox
           </p>
 

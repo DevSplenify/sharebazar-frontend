@@ -43,20 +43,20 @@ export default function DeployedBotCard({
         </div>
 
         {/* Metrics */}
-        <div className="grid grid-cols-2 gap-4 mb-6 flex-1">
-          <div>
+        <div className="grid grid-cols-4 gap-4 mb-6 flex-1">
+          <div className="flex flex-col">
             <p className="text-xs text-[#010409] mb-1">Target</p>
             <p className="text-sm font-medium text-gray-900">{target}</p>
           </div>
-          <div>
+          <div className="flex flex-col">
             <p className="text-xs text-[#010409] mb-1">Performance</p>
             <p className="text-sm font-bold text-[#34C759]">{performance}</p>
           </div>
-          <div>
+          <div className="flex flex-col">
             <p className="text-xs text-[#010409] mb-1">Total Trades</p>
             <p className="text-sm font-medium text-gray-900">{totalTrades}</p>
           </div>
-          <div>
+          <div className="flex flex-col">
             <p className="text-xs text-gray-500 mb-1">Last Action</p>
             <div className="flex items-center gap-2">
               {lastAction.type === "SELL" ? (

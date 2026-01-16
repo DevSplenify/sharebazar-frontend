@@ -5,7 +5,7 @@ export const LogoIcon = ({ className = "" }: { className?: string }) => (
       xmlns="http://www.w3.org/2000/svg" 
       xmlnsXlink="http://www.w3.org/1999/xlink"
       className={className}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="xMidYMid meet"
     >
 <mask id="mask0_1_33351" style={{ maskType: "alpha" }} maskUnits="userSpaceOnUse" x="0" y="0" width="785" height="944">
 <rect width="785" height="944" rx="16" fill="#003DF6"/>

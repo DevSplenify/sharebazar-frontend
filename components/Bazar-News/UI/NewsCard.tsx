@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 
 export interface NewsCardProps {
   /** Main title/heading of the card */
@@ -67,6 +68,20 @@ export default function NewsCard({
   contentClassName = "",
   imageSize = 20,
 }: NewsCardProps) {
+  const router = useRouter();
+
+  // Handle card click - navigate to article details
+  const handleCardClick = () => {
+    router.push("/bazar-news/article-details");
+  };
+
+  // Handle menu button click - prevent card navigation
+  const handleMenuButtonClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent card onClick from firing
+    if (onMenuClick) {
+      onMenuClick();
+    }
+  };
   // Default article icon (SVG)
   const defaultArticleIcon = (
     <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -110,7 +125,10 @@ export default function NewsCard({
     : "text-sm text-[#80868B]";
 
   return (
-    <div className={`bg-white border border-gray-200 rounded-lg p-4 flex flex-col ${className}`}>
+    <div 
+      className={`bg-white border border-gray-200 rounded-2xl p-4 flex flex-col cursor-pointer  ${className}`}
+      onClick={handleCardClick}
+    >
       {/* Card Header */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
@@ -126,7 +144,7 @@ export default function NewsCard({
         </div>
         {showMenu && (
           <button 
-            onClick={onMenuClick}
+            onClick={handleMenuButtonClick}
             className="p-1 hover:bg-gray-100 rounded-full transition-colors"
             aria-label="Menu options"
           >

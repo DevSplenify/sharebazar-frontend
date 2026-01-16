@@ -23,10 +23,10 @@ export default function AnnouncementTimelineCard({
 }: AnnouncementTimelineCardProps) {
     return (
         <div
-            className={`flex rounded-lg border bg-white ${
+            className={`flex pl-1.5 py-2  border bg-white ${
                 isSelected
-                    ? "border-primary"
-                    : "border-gray-200"
+                    ? "border-primary rounded-2xl"
+                    : "border-gray-200 rounded-2xl"
             }`}
         >
             {/* Left Side - Date Block */}
@@ -40,7 +40,7 @@ export default function AnnouncementTimelineCard({
             </div>
             
             {/* Right Side - Announcement Details */}
-            <div className="flex-1 p-4 bg-white rounded-r-lg">
+            <div className="flex-1 p-4 bg-white rounded-r-2xl">
                 {items.length === 0 ? (
                     <p className="text-sm text-[#010409]">No Announcements.</p>
                 ) : (

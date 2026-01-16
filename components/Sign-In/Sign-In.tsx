@@ -13,7 +13,6 @@ import {
   EyeIcon,
   ShareBazaarLogo,
 } from "@components/Svgs/Sign-In/IconSvgs";
-import OTPInput from "@components/Sign-In/OTPInput";
 
 // Social Login Button
 const SocialButton = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
@@ -37,7 +36,7 @@ export default function SignIn() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
       {/* Left Side - Your Logo SVG */}
-      <div className="hidden lg:block lg:w-[60%] relative overflow-hidden rounded-2xl">
+      <div className="hidden lg:block lg:w-[60%] relative overflow-hidden rounded-2xl" style={{ aspectRatio: '785/944' }}>
         <LogoIcon className="w-full h-full absolute inset-0" />
       </div>
 
@@ -125,32 +124,53 @@ export default function SignIn() {
             </div>
           </div>
           ) : (
-            <div className="mb-6">
+            <div className="space-y-4 mb-6">
               {/* Phone Number Input */}
-              <div className="mb-6">
-                <label className="block text-[#9AA0A6] text-xs font-medium leading-[18px] tracking-normal mb-2">Phone Number</label>
+              <input
+                type="tel"
+                placeholder="+92 300 5689123"
+                value={formData.phone}
+                onChange={(e) => {
+                  // Only allow numbers, spaces, and plus sign
+                  const value = e.target.value.replace(/[^0-9+\s]/g, '');
+                  setFormData({ ...formData, phone: value });
+                }}
+                className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 placeholder:font-normal placeholder:text-base placeholder:leading-[140%]"
+              />
+
+              {/* Password Input */}
+              <div className="relative">
                 <input
-                  type="tel"
-                  placeholder="+92 300 5689123"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 placeholder:font-normal placeholder:text-base placeholder:leading-[140%]"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 placeholder:font-normal placeholder:text-base placeholder:leading-[140%] pr-14"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-5 top-1/2 -translate-y-1/2"
+                >
+                  <EyeIcon visible={showPassword} />
+                </button>
               </div>
 
-              {/* OTP Input */}
-              <div className="mb-4">
-                <label className="block text-[#9AA0A6] text-xs font-medium leading-[18px] tracking-normal mb-3">OTP</label>
-                <OTPInput 
-                  length={4} 
-                  onComplete={(otp) => console.log("OTP entered:", otp)} 
+              {/* Confirm Password Input */}
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder="Confirm your password"
+                  value={formData.confirmPassword}
+                  onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                  className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 placeholder:font-normal placeholder:text-base placeholder:leading-[140%] pr-14"
                 />
-              </div>
-
-              {/* Forgot OTP Link */}
-              <div className="flex justify-end">
-                <button className="text-primary font-medium text-sm hover:underline">
-                  Forgot OTP?
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-5 top-1/2 -translate-y-1/2"
+                >
+                  <EyeIcon visible={showConfirmPassword} />
                 </button>
               </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { SearchIcon, ChevronHeadIcon } from "../GainersAndDecliners/Icons";
 
 type TabType = "Overview" | "Financials" | "Valuations" | "Performance" | "Dividends";
@@ -50,6 +51,7 @@ interface SectorRow {
 }
 
 export default function SectorsTable() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabType>("Overview");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortField, setSortField] = useState<SortField>("sectors");
@@ -494,11 +496,12 @@ export default function SectorsTable() {
               {sectorData.map((row, index) => (
                 <tr
                   key={row.id}
+                  onClick={() => router.push(`/dashboard/sectors?name=${encodeURIComponent(row.name)}&id=${row.id}`)}
                   className={`${
                     index !== sectorData.length - 1 ? "border-b border-gray-200" : ""
                   } ${
                     index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  } hover:bg-gray-100 transition-colors`}
+                  } hover:bg-gray-100 transition-colors cursor-pointer`}
                 >
                   {activeTab === "Overview" ? (
                     <>

@@ -26,7 +26,31 @@ const RangeSlider = ({
 
   const handleMouseDown = (handle: "min" | "max") => (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     setIsDragging(handle);
+  };
+
+  const handleTrackClick = (e: React.MouseEvent) => {
+    if (!sliderRef.current || isDragging) return;
+    
+    const rect = sliderRef.current.getBoundingClientRect();
+    const percentage = Math.max(
+      0,
+      Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)
+    );
+    const clickedValue = min + (percentage / 100) * (max - min);
+
+    // Determine which handle is closer to the click position
+    const distanceToMin = Math.abs(clickedValue - value[0]);
+    const distanceToMax = Math.abs(clickedValue - value[1]);
+
+    if (distanceToMin < distanceToMax) {
+      // Move min handle, but don't let it exceed max
+      onChange([Math.min(clickedValue, value[1]), value[1]]);
+    } else {
+      // Move max handle, but don't let it go below min
+      onChange([value[0], Math.max(clickedValue, value[0])]);
+    }
   };
 
   useEffect(() => {
@@ -68,10 +92,13 @@ const RangeSlider = ({
   return (
     <div className="relative w-full py-2 mt-4" ref={sliderRef}>
       {/* Track background */}
-      <div className="absolute top-1/2 left-0 w-full h-2 bg-gray-200 rounded-full transform -translate-y-1/2" />
+      <div 
+        className="absolute top-1/2 left-0 w-full h-2 bg-gray-200 rounded-full transform -translate-y-1/2 cursor-pointer" 
+        onClick={handleTrackClick}
+      />
       {/* Active range track */}
       <div
-        className="absolute top-1/2 h-2 bg-primary rounded-full transform -translate-y-1/2"
+        className="absolute top-1/2 h-2 bg-primary rounded-full transform -translate-y-1/2 pointer-events-none"
         style={{
           left: `${minPercent}%`,
           width: `${maxPercent - minPercent}%`,

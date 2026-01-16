@@ -62,7 +62,7 @@ export default function NavBar() {
   }, [isProfileDropdownOpen]);
 
   return (
-    <nav className="h-16 bg-white border-b border-[#dadce0] flex items-center justify-between px-4 md:px-6">
+    <nav className="h-18 bg-white border-b border-[#dadce0] flex items-center justify-between px-4 md:px-6">
       {/* Left - Date & Time */}
       <div className="flex items-center">
         <span className="text-sm font-medium text-gray-600 hidden md:block leading-[22px]">

@@ -57,7 +57,7 @@ const CheckIcon = () => (
 
 // Edit Icon
 const EditIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M5.53999 19.5201C4.92999 19.5201 4.35999 19.31 3.94999 18.92C3.42999 18.43 3.17999 17.69 3.26999 16.89L3.63999 13.65C3.70999 13.04 4.07999 12.23 4.50999 11.79L12.72 3.10005C14.77 0.930049 16.91 0.870049 19.08 2.92005C21.25 4.97005 21.31 7.11005 19.26 9.28005L11.05 17.97C10.63 18.42 9.84999 18.84 9.23999 18.9401L6.01999 19.49C5.84999 19.5 5.69999 19.5201 5.53999 19.5201ZM15.93 2.91005C15.16 2.91005 14.49 3.39005 13.81 4.11005L5.59999 12.8101C5.39999 13.0201 5.16999 13.5201 5.12999 13.8101L4.75999 17.05C4.71999 17.38 4.79999 17.65 4.97999 17.82C5.15999 17.99 5.42999 18.05 5.75999 18L8.97999 17.4501C9.26999 17.4001 9.74999 17.14 9.94999 16.93L18.16 8.24005C19.4 6.92005 19.85 5.70005 18.04 4.00005C17.24 3.23005 16.55 2.91005 15.93 2.91005Z" fill="#010409"/>
 <path d="M17.3404 10.9498C17.3204 10.9498 17.2904 10.9498 17.2704 10.9498C14.1504 10.6398 11.6404 8.26985 11.1604 5.16985C11.1004 4.75985 11.3804 4.37985 11.7904 4.30985C12.2004 4.24985 12.5804 4.52985 12.6504 4.93985C13.0304 7.35985 14.9904 9.21985 17.4304 9.45985C17.8404 9.49985 18.1404 9.86985 18.1004 10.2798C18.0504 10.6598 17.7204 10.9498 17.3404 10.9498Z" fill="#010409"/>
 <path d="M21 22.75H3C2.59 22.75 2.25 22.41 2.25 22C2.25 21.59 2.59 21.25 3 21.25H21C21.41 21.25 21.75 21.59 21.75 22C21.75 22.41 21.41 22.75 21 22.75Z" fill="#010409"/>
@@ -67,7 +67,7 @@ const EditIcon = () => (
 
 // Copy Icon
 const CopyIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M11.1 22.75H6.9C2.99 22.75 1.25 21.01 1.25 17.1V12.9C1.25 8.99 2.99 7.25 6.9 7.25H11.1C15.01 7.25 16.75 8.99 16.75 12.9V17.1C16.75 21.01 15.01 22.75 11.1 22.75ZM6.9 8.75C3.8 8.75 2.75 9.8 2.75 12.9V17.1C2.75 20.2 3.8 21.25 6.9 21.25H11.1C14.2 21.25 15.25 20.2 15.25 17.1V12.9C15.25 9.8 14.2 8.75 11.1 8.75H6.9Z" fill="#010409"/>
   <path d="M17.1 16.75H16C15.59 16.75 15.25 16.41 15.25 16V12.9C15.25 9.8 14.2 8.75 11.1 8.75H8C7.59 8.75 7.25 8.41 7.25 8V6.9C7.25 2.99 8.99 1.25 12.9 1.25H17.1C21.01 1.25 22.75 2.99 22.75 6.9V11.1C22.75 15.01 21.01 16.75 17.1 16.75ZM16.75 15.25H17.1C20.2 15.25 21.25 14.2 21.25 11.1V6.9C21.25 3.8 20.2 2.75 17.1 2.75H12.9C9.8 2.75 8.75 3.8 8.75 6.9V7.25H11.1C15.01 7.25 16.75 8.99 16.75 12.9V15.25Z" fill="#010409"/>
   </svg>
@@ -204,15 +204,17 @@ export default function AiChat() {
                 ) : (
                   /* AI Message */
                   <div className="max-w-lg">
-                    <div className="bg-[#F2E9FD] rounded-2xl px-5 py-4">
+                    <div className="bg-[#F2E9FD] rounded-2xl px-5 py-5">
                       <p className="text-gray-900 text-sm whitespace-pre-line">{msg.content}</p>
-                      <button className="flex items-center gap-2 mt-4 text-gray-500 text-xs hover:text-gray-700">
-                        <span>Show More</span>
-                        <ChevronDownIcon />
-                      </button>
+                      <div className="flex justify-center mt-4">
+                        <button className="flex items-center gap-2 text-gray-500 text-sm font-medium leading-[24px] tracking-normal hover:text-gray-700">
+                          <span>Show More</span>
+                          <ChevronDownIcon />
+                        </button>
+                      </div>
                     </div>
                     <div className="flex items-center gap-3 mt-2">
-                      <span className="text-xs text-gray-400">{msg.timestamp}</span>
+                      <span className="text-xs text-gray-500">{msg.timestamp}</span>
                       <button className="hover:opacity-70 ml-auto"><CopyIcon /></button>
                     </div>
                   </div>
@@ -243,7 +245,7 @@ export default function AiChat() {
                     handleSend();
                   }
                 }}
-                className="w-full bg-transparent outline-none resize-none text-gray-700 placeholder:text-black min-h-[60px]"
+                className="w-full bg-transparent outline-none resize-none text-gray-700 placeholder:text-black min-h-[60px] text-[15px] font-semibold leading-[24px] tracking-[-0.01em]"
                 rows={3}
               />
             </div>

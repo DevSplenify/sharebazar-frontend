@@ -22,14 +22,16 @@ export default function Home() {
             {/* Header Section */}
             <PageHeader title="Bazaar Screener" className="py-6">
                 {/* Title and Create New Button */}
-                <div className="flex items-center justify-between mb-4 -mt-8">
-                    {activeTab === "screener" && (
+                <div className="flex items-center justify-between mb-4 -mt-8 min-h-[40px]">
+                    {activeTab === "screener" ? (
                         <button
                             onClick={() => setIsCreateModalOpen(true)}
                             className="bg-primary text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-primary/90 transition-colors cursor-pointer ml-auto"
                         >
                             Create New
                         </button>
+                    ) : (
+                        <div className="ml-auto"></div>
                     )}
                 </div>
 
