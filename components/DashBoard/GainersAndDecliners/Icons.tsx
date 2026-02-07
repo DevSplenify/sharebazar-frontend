@@ -68,7 +68,7 @@ export const BazaarAIIcon = () => (
 export const StockIcon = ({ symbol }: { symbol: string }) => {
     if (symbol === "CNERGY") {
         return (
-            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: "#8025EC" }}>
+            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: "#069B7E" }}>
                 C
             </div>
         );
@@ -82,7 +82,7 @@ export const StockIcon = ({ symbol }: { symbol: string }) => {
         );
     } else if (symbol === "HASCOL") {
         return (
-            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: "#8025EC" }}>
+            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: "#069B7E" }}>
                 H
             </div>
         );
@@ -94,7 +94,7 @@ export const StockIcon = ({ symbol }: { symbol: string }) => {
         );
     } else if (symbol === "PAEL") {
         return (
-            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: "#8025EC" }}>
+            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: "#069B7E" }}>
                 P
             </div>
         );

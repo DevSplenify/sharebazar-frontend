@@ -54,7 +54,7 @@ export default function PerformanceChart() {
       datasets: [
         {
           data: [65, 72, 65, 68, 80, 88, 62, 95],
-          borderColor: '#8025EC', // Primary purple color
+          borderColor: '#069B7E', // Primary color
           backgroundColor: createGradient(),
           borderWidth: 2,
           fill: true,
@@ -83,7 +83,7 @@ export default function PerformanceChart() {
             mode: 'index',
             intersect: false,
             backgroundColor: '#fff',
-            titleColor: '#8025EC',
+            titleColor: '#069B7E',
             bodyColor: '#000000',
             borderColor: '#e5e7eb',
             borderWidth: 1,
@@ -112,7 +112,7 @@ export default function PerformanceChart() {
               color: (context: any) => {
                 // Highlight x-axis label when hovering
                 if (hoveredIndex !== null && context.index === hoveredIndex) {
-                  return '#8025EC';
+                  return '#069B7E';
                 }
                 return '#6B7280';
               },

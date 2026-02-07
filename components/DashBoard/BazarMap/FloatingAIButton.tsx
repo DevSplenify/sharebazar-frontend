@@ -15,7 +15,7 @@ export default function FloatingAIButton() {
       >
         {/* Sphere Icon */}
         <div className="shrink-0">
-          <SphereIcon width={24} height={24} />
+          <SphereIcon width={35} height={35} />
         </div>
         
         {/* Text */}

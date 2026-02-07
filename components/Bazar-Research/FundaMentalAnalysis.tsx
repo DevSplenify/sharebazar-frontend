@@ -73,7 +73,7 @@ export default function FundaMentalAnalysis() {
                     <div className="border border-gray-200 rounded-xl p-4 min-h-[280px] bg-white">
                         <div className="flex items-center">
                             <span className="text-sm text-[#010409] font-semibold">Market Setiment</span>
-                            <span className="ml-1 w-0.5 h-5 bg-purple-600 animate-pulse"></span>
+                            <span className="ml-1 w-0.5 h-5 bg-primary animate-pulse"></span>
                         </div>
                         <textarea
                             value={marketSentiment}

@@ -15,7 +15,7 @@ const FeatureBadge = ({ label, color }: { label: string; color: string }) => {
         "bg-[#ffe8ea] text-[#f23645]": { bg: "#ffe8ea", text: "#f23645" },
         "bg-[#e6fffa] text-[#04a085]": { bg: "#e6fffa", text: "#04a085" },
         "bg-[#f1f3f4] text-[#1f2937]": { bg: "#f1f3f4", text: "#1f2937" },
-        "bg-[#f3e8ff] text-[#8025ec]": { bg: "#f3e8ff", text: "#8025ec" },
+        "bg-[#e6f7f4] text-primary": { bg: "#e6f7f4", text: "#069B7E" },
     };
     
     const colors = colorMap[color] || { bg: "#f1f3f4", text: "#1f2937" };

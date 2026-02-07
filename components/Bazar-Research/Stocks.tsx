@@ -74,7 +74,7 @@ export default function Stocks() {
                         <button
                             onClick={() => setActiveTab("overview")}
                             className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === "overview"
-                                    ? "bg-[#9333EA] text-white"
+                                    ? "bg-[#069B7E] text-white"
                                     : "bg-white border border-gray-200 text-gray-900 hover:bg-gray-50"
                                 }`}
                         >
@@ -83,7 +83,7 @@ export default function Stocks() {
                         <button
                             onClick={() => setActiveTab("financials")}
                             className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === "financials"
-                                    ? "bg-[#9333EA] text-white"
+                                    ? "bg-[#069B7E] text-white"
                                     : "bg-white border border-gray-200 text-gray-900 hover:bg-gray-50"
                                 }`}
                         >
@@ -92,7 +92,7 @@ export default function Stocks() {
                         <button
                             onClick={() => setActiveTab("news")}
                             className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === "news"
-                                    ? "bg-[#9333EA] text-white"
+                                    ? "bg-[#069B7E] text-white"
                                     : "bg-white border border-gray-200 text-gray-900 hover:bg-gray-50"
                                 }`}
                         >

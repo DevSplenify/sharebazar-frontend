@@ -30,7 +30,7 @@ export default function AnnouncementTimelineCard({
             }`}
         >
             {/* Left Side - Date Block */}
-            <div className="px-4 py-3 flex flex-col items-center justify-center min-w-[80px] m-2 rounded-lg bg-purple-50">
+            <div className="px-4 py-3 flex flex-col items-center justify-center min-w-[80px] m-2 rounded-lg bg-teal-50">
                 <span className="text-sm font-bold text-[#010409]">
                     {date}
                 </span>

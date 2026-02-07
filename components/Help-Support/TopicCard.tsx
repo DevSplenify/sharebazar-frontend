@@ -24,7 +24,7 @@ export default function TopicCard({ id, title, date, isSelected, onClick }: Topi
       onClick={onClick}
       className={`w-full text-left p-4 rounded-lg transition-all ${
         isSelected
-          ? "bg-[#F2E9FD] border border-primary"
+          ? "bg-[#e6f5f2] border border-primary"
           : "bg-[#f8f9fa] border border-[#dadce0] hover:border-gray-300"
       }`}
     >

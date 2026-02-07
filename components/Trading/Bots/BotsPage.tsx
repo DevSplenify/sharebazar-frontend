@@ -55,7 +55,7 @@ export default function BotsPage() {
           <h1 className="text-lg sm:text-xl font-bold text-gray-900 truncate">Bots</h1>
           <button
             onClick={() => setIsAddNewBotModalOpen(true)}
-            className={`bg-[#8025EC] text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-[#6b1fc4] transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+            className={`bg-primary text-white px-6 py-3 rounded-full text-xs font-medium hover:bg-primary/90 transition-all cursor-pointer shrink-0 whitespace-nowrap ${
               activeTab === "deployed" 
                 ? "opacity-100 visible pointer-events-auto" 
                 : "opacity-0 invisible pointer-events-none"
@@ -74,7 +74,7 @@ export default function BotsPage() {
             onClick={() => setActiveTab("bot-lab")}
             className={`text-sm font-medium transition-colors pb-2 border-b-2 ${
               activeTab === "bot-lab"
-                ? "text-[#8025EC] border-[#8025EC]"
+                ? "text-primary border-primary"
                 : "text-gray-500 border-transparent hover:text-gray-700"
             }`}
           >
@@ -84,7 +84,7 @@ export default function BotsPage() {
             onClick={() => setActiveTab("deployed")}
             className={`text-sm font-medium transition-colors pb-2 border-b-2 ${
               activeTab === "deployed"
-                ? "text-[#8025EC] border-[#8025EC]"
+                ? "text-primary border-primary"
                 : "text-gray-500 border-transparent hover:text-gray-700"
             }`}
           >

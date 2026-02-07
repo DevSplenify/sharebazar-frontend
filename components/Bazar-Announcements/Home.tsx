@@ -47,16 +47,16 @@ export default function Home() {
                 {/* Two Column Layout */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 min-h-0 relative" >
                     {/* Left Panel - Timeline (1/3 width) */}
-                    <div className="lg:col-span-1 bg-[#F5F5F5] border border-gray-200 rounded-lg p-4 flex flex-col h-full overflow-hidden ">
+                    <div className="lg:col-span-1 relative bg-[#F5F5F5] border border-gray-200 rounded-lg p-4 flex flex-col h-full overflow-hidden ">
                         {/* Timeline Overview Card */}
                         <TimelineOverviewCard />
 
                         {/* Timeline Section */}
                         <TimelineSection onChevronStateChange={setChevronState} />
 
-                        {/* Chevron Button - Floating at bottom center, overlaying both components */}
+                        {/* Chevron Button - Floating at bottom center of left panel */}
                         {chevronState?.showChevron && (
-                            <div className="absolute bottom-0 left-56 transform -translate-x-1/2 translate-y-1/2 pointer-events-auto z-50">
+                            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-auto z-50">
                                 <button
                                     onClick={chevronState.handleClick}
                                     className="flex items-center justify-center"

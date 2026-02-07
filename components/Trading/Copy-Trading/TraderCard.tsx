@@ -85,7 +85,7 @@ export default function TraderCard({ trader, isSelected, onClick }: TraderCardPr
     <div
       onClick={onClick}
       className={`bg-white border rounded-lg p-4 cursor-pointer transition-colors w-full ${
-        isSelected ? "border-primary border bg-[#F2E9FD]" : "border-gray-200 hover:border-gray-300"
+        isSelected ? "border-primary border bg-[#e6f5f2]" : "border-gray-200 hover:border-gray-300"
       }`}
     >
       {/* Top Row: Avatar, Title/Rank, Buttons */}

@@ -59,7 +59,7 @@ export default function StocksNames({ selectedStockId = "CNERGY", onSelectStock 
                 <button
                     onClick={() => setActiveTab("stocks")}
                     className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${activeTab === "stocks"
-                            ? "bg-[#9333EA] text-white"
+                            ? "bg-[#069B7E] text-white"
                             : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                         }`}
                 >
@@ -68,7 +68,7 @@ export default function StocksNames({ selectedStockId = "CNERGY", onSelectStock 
                 <button
                     onClick={() => setActiveTab("watchlist")}
                     className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${activeTab === "watchlist"
-                            ? "bg-[#9333EA] text-white"
+                            ? "bg-[#069B7E] text-white"
                             : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-200"
                         }`}
                 >
@@ -100,7 +100,7 @@ export default function StocksNames({ selectedStockId = "CNERGY", onSelectStock 
                             key={stock.id}
                             onClick={() => onSelectStock?.(stock.id)}
                             className={`px-4 py-4 flex items-center rounded-2xl cursor-pointer transition-all ${isSelected
-                                    ? "bg-[#FAF5FF] border-2 border-[#9333EA]"
+                                    ? "bg-[#e6f5f2] border-2 border-[#069B7E]"
                                     : "bg-gray-50 border-2 border-transparent hover:bg-gray-100"
                                 }`}
                         >

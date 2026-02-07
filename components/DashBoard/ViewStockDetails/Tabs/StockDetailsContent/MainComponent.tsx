@@ -75,7 +75,7 @@ function StockDetailsContent() {
           {/* View On Super Charts Button */}
           <button 
             onClick={() => router.push('/dashboard/view-super-chart')}
-            className="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-purple-700 transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-2 cursor-pointer"
           >
             <span>View On Super Charts</span>
             <RightArrowIcon />

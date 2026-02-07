@@ -99,7 +99,7 @@ export default function AnnouncementCard({
             </div>
 
             {/* Purple Box Content */}
-            <div className="bg-[#8025EC] rounded-lg p-4 flex flex-col gap-3">
+            <div className="bg-primary rounded-lg p-4 flex flex-col gap-3">
                 {/* Tag */}
                 <div className="flex items-start justify-between">
                     <span className="px-2.5 py-2 bg-white backdrop-blur-sm rounded-full text-xs font-medium text-primary">

@@ -41,7 +41,7 @@ export default function StockTickerMarquee({
   const duplicatedStocks = [...stocks, ...stocks, ...stocks, ...stocks];
 
   return (
-    <div className="w-full overflow-hidden bg-[#f2e9fd] rounded-sm">
+    <div className="w-full overflow-hidden bg-[#e6f7f4] rounded-sm">
       <div
         className={`flex whitespace-nowrap py-2.5 px-4 will-change-transform ${pauseOnHover ? "hover:[animation-play-state:paused]" : ""}`}
         style={{

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { LogoIcon } from "@components/Svgs/Sign-In/Logo";
+import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import {
   FacebookIcon,
   GoogleIcon,

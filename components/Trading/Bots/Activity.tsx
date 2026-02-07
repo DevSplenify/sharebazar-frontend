@@ -67,7 +67,7 @@ export default function Activity() {
             onClick={() => setActiveBotTab(bot)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               activeBotTab === bot
-                ? "bg-[#8025EC] text-white"
+                ? "bg-primary text-white"
                 : "bg-[#F8F9FA] border border-gray-300 text-gray-900 hover:bg-gray-50"
             }`}
           >

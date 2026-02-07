@@ -51,9 +51,9 @@ export default function StockNameList({ selectedStockId = "CNERGY", onSelectStoc
       WTL: "bg-yellow-400 text-white",
       HASCOL: "bg-black text-white",
       PRL: "bg-blue-600 text-white",
-      PAEL: "bg-purple-600 text-white",
+      PAEL: "bg-primary text-white",
       ABCD: "bg-blue-500 text-white",
-      EFGH: "bg-purple-500 text-white",
+      EFGH: "bg-primary text-white",
     };
     return colors[stockId] || "bg-gray-500 text-white";
   };
@@ -89,7 +89,7 @@ export default function StockNameList({ selectedStockId = "CNERGY", onSelectStoc
             <div
               key={stock.id}
               onClick={() => onSelectStock?.(stock.id)}
-              className={`px-4 ${isLast ? 'pt-3 pb-3' : 'py-3'} flex items-center rounded-2xl gap-3 cursor-pointer  ${isSelected ? "bg-[#F2E9FD]" : "hover:bg-gray-50"
+              className={`px-4 ${isLast ? 'pt-3 pb-3' : 'py-3'} flex items-center rounded-2xl gap-3 cursor-pointer  ${isSelected ? "bg-[#e6f5f2]" : "hover:bg-gray-50"
                 }`}
             >
               {/* Stock Icon */}
@@ -104,7 +104,7 @@ export default function StockNameList({ selectedStockId = "CNERGY", onSelectStoc
               </div>
 
               {/* Stock Name */}
-              <span className={`flex-1 text-sm font-medium ${isSelected ? "text-purple-600" : "text-gray-900"}`}>
+              <span className={`flex-1 text-sm font-medium ${isSelected ? "text-primary" : "text-gray-900"}`}>
                 {stock.name}
               </span>
 

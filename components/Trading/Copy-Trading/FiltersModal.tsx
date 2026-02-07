@@ -111,7 +111,7 @@ const RangeSlider = ({
         onMouseDown={handleMouseDown("min")}
       >
         <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10.3859" y="0.707042" width="13.5056" height="13.5056" transform="rotate(45.7775 10.3859 0.707042)" fill="white" stroke="#8025EC" />
+          <rect x="10.3859" y="0.707042" width="13.5056" height="13.5056" transform="rotate(45.7775 10.3859 0.707042)" fill="white" stroke="#069B7E" />
         </svg>
 
       </div>
@@ -122,7 +122,7 @@ const RangeSlider = ({
         onMouseDown={handleMouseDown("max")}
       >
         <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10.3859" y="0.707042" width="13.5056" height="13.5056" transform="rotate(45.7775 10.3859 0.707042)" fill="white" stroke="#8025EC" />
+          <rect x="10.3859" y="0.707042" width="13.5056" height="13.5056" transform="rotate(45.7775 10.3859 0.707042)" fill="white" stroke="#069B7E" />
         </svg>
 
       </div>
@@ -206,7 +206,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                   key={option}
                   onClick={() => setTimeRange(option)}
                   className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-base transition-colors cursor-pointer ${timeRange === option
-                    ? "bg-[#f2e9fd] border-primary text-black"
+                    ? "bg-[#e6f7f4] border-primary text-black"
                     : "bg-gray-50 border-gray-300 text-black hover:bg-gray-100"
                     }`}
                 >
@@ -227,7 +227,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                   key={tag}
                   onClick={() => toggleTag(tag)}
                   className={`px-4 py-2.5 rounded-lg border-2 text-sm font-base transition-colors cursor-pointer ${selectedTags.includes(tag)
-                    ? "bg-[#f2e9fd] border-primary text-black"
+                    ? "bg-[#e6f7f4] border-primary text-black"
                     : "bg-gray-50 border-gray-300 text-black hover:bg-gray-100"
                     }`}
                 >
@@ -283,7 +283,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                   key={option}
                   onClick={() => setRoi30d(option)}
                   className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-base transition-colors cursor-pointer ${roi30d === option
-                    ? "bg-[#f2e9fd] border-primary text-black"
+                    ? "bg-[#e6f7f4] border-primary text-black"
                     : "bg-gray-50 border-gray-300 text-black hover:bg-gray-100"
                     }`}
                 >
@@ -304,7 +304,7 @@ export default function FiltersModal({ isOpen, onClose }: FiltersModalProps) {
                   key={option}
                   onClick={() => setMdd30d(option)}
                   className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-base transition-colors cursor-pointer ${mdd30d === option
-                    ? "bg-[#f2e9fd] border-primary text-black"
+                    ? "bg-[#e6f7f4] border-primary text-black"
                     : "bg-gray-50 border-gray-300 text-black hover:bg-gray-100"
                     }`}
                 >

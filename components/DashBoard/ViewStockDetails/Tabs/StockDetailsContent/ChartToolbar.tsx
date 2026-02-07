@@ -157,7 +157,7 @@ export default function ChartToolbar({
                     {/* Symbol Button - Pill with border */}
                     <button
                         onClick={() => setIsStockModalOpen(true)}
-                        className="px-4 py-2 bg-[#f2e9fd]  border border-primary rounded-md text-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2 cursor-pointer"
+                        className="px-4 py-2 bg-[#e6f7f4]  border border-primary rounded-md text-sm font-medium hover:bg-gray-50 transition-colors flex items-center gap-2 cursor-pointer"
                     >
                         <CNERGYIcon />
                         <span className="text-gray-900">{symbol}</span>
@@ -181,7 +181,7 @@ export default function ChartToolbar({
                         <UndoIcon />
                     </button>
 
-                    <button className="px-4 py-1 bg-primary text-white rounded-full text-sm font-medium hover:bg-purple-700 transition-colors cursor-pointer whitespace-nowrap min-h-[28px]">
+                    <button className="px-4 py-1 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary/90 transition-colors cursor-pointer whitespace-nowrap min-h-[28px]">
                         Publish
                     </button>
                 </div>
@@ -237,7 +237,7 @@ export default function ChartToolbar({
                     </button>
 
                     {/* Publish Button */}
-                    <button className="px-4 py-1 bg-primary text-white rounded-full text-sm font-medium hover:bg-purple-700 transition-colors cursor-pointer whitespace-nowrap min-h-[28px]">
+                    <button className="px-4 py-1 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary/90 transition-colors cursor-pointer whitespace-nowrap min-h-[28px]">
                         Publish
                     </button>
                 </div>

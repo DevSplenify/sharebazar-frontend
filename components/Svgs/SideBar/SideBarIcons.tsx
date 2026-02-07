@@ -5,7 +5,7 @@ type IconColor = "default" | "active" | "primary";
 const getColor = (color: IconColor) => {
   switch (color) {
     case "active": return "#FFFFFF";
-    case "primary": return "#8025EC";
+    case "primary": return "#069B7E";
     default: return "#010409";
   }
 };

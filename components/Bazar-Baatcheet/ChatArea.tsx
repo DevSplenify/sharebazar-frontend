@@ -34,7 +34,7 @@ const SmileyIcon = () => (
 // Document Icon for attachments
 const DocumentIcon = () => (
     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="32" height="32" rx="16" fill="#F2E9FD"/>
+        <rect width="32" height="32" rx="16" fill="#e6f5f2"/>
         <path fillRule="evenodd" clipRule="evenodd" d="M16 9.25V9.25C19.7283 9.25 22.75 12.2717 22.75 16V16C22.75 19.7283 19.7283 22.75 16 22.75V22.75C12.2717 22.75 9.25 19.7283 9.25 16V16C9.25 12.2717 12.2717 9.25 16 9.25Z" stroke="#010409" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M16 16.375V12.625" stroke="#010409" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M15.9993 19C15.8958 19 15.8118 19.084 15.8125 19.1875C15.8125 19.291 15.8965 19.375 16 19.375C16.1035 19.375 16.1875 19.291 16.1875 19.1875C16.1875 19.084 16.1035 19 15.9993 19" stroke="#010409" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"/>
@@ -249,7 +249,7 @@ export default function ChatArea({ selectedChat }: ChatAreaProps) {
                                     ) : (
                                         /* AI Message */
                                         <div className="max-w-lg">
-                                            <div className="bg-[#F2E9FD] rounded-2xl px-5 py-4">
+                                            <div className="bg-[#e6f5f2] rounded-2xl px-5 py-4">
                                                 <p className="text-gray-900 text-sm whitespace-pre-line">{msg.content}</p>
                                                 <button className="flex items-center gap-2 mt-4 text-gray-500 text-xs hover:text-gray-700">
                                                     <span>Show More</span>

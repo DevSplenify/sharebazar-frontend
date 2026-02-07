@@ -19,8 +19,8 @@ const ToggleSwitch = ({ isOn, onToggle }: { isOn: boolean; onToggle: () => void 
     <button
       type="button"
       onClick={onToggle}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#8025EC] focus:ring-offset-2 ${
-        isOn ? "bg-[#8025EC]" : "bg-gray-300"
+      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+        isOn ? "bg-primary" : "bg-gray-300"
       }`}
     >
       <span
@@ -120,7 +120,7 @@ export default function AccountSecurity() {
               </label>
               <p className="text-sm text-[#80868B]">
                 If you need to change your email address, please contact{" "}
-                <button className="text-[#8025EC] hover:underline">Customer Service</button>.
+                <button className="text-primary hover:underline">Customer Service</button>.
               </p>
             </div>
 
@@ -146,7 +146,7 @@ export default function AccountSecurity() {
 
             {/* Right Column - Button */}
             <div className="flex-1 flex items-center justify-end">
-              <button className="bg-[#8025EC] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#6b1fc4] transition-colors">
+              <button className="bg-primary text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors">
                 Set Address
               </button>
             </div>
@@ -187,7 +187,7 @@ export default function AccountSecurity() {
               </label>
               <p className="text-xs text-gray-500">
                 If you need to change your email address, please contact{" "}
-                <button className="text-[#8025EC] hover:underline">Customer Service</button>.
+                <button className="text-primary hover:underline">Customer Service</button>.
               </p>
             </div>
             <div className="ml-4">
@@ -204,7 +204,7 @@ export default function AccountSecurity() {
       <div className="flex justify-end mt-8">
         <button
           onClick={handleSave}
-          className="bg-[#8025EC] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#6b1fc4] transition-colors"
+          className="bg-primary text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
         >
           Save Changes
         </button>

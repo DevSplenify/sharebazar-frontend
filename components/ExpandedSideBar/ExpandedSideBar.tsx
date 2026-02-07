@@ -126,12 +126,12 @@ const ShareBazaarLogo = () => (
     <path d="M156.843 28.7223V12.0035H160.992V13.8648C161.161 13.2601 161.53 12.7271 162.041 12.349C162.538 11.9848 163.169 11.8027 163.933 11.8027V15.136C163.532 15.1417 163.132 15.1771 162.736 15.2419C162.321 15.3005 161.913 15.3975 161.516 15.5314C161.167 15.6539 160.992 15.7897 160.992 15.939V28.7223H156.843Z" fill="black" />
     <defs>
       <linearGradient id="paint0_linear_1050_72011" x1="28.1807" y1="11.1616" x2="28.343" y2="11.1616" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#8025EB" />
-        <stop offset="1" stopColor="#AC21ED" />
+        <stop stopColor="#069B7E" />
+        <stop offset="1" stopColor="#069B7E" />
       </linearGradient>
       <linearGradient id="paint1_linear_1050_72011" x1="32.6279" y1="11.9562" x2="32.7561" y2="11.9562" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#8025EB" />
-        <stop offset="1" stopColor="#AC21ED" />
+        <stop stopColor="#069B7E" />
+        <stop offset="1" stopColor="#069B7E" />
       </linearGradient>
       <clipPath id="clip0_1050_72011">
         <rect width="44" height="31" fill="white" transform="translate(0 3.5)" />

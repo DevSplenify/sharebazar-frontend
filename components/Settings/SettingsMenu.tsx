@@ -37,7 +37,7 @@ export default function SettingsMenu({ activeTab, onTabChange }: SettingsMenuPro
         <button
           onClick={() => onTabChange("personal-info")}
           className={`w-full flex items-center gap-3 px-4 py-4 text-left transition-colors rounded-lg ${activeTab === "personal-info"
-              ? "bg-[#8025EC] text-white"
+              ? "bg-primary text-white"
               : "bg-white text-gray-700 border border-[#DADCE0] hover:bg-gray-100"
             }`}
         >
@@ -49,7 +49,7 @@ export default function SettingsMenu({ activeTab, onTabChange }: SettingsMenuPro
         <button
           onClick={() => onTabChange("account-security")}
           className={`w-full flex items-center gap-3 px-4 py-4 text-left transition-colors rounded-lg ${activeTab === "account-security"
-              ? "bg-[#8025EC] text-white"
+              ? "bg-primary text-white"
               : "bg-white text-gray-700 border border-[#DADCE0] hover:bg-gray-100"
             }`}
         >

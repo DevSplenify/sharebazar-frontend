@@ -7,7 +7,7 @@ import Image from "next/image";
 const PlayIcon = () => (
   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="20" cy="20" r="20" fill="white" stroke="#E8EAED" />
-    <path d="M26.5 19.134C27.1667 19.5189 27.1667 20.4811 26.5 20.866L16.75 26.4952C16.0833 26.8801 15.25 26.3989 15.25 25.6292L15.25 14.3708C15.25 13.6011 16.0833 13.1199 16.75 13.5048L26.5 19.134Z" fill="#8025EC" />
+    <path d="M26.5 19.134C27.1667 19.5189 27.1667 20.4811 26.5 20.866L16.75 26.4952C16.0833 26.8801 15.25 26.3989 15.25 25.6292L15.25 14.3708C15.25 13.6011 16.0833 13.1199 16.75 13.5048L26.5 19.134Z" fill="#069B7E" />
   </svg>
 );
 
@@ -38,7 +38,7 @@ export default function PodcastSection() {
               </span>
 
               <h3 className="text-xl md:text-2xl font-bold mb-3">
-                <span className="text-[#8025EC]">Bazaar Podcast</span>
+                <span className="text-[#069B7E]">Bazaar Podcast</span>
                 <br />
                 <span className="text-gray-900">Your Daily Dose of Market Wisdom</span>
               </h3>
@@ -63,7 +63,7 @@ export default function PodcastSection() {
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-semibold text-gray-900 truncate">Tech Stocks Review 8</h4>
-                  <p className="text-xs text-[#8025EC] font-medium">60 mins</p>
+                  <p className="text-xs text-[#069B7E] font-medium">60 mins</p>
                 </div>
 
                 {/* Play Button */}

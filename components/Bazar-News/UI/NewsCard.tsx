@@ -86,14 +86,14 @@ export default function NewsCard({
   const defaultArticleIcon = (
     <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="26" cy="26" r="26" fill="#F8F9FA" />
-      <path d="M22.668 34.988L23.964 30.128H19.44L20.076 27.74H24.612L25.44 24.584H20.916L21.564 22.22H26.076L27.288 17.72H29.748L28.536 22.22H31.836L33.048 17.72H35.508L34.296 22.22H38.82L38.196 24.584H33.66L32.808 27.74H37.332L36.708 30.128H32.172L30.876 34.988H28.428L29.712 30.128H26.412L25.116 34.988H22.668ZM27.06 27.74H30.348L31.2 24.584H27.9L27.06 27.74Z" fill="#8025EC" />
+      <path d="M22.668 34.988L23.964 30.128H19.44L20.076 27.74H24.612L25.44 24.584H20.916L21.564 22.22H26.076L27.288 17.72H29.748L28.536 22.22H31.836L33.048 17.72H35.508L34.296 22.22H38.82L38.196 24.584H33.66L32.808 27.74H37.332L36.708 30.128H32.172L30.876 34.988H28.428L29.712 30.128H26.412L25.116 34.988H22.668ZM27.06 27.74H30.348L31.2 24.584H27.9L27.06 27.74Z" fill="#069B7E" />
     </svg>
   );
 
   // Default topic icon (hashtag in circle)
   const defaultTopicIcon = (
-    <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center shrink-0">
-      <span className="text-purple-700 font-bold text-sm">#</span>
+    <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
+      <span className="text-teal-700 font-bold text-sm">#</span>
     </div>
   );
 

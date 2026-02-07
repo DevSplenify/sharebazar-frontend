@@ -28,9 +28,11 @@ interface BazaarAIChatModalProps {
   inline?: boolean; // For inline usage in layouts
   placeholder?: string; // Custom placeholder text
   noFooterBackground?: boolean; // Remove footer background when true
+  sphereIconWidth?: number;
+  sphereIconHeight?: number;
 }
 
-export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = false, placeholder = "Tell me about this podcast", noFooterBackground = false }: BazaarAIChatModalProps) {
+export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = false, placeholder = "Tell me about this podcast", noFooterBackground = false, sphereIconWidth = 40, sphereIconHeight = 40 }: BazaarAIChatModalProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -99,7 +101,7 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
       {/* Header */}
       <div className="flex items-center justify-between px-4 p-6 bg-[#f1f3f4] border-b border-gray-100 shrink-0">
         <div className="flex items-center gap-2">
-          <SphereIcon width={40} height={40} />
+          <SphereIcon width={sphereIconWidth} height={sphereIconHeight} />
           <span className="font-semibold text-gray-900">Bazaar AI</span>
         </div>
         <button
@@ -144,14 +146,14 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
             <div
               className={`px-5 py-4 max-w-[90%] ${msg.type === "user"
                 ? "bg-white rounded-2xl  text-gray-900"
-                : "bg-[#8025EC] text-white rounded-2xl"
+                : "bg-primary text-white rounded-2xl"
                 }`}
             >
               {msg.text && <p className={`text-sm ${msg.type === "user" ? "font-medium" : ""}`}>{msg.text}</p>}
 
               {/* Embedded Podcast Card (only for user messages that have it) */}
               {msg.podcast && (
-                <div className="flex items-center gap-3 bg-[#F3E8FF] p-3 rounded-2xl w-full mt-3">
+                <div className="flex items-center gap-3 bg-[#e6f5f2] p-3 rounded-2xl w-full mt-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/50">
                     <img src={msg.podcast.thumbnail} alt={msg.podcast.title} className="w-full h-full object-cover" />
                   </div>
@@ -192,7 +194,7 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
           />
           <button
             onClick={handleSend}
-            className={`px-5 h-8 bg-[#8025EC] text-white ${inline ? "rounded-md" : "rounded-[20px]"} flex items-center justify-center text-xs font-medium hover:bg-[#6b1fc4] transition-colors`}
+            className={`px-5 h-8 bg-primary text-white ${inline ? "rounded-md" : "rounded-[20px]"} flex items-center justify-center text-xs font-medium hover:bg-primary/90 transition-colors`}
           >
             Send
           </button>

@@ -68,7 +68,7 @@ export default function PersonalInformation() {
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full px-4 py-3 bg-[#F8F9FA] border border-[#E8EAED] rounded-lg outline-none transition-colors text-[#010409] placeholder:text-gray-400 focus:border-[#8025EC]"
+              className="w-full px-4 py-3 bg-[#F8F9FA] border border-[#E8EAED] rounded-lg outline-none transition-colors text-[#010409] placeholder:text-gray-400 focus:border-primary"
               placeholder="Enter your display name"
             />
           </div>
@@ -119,7 +119,7 @@ export default function PersonalInformation() {
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               rows={4}
-              className="w-full px-4 py-3 bg-[#F8F9FA] border border-[#E8EAED] rounded-lg outline-none transition-colors text-[#80868B] placeholder:text-[#80868B] resize-none focus:border-[#8025EC]"
+              className="w-full px-4 py-3 bg-[#F8F9FA] border border-[#E8EAED] rounded-lg outline-none transition-colors text-[#80868B] placeholder:text-[#80868B] resize-none focus:border-primary"
               placeholder="Write your bio..."
             />
           </div>
@@ -131,7 +131,7 @@ export default function PersonalInformation() {
       <div className="flex justify-end">
         <button
           onClick={handleSave}
-          className="bg-[#8025EC] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#6b1fc4] transition-colors"
+          className="bg-primary text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
         >
           Save Changes
         </button>

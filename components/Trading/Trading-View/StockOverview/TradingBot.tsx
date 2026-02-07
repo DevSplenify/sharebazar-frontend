@@ -45,7 +45,7 @@ export default function TradingBot() {
 
       {/* Action Buttons */}
       <div className="px-4 pb-4 flex gap-3 shrink-0">
-        <button className="flex-1 bg-[#8025EC] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#6b1fc4] transition-colors">
+        <button className="flex-1 bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors">
           Deploy Bot
         </button>
         <button className="flex-1 border border-[#BDC1C6] text-gray-900 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors">

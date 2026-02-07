@@ -76,7 +76,7 @@ export default function DeployBotModal({ bot, isOpen, onClose }: DeployBotModalP
               <button
                 onClick={() => setDeploymentMode("portfolio")}
                 className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-base transition-colors cursor-pointer ${deploymentMode === "portfolio"
-                    ? "bg-[#f2e9fd] border-primary text-black"
+                    ? "bg-[#e6f7f4] border-primary text-black"
                     : "bg-gray-50 border-gray-300 text-black hover:bg-gray-100"
                   }`}
               >
@@ -85,7 +85,7 @@ export default function DeployBotModal({ bot, isOpen, onClose }: DeployBotModalP
               <button
                 onClick={() => setDeploymentMode("singleStock")}
                 className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-base transition-colors cursor-pointer ${deploymentMode === "singleStock"
-                    ? "bg-[#f2e9fd] border-primary text-black"
+                    ? "bg-[#e6f7f4] border-primary text-black"
                     : "bg-gray-50 border-gray-300 text-black hover:bg-gray-100"
                   }`}
               >

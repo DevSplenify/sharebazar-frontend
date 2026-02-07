@@ -52,7 +52,7 @@ export default function CommunityCard({
                 {/* Join Button */}
                 <button
                     onClick={onJoin}
-                    className="mt-auto px-4 py-2 bg-[#f2e9fd] text-primary rounded-full text-sm font-medium hover:bg-[#e6d5fa] transition-colors cursor-pointer w-full"
+                    className="mt-auto px-4 py-2 bg-[#e6f7f4] text-primary rounded-full text-sm font-medium hover:bg-primary/10 transition-colors cursor-pointer w-full"
                 >
                     Join
                 </button>

@@ -74,7 +74,7 @@ const stocksData = [
   {
     id: "PAEL",
     name: "PAEL",
-    icon: "https://via.placeholder.com/32/8025EC/FFFFFF?text=PA",
+    icon: "https://via.placeholder.com/32/069B7E/FFFFFF?text=PA",
     value: "100,000,000",
     change: "+5.20%",
     changePercent: "+5.20%",
@@ -100,7 +100,7 @@ const stocksData = [
   {
     id: "EFGH",
     name: "EFGH",
-    icon: "https://via.placeholder.com/32/8025EC/FFFFFF?text=EF",
+    icon: "https://via.placeholder.com/32/069B7E/FFFFFF?text=EF",
     value: "60,000,000",
     change: "+1.50%",
     changePercent: "+1.50%",

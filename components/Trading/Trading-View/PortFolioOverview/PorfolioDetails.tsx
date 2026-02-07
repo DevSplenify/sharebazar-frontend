@@ -83,14 +83,14 @@ export default function PorfolioDetails({ stock }: PorfolioDetailsProps) {
     datasets: [
       {
         data: portfolioData,
-        borderColor: "#8025EC", // Purple color matching the theme
+        borderColor: "#069B7E", // Primary color matching the theme
         borderWidth: 2,
         borderDash: [], // Solid line (empty array = no dashes)
         backgroundColor: "transparent",
         tension: 0.4,
         pointRadius: 0,
         pointHoverRadius: 6,
-        pointHoverBackgroundColor: "#8025EC",
+        pointHoverBackgroundColor: "#069B7E",
         pointHoverBorderColor: "#FFFFFF",
         pointHoverBorderWidth: 2,
       },
@@ -107,7 +107,7 @@ export default function PorfolioDetails({ stock }: PorfolioDetailsProps) {
       tooltip: {
         enabled: true,
         backgroundColor: "#FFFFFF",
-        titleColor: "#8025EC",
+        titleColor: "#069B7E",
         bodyColor: "#000000",
         borderColor: "#E5E7EB",
         borderWidth: 1,
@@ -149,7 +149,7 @@ export default function PorfolioDetails({ stock }: PorfolioDetailsProps) {
           color: (context: any) => {
             // Change color to primary when hovering over this index
             if (hoveredIndex !== null && context.index === hoveredIndex) {
-              return "#8025EC";
+              return "#069B7E";
             }
             return "#6B7280";
           },
@@ -228,7 +228,7 @@ export default function PorfolioDetails({ stock }: PorfolioDetailsProps) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="36" height="36" rx="18" fill="#8025EC" />
+            <rect width="36" height="36" rx="18" fill="#069B7E" />
             <path d="M15.4759 26.3337H20.4759C24.6426 26.3337 26.3092 24.667 26.3092 20.5003V15.5003C26.3092 11.3337 24.6426 9.66699 20.4759 9.66699H15.4759C11.3092 9.66699 9.64258 11.3337 9.64258 15.5003V20.5003C9.64258 24.667 11.3092 26.3337 15.4759 26.3337Z" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M9.64258 18.5831L14.6426 18.5664C15.2676 18.5664 15.9676 19.0414 16.2009 19.6248L17.1509 22.0248C17.3676 22.5664 17.7092 22.5664 17.9259 22.0248L19.8342 17.1831C20.0176 16.7164 20.3592 16.6998 20.5926 17.1414L21.4592 18.7831C21.7176 19.2748 22.3842 19.6748 22.9342 19.6748H26.3176" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

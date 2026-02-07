@@ -79,14 +79,14 @@ export default function StockDetails({
     datasets: [
       {
         data: stockData,
-        borderColor: "#8025EC", // Purple color
+        borderColor: "#069B7E", // Purple color
         borderWidth: 2,
         borderDash: [], // Solid line
         backgroundColor: "transparent",
         tension: 0.4,
         pointRadius: 0,
         pointHoverRadius: 6,
-        pointHoverBackgroundColor: "#8025EC",
+        pointHoverBackgroundColor: "#069B7E",
         pointHoverBorderColor: "#FFFFFF",
         pointHoverBorderWidth: 2,
       },
@@ -103,7 +103,7 @@ export default function StockDetails({
       tooltip: {
         enabled: true,
         backgroundColor: "#FFFFFF",
-        titleColor: "#8025EC",
+        titleColor: "#069B7E",
         bodyColor: "#000000",
         borderColor: "#E5E7EB",
         borderWidth: 1,
@@ -144,7 +144,7 @@ export default function StockDetails({
         ticks: {
           color: (context: any) => {
             if (hoveredIndex !== null && context.index === hoveredIndex) {
-              return "#8025EC";
+              return "#069B7E";
             }
             return "#6B7280";
           },
@@ -317,7 +317,7 @@ export default function StockDetails({
             </button>
           ))}
         </div>
-        <button className="px-2 py-2 rounded-full bg-primary flex items-center justify-center hover:bg-purple-700 transition-colors shrink-0">
+        <button className="px-2 py-2 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors shrink-0">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M13.6997 7.41699C16.6997 7.67533 17.9247 9.21699 17.9247 12.592V12.7003C17.9247 16.4253 16.4331 17.917 12.7081 17.917H7.28307C3.55807 17.917 2.06641 16.4253 2.06641 12.7003V12.592C2.06641 9.24199 3.27474 7.70033 6.22474 7.42533" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M10 1.66699V12.4003" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -336,7 +336,7 @@ export default function StockDetails({
       <div className="px-3 sm:px-4 md:px-6 py-4 sm:py-4 border-t border-gray-200">
         <button 
           onClick={() => router.push(buttonNavigateTo)}
-          className="w-full bg-primary text-white px-4 py-3 rounded-full flex items-center justify-center gap-2 text-sm font-medium hover:bg-purple-700 cursor-pointer"
+          className="w-full bg-primary text-white px-4 py-3 rounded-full flex items-center justify-center gap-2 text-sm font-medium hover:bg-primary/90 cursor-pointer"
         >
           {buttonTitle}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

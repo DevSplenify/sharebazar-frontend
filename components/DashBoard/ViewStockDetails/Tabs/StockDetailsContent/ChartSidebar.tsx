@@ -144,7 +144,7 @@ export default function ChartSidebar({ activeIcon = "chart", onIconClick }: Char
                     key={id}
                     onClick={() => onIconClick?.(id)}
                     className={`pb-2 transition-colors cursor-pointer shrink-0 ${activeIcon === id
-                        ? "bg-purple-50 text-primary"
+                        ? "bg-teal-50 text-primary"
                         : "text-gray-600 hover:bg-gray-100"
                         } ${id === "plus" || id === "info" || id==="eye2" ? "border-b border-gray-200" : ""}`}
                 >

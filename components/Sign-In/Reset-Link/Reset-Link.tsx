@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogoIcon } from "@components/Svgs/Sign-In/Logo";
+import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import { ShareBazaarLogo } from "@components/Svgs/Sign-In/IconSvgs";
 
 // Back Arrow Icon

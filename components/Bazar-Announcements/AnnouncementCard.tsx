@@ -119,7 +119,7 @@ export default function AnnouncementCard({
 
                     Summarize using AI
                 </button>
-                <button className="flex items-center gap-2 px-5 py-2.5 bg-[#7C3AED] text-white border-[#BDC1C6] rounded-full text-sm font-medium hover:bg-[#6D28D9] transition-colors">
+                <button className="flex items-center gap-2 px-5 py-2.5 bg-[#069B7E] text-white border-[#BDC1C6] rounded-full text-sm font-medium hover:bg-[#6D28D9] transition-colors">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9 3V11.25M9 11.25L5.625 7.875M9 11.25L12.375 7.875" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         <path d="M3 12.75V14.25C3 14.6478 3.15804 15.0294 3.43934 15.3107C3.72064 15.592 4.10218 15.75 4.5 15.75H13.5C13.8978 15.75 14.2794 15.592 14.5607 15.3107C14.842 15.0294 15 14.6478 15 14.25V12.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
