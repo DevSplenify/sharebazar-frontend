@@ -133,13 +133,18 @@ export default function Login() {
                         <SocialButton
                             icon={<GoogleIcon />}
                             text="Continue with Google"
-                            onClick={() => {
+                            onClick={async () => {
                                 console.log("🔵 [GOOGLE] Button clicked");
                                 console.log("🔵 [GOOGLE] CallbackUrl:", callbackUrl);
-                                const url = `/api/auth/signin/google?callbackUrl=${encodeURIComponent(callbackUrl)}`;
-                                console.log("🔵 [GOOGLE] Redirecting to:", url);
-                                window.location.href = url;
-                                console.log("🔵 [GOOGLE] Redirect initiated");
+                                try {
+                                    console.log("🔵 [GOOGLE] Calling signIn function");
+                                    await signIn("google", {
+                                        callbackUrl: callbackUrl,
+                                    });
+                                    console.log("🔵 [GOOGLE] SignIn completed");
+                                } catch (error) {
+                                    console.error("🔵 [GOOGLE] SignIn error:", error);
+                                }
                             }}
                         />
                         <SocialButton icon={<AppleIcon />} text="Continue with Apple" />

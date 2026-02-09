@@ -135,7 +135,13 @@ export default function SignIn() {
 
           <div className="space-y-3 mb-6">
             <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
-            <SocialButton icon={<GoogleIcon />} text="Continue with Google" onClick={() => signIn("google", { callbackUrl: "/dashboard" })} />
+            <SocialButton
+              icon={<GoogleIcon />}
+              text="Continue with Google"
+              onClick={() => {
+                window.location.href = `/api/auth/signin/google?callbackUrl=${encodeURIComponent("/dashboard")}`;
+              }}
+            />
             <SocialButton icon={<AppleIcon />} text="Continue with Apple" />
             <SocialButton icon={<OutlookIcon />} text="Continue with Outlook" />
           </div>
