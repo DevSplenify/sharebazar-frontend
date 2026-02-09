@@ -74,11 +74,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    authorized({ auth: session, request: { nextUrl } }) {
-      const isLoggedIn = !!session?.user;
-      if (isPublicPath(nextUrl.pathname)) return true;
-      return isLoggedIn;
-    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
