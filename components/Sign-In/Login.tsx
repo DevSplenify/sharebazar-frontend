@@ -114,7 +114,25 @@ export default function Login() {
 
                     <div className="space-y-3 mb-6">
                         <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
-                        <SocialButton icon={<GoogleIcon />} text="Continue with Google" onClick={() => signIn("google", { callbackUrl })} />
+                        <SocialButton
+                            icon={<GoogleIcon />}
+                            text="Continue with Google"
+                            onClick={async () => {
+                                try {
+                                    console.log("Google sign-in clicked, callbackUrl:", callbackUrl);
+                                    await signIn("google", {
+                                        callbackUrl,
+                                        redirect: true
+                                    });
+                                } catch (error) {
+                                    console.error("Google sign-in error:", error);
+                                    toast.error({
+                                        title: "Error",
+                                        description: "Failed to initiate Google sign-in"
+                                    });
+                                }
+                            }}
+                        />
                         <SocialButton icon={<AppleIcon />} text="Continue with Apple" />
                         <SocialButton icon={<OutlookIcon />} text="Continue with Outlook" />
                     </div>
