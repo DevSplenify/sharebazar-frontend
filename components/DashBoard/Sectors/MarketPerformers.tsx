@@ -76,8 +76,8 @@ export default function MarketPerformers({ selectedPeriod, onPeriodChange }: Mar
           <div className=" rounded-lg flex items-center justify-center">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="36" height="36" rx="18" fill="#069B7E" />
-              <path d="M15.4759 26.3327H20.4759C24.6426 26.3327 26.3092 24.666 26.3092 20.4993V15.4993C26.3092 11.3327 24.6426 9.66602 20.4759 9.66602H15.4759C11.3092 9.66602 9.64258 11.3327 9.64258 15.4993V20.4993C9.64258 24.666 11.3092 26.3327 15.4759 26.3327Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M9.64258 18.5841L14.6426 18.5674C15.2676 18.5674 15.9676 19.0424 16.2009 19.6257L17.1509 22.0257C17.3676 22.5674 17.7092 22.5674 17.9259 22.0257L19.8342 17.1841C20.0176 16.7174 20.3592 16.7007 20.5926 17.1424L21.4592 18.7841C21.7176 19.2757 22.3842 19.6757 22.9342 19.6757H26.3176" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.4759 26.3327H20.4759C24.6426 26.3327 26.3092 24.666 26.3092 20.4993V15.4993C26.3092 11.3327 24.6426 9.66602 20.4759 9.66602H15.4759C11.3092 9.66602 9.64258 11.3327 9.64258 15.4993V20.4993C9.64258 24.666 11.3092 26.3327 15.4759 26.3327Z" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M9.64258 18.5841L14.6426 18.5674C15.2676 18.5674 15.9676 19.0424 16.2009 19.6257L17.1509 22.0257C17.3676 22.5674 17.7092 22.5674 17.9259 22.0257L19.8342 17.1841C20.0176 16.7174 20.3592 16.7007 20.5926 17.1424L21.4592 18.7841C21.7176 19.2757 22.3842 19.6757 22.9342 19.6757H26.3176" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
           </div>

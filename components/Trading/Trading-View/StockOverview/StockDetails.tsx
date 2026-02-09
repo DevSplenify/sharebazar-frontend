@@ -277,7 +277,7 @@ export default function StockDetails({
               }`}
           >
             <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M1 15L6.26962 8.14949C6.69654 7.5945 7.54694 7.63877 7.91391 8.2351L9.37911 10.6161C9.76959 11.2506 10.6919 11.2506 11.0824 10.6161L17 1" stroke="#010409" stroke-width="2" stroke-linecap="round" />
+              <path d="M1 15L6.26962 8.14949C6.69654 7.5945 7.54694 7.63877 7.91391 8.2351L9.37911 10.6161C9.76959 11.2506 10.6919 11.2506 11.0824 10.6161L17 1" stroke="#010409" strokeWidth="2" strokeLinecap="round" />
             </svg>
 
           </button>
@@ -289,12 +289,12 @@ export default function StockDetails({
               }`}
           >
             <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="1" y="8.22656" width="6" height="7" rx="1" stroke="#010409" stroke-width="2" />
-              <rect x="11" y="6.22656" width="6" height="6" rx="1" stroke="#010409" stroke-width="2" />
-              <path d="M4 1.22656V8.22656" stroke="#010409" stroke-width="2" stroke-linecap="round" />
-              <path d="M14 1.22656V5.22656" stroke="#010409" stroke-width="2" stroke-linecap="round" />
-              <path d="M14 12.2266V18.2266" stroke="#010409" stroke-width="2" stroke-linecap="round" />
-              <path d="M4 15.2266V18.2266" stroke="#010409" stroke-width="2" stroke-linecap="round" />
+              <rect x="1" y="8.22656" width="6" height="7" rx="1" stroke="#010409" strokeWidth="2" />
+              <rect x="11" y="6.22656" width="6" height="6" rx="1" stroke="#010409" strokeWidth="2" />
+              <path d="M4 1.22656V8.22656" stroke="#010409" strokeWidth="2" strokeLinecap="round" />
+              <path d="M14 1.22656V5.22656" stroke="#010409" strokeWidth="2" strokeLinecap="round" />
+              <path d="M14 12.2266V18.2266" stroke="#010409" strokeWidth="2" strokeLinecap="round" />
+              <path d="M4 15.2266V18.2266" stroke="#010409" strokeWidth="2" strokeLinecap="round" />
             </svg>
 
           </button>
@@ -319,9 +319,9 @@ export default function StockDetails({
         </div>
         <button className="px-2 py-2 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors shrink-0">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M13.6997 7.41699C16.6997 7.67533 17.9247 9.21699 17.9247 12.592V12.7003C17.9247 16.4253 16.4331 17.917 12.7081 17.917H7.28307C3.55807 17.917 2.06641 16.4253 2.06641 12.7003V12.592C2.06641 9.24199 3.27474 7.70033 6.22474 7.42533" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M10 1.66699V12.4003" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M12.7923 10.542L10.0007 13.3337L7.20898 10.542" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13.6997 7.41699C16.6997 7.67533 17.9247 9.21699 17.9247 12.592V12.7003C17.9247 16.4253 16.4331 17.917 12.7081 17.917H7.28307C3.55807 17.917 2.06641 16.4253 2.06641 12.7003V12.592C2.06641 9.24199 3.27474 7.70033 6.22474 7.42533" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M10 1.66699V12.4003" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M12.7923 10.542L10.0007 13.3337L7.20898 10.542" stroke="white" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
 
         </button>

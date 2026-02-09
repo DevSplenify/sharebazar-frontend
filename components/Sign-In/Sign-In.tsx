@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import {
   FacebookIcon,
@@ -13,10 +15,19 @@ import {
   EyeIcon,
   ShareBazaarLogo,
 } from "@components/Svgs/Sign-In/IconSvgs";
+import { useToast } from "@components/Toasts/components/Toast";
+
+function normalizePhone(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length >= 10) {
+    return digits.startsWith("0") ? `+92${digits.slice(1)}` : `+${digits}`;
+  }
+  return phone.trim();
+}
 
 // Social Login Button
-const SocialButton = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
-  <button className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-200 rounded-full hover:bg-gray-50 transition-colors">
+const SocialButton = ({ icon, text, onClick }: { icon: React.ReactNode; text: string; onClick?: () => void }) => (
+  <button onClick={onClick} className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-200 rounded-full hover:bg-gray-50 transition-colors">
     {icon}
     <span className="text-gray-700 font-medium">{text}</span>
   </button>
@@ -26,12 +37,83 @@ export default function SignIn() {
   const [authMethod, setAuthMethod] = useState<"email" | "phone">("email");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
     phone: "",
     password: "",
     confirmPassword: "",
   });
+  const router = useRouter();
+  const toast = useToast();
+
+  const handleSignUp = async () => {
+    const emailVal = formData.email.trim();
+    const phoneVal = normalizePhone(formData.phone);
+    if (authMethod === "email") {
+      if (!emailVal || !formData.password || !formData.confirmPassword) {
+        toast.error({ title: "Error Occurred", description: "Please fill all fields." });
+        return;
+      }
+    } else {
+      if (!phoneVal || !formData.password || !formData.confirmPassword) {
+        toast.error({ title: "Error Occurred", description: "Please fill all fields." });
+        return;
+      }
+    }
+    if (formData.password !== formData.confirmPassword) {
+      toast.error({ title: "Error Occurred", description: "Passwords do not match." });
+      return;
+    }
+    if (formData.password.length < 8) {
+      toast.error({ title: "Error Occurred", description: "Password must be at least 8 characters." });
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: authMethod === "email" ? emailVal : undefined,
+          phone: authMethod === "phone" ? phoneVal : undefined,
+          password: formData.password,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error({
+          title: "Error Occurred",
+          description: data.error || "Registration failed.",
+          action: { label: "Try Again", onClick: () => handleSignUp() },
+        });
+        return;
+      }
+      const signInResult = await signIn("credentials", {
+        email: authMethod === "email" ? emailVal : undefined,
+        phone: authMethod === "phone" ? phoneVal : undefined,
+        password: formData.password,
+        redirect: false,
+      });
+      if (signInResult?.ok) {
+        toast.success({ title: "Account created", description: "Your account has been created. Redirecting to dashboard." });
+        router.push("/dashboard");
+        router.refresh();
+        return;
+      }
+      toast.success({ title: "Account created", description: "Please sign in with your credentials." });
+      router.push("/sign-in");
+      router.refresh();
+    } catch {
+      toast.error({
+        title: "Error Occurred",
+        description: "Something went wrong. Please try again later.",
+        action: { label: "Try Again", onClick: () => handleSignUp() },
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
@@ -48,12 +130,12 @@ export default function SignIn() {
           </div>
 
           <h1 className="text-3xl font-semibold text-gray-900 text-left mb-8">
-            Welcome Back!
+            Create account
           </h1>
 
           <div className="space-y-3 mb-6">
             <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
-            <SocialButton icon={<GoogleIcon />} text="Continue with Google" />
+            <SocialButton icon={<GoogleIcon />} text="Continue with Google" onClick={() => signIn("google", { callbackUrl: "/dashboard" })} />
             <SocialButton icon={<AppleIcon />} text="Continue with Apple" />
             <SocialButton icon={<OutlookIcon />} text="Continue with Outlook" />
           </div>
@@ -176,12 +258,16 @@ export default function SignIn() {
             </div>
           )}
 
-          <button className="w-full py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors mb-6">
-            Sign Up
+          <button
+            onClick={handleSignUp}
+            disabled={loading}
+            className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors mb-6"
+          >
+            {loading ? "Creating account…" : "Sign Up"}
           </button>
 
           <p className="text-center text-gray-600">
-            Already had an account?{" "}
+            Already have an account?{" "}
             <Link href="/sign-in" className="text-primary font-semibold hover:underline">
               Login
             </Link>

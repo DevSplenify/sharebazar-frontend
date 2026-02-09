@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import { ShareBazaarLogo, EyeIcon } from "@components/Svgs/Sign-In/IconSvgs";
+import { useToast } from "@components/Toasts/components/Toast";
 
 // Back Arrow Icon
 const BackArrowIcon = () => (
@@ -30,11 +31,68 @@ export default function ResetPassword() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const toast = useToast();
 
-  const handleSaveLogin = () => {
-    // Here you would typically validate and submit the new password
-    router.push("/sign-in");
+  useEffect(() => {
+    setToken(searchParams.get("token"));
+  }, [searchParams]);
+
+  const handleSaveLogin = async () => {
+    if (!password || !confirmPassword) {
+      toast.error({ title: "Error Occurred", description: "Please enter and confirm your new password." });
+      return;
+    }
+    if (password.length < 8) {
+      toast.error({ title: "Error Occurred", description: "Password must be at least 8 characters." });
+      return;
+    }
+    if (password !== confirmPassword) {
+      toast.error({ title: "Error Occurred", description: "Passwords do not match." });
+      return;
+    }
+    if (!token) {
+      toast.error({
+        title: "Error Occurred",
+        description: "Invalid or expired reset link. Please request a new one.",
+        action: { label: "Try Again", onClick: () => router.push("/sign-in/forgot-password") },
+      });
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error({
+          title: "Error Occurred",
+          description: data.error || "Reset failed.",
+          action: { label: "Try Again", onClick: () => handleSaveLogin() },
+        });
+        return;
+      }
+      toast.success({
+        title: "Password updated",
+        description: "Your password has been reset. You can now sign in.",
+      });
+      router.push("/sign-in?reset=success");
+      router.refresh();
+    } catch {
+      toast.error({
+        title: "Error Occurred",
+        description: "Something went wrong. Please try again later.",
+        action: { label: "Try Again", onClick: () => handleSaveLogin() },
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -116,12 +174,19 @@ export default function ResetPassword() {
             </div>
           </div>
 
+          {!token && (
+            <p className="text-amber-600 text-sm mb-4">
+              No reset token found. Use the link from your email or complete the OTP step for phone.
+            </p>
+          )}
+
           {/* Save Login Button */}
-          <button 
+          <button
             onClick={handleSaveLogin}
-            className="w-full py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors"
+            disabled={loading || !token}
+            className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors"
           >
-            Save Login
+            {loading ? "Updating…" : "Save & Sign in"}
           </button>
         </div>
       </div>

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import {
     FacebookIcon,
@@ -14,27 +15,83 @@ import {
     EyeIcon,
     ShareBazaarLogo,
 } from "@components/Svgs/Sign-In/IconSvgs";
+import { useToast } from "@components/Toasts/components/Toast";
 
 // Social Login Button
-const SocialButton = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
-    <button className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-200 rounded-full hover:bg-gray-50 transition-colors">
+const SocialButton = ({ icon, text, onClick }: { icon: React.ReactNode; text: string; onClick?: () => void }) => (
+    <button onClick={onClick} className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-200 rounded-full hover:bg-gray-50 transition-colors">
         {icon}
         <span className="text-gray-700 font-medium">{text}</span>
     </button>
 );
 
+function normalizePhone(phone: string): string {
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length >= 10) {
+        return digits.startsWith("0") ? `+92${digits.slice(1)}` : `+${digits}`;
+    }
+    return phone.trim();
+}
+
 export default function Login() {
     const [authMethod, setAuthMethod] = useState<"email" | "phone">("email");
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
         email: "",
         phone: "",
         password: "",
     });
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+    const toast = useToast();
 
-    const handleLogin = () => {
-        router.push("/ai-chat");
+    const handleLogin = async () => {
+        const emailVal = formData.email.trim();
+        const phoneVal = normalizePhone(formData.phone);
+        if (authMethod === "email") {
+            if (!emailVal || !formData.password) {
+                toast.error({ title: "Error Occurred", description: "Please enter email and password." });
+                return;
+            }
+        } else {
+            if (!phoneVal || !formData.password) {
+                toast.error({ title: "Error Occurred", description: "Please enter phone number and password." });
+                return;
+            }
+        }
+        setLoading(true);
+        try {
+            const result = await signIn("credentials", {
+                email: authMethod === "email" ? emailVal : undefined,
+                phone: authMethod === "phone" ? phoneVal : undefined,
+                password: formData.password,
+                redirect: false,
+            });
+            if (result?.error) {
+                toast.error({
+                    title: "Error Occurred",
+                    description: "Invalid email/phone or password.",
+                    action: { label: "Try Again", onClick: () => handleLogin() },
+                });
+                return;
+            }
+            if (result?.ok) {
+                toast.success({ title: "Signed in", description: "Redirecting you to the dashboard." });
+                router.push(callbackUrl);
+                router.refresh();
+                return;
+            }
+        } catch {
+            toast.error({
+                title: "Error Occurred",
+                description: "Something went wrong. Please try again later.",
+                action: { label: "Try Again", onClick: () => handleLogin() },
+            });
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -57,7 +114,7 @@ export default function Login() {
 
                     <div className="space-y-3 mb-6">
                         <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
-                        <SocialButton icon={<GoogleIcon />} text="Continue with Google" />
+                        <SocialButton icon={<GoogleIcon />} text="Continue with Google" onClick={() => signIn("google", { callbackUrl })} />
                         <SocialButton icon={<AppleIcon />} text="Continue with Apple" />
                         <SocialButton icon={<OutlookIcon />} text="Continue with Outlook" />
                     </div>
@@ -202,9 +259,10 @@ export default function Login() {
                     {/* Login Button */}
                     <button 
                         onClick={handleLogin}
-                        className="w-full py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors mb-6"
+                        disabled={loading}
+                        className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors mb-6"
                     >
-                        Login
+                        {loading ? "Signing in…" : "Login"}
                     </button>
 
                     {/* Sign Up Link */}

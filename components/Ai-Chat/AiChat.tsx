@@ -40,9 +40,9 @@ const ActionCard = ({ icon, title, description }: ActionCardProps) => (
 const DocumentIcon = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="32" height="32" rx="16" fill="#91D2CC" fill-opacity="0.26"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M16 9.25V9.25C19.7283 9.25 22.75 12.2717 22.75 16V16C22.75 19.7283 19.7283 22.75 16 22.75V22.75C12.2717 22.75 9.25 19.7283 9.25 16V16C9.25 12.2717 12.2717 9.25 16 9.25Z" stroke="#010409" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 16.375V12.625" stroke="#010409" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M15.9993 19C15.8958 19 15.8118 19.084 15.8125 19.1875C15.8125 19.291 15.8965 19.375 16 19.375C16.1035 19.375 16.1875 19.291 16.1875 19.1875C16.1875 19.084 16.1035 19 15.9993 19" stroke="#010409" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fillRule="evenodd" clipRule="evenodd" d="M16 9.25V9.25C19.7283 9.25 22.75 12.2717 22.75 16V16C22.75 19.7283 19.7283 22.75 16 22.75V22.75C12.2717 22.75 9.25 19.7283 9.25 16V16C9.25 12.2717 12.2717 9.25 16 9.25Z" stroke="#010409" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"/>
+  <path d="M16 16.375V12.625" stroke="#010409" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"/>
+  <path d="M15.9993 19C15.8958 19 15.8118 19.084 15.8125 19.1875C15.8125 19.291 15.8965 19.375 16 19.375C16.1035 19.375 16.1875 19.291 16.1875 19.1875C16.1875 19.084 16.1035 19 15.9993 19" stroke="#010409" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
   
   
@@ -78,7 +78,7 @@ const CopyIcon = () => (
 // Chevron Down Icon
 const ChevronDownIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M6.66602 8.3335L9.99935 11.6668L13.3327 8.3335" stroke="#010409" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.66602 8.3335L9.99935 11.6668L13.3327 8.3335" stroke="#010409" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
   
 );

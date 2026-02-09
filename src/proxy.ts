@@ -1,0 +1,40 @@
+/**
+ * Next.js 16 Proxy – edge-level auth guard.
+ *
+ * Every request (except static assets & NextAuth API) is checked for a valid
+ * JWT. Unauthenticated users are redirected to /sign-in; authenticated users
+ * trying to reach public auth pages are bounced to /dashboard.
+ */
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { getToken } from "next-auth/jwt";
+import { isPublicPath } from "@/auth";
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const token = await getToken({ req: request, secret: process.env.AUTH_SECRET });
+  const isAuthenticated = !!token;
+
+  // Authenticated users shouldn't see sign-in pages
+  if (isPublicPath(pathname)) {
+    if (isAuthenticated) {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+    return NextResponse.next();
+  }
+
+  // Unauthenticated users can only see public pages
+  if (!isAuthenticated) {
+    const signInUrl = new URL("/sign-in", request.url);
+    signInUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(signInUrl);
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: [
+    "/((?!api/auth|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+  ],
+};

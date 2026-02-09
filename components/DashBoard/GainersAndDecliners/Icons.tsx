@@ -30,12 +30,12 @@ export const SearchIcon = () => (
 export const UpArrowIcon = () => (
     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="36" height="36" rx="18" fill="#2FB551" />
-        <path d="M13.7324 23.1254V21.4004" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M18 23.1258V19.6758" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M22.2676 23.1247V17.9414" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M22.2658 12.875L21.8824 13.325C19.7574 15.8083 16.9074 17.5667 13.7324 18.3583" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M19.8242 12.875H22.2659V15.3083" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M15.4993 26.3327H20.4993C24.666 26.3327 26.3327 24.666 26.3327 20.4993V15.4993C26.3327 11.3327 24.666 9.66602 20.4993 9.66602H15.4993C11.3327 9.66602 9.66602 11.3327 9.66602 15.4993V20.4993C9.66602 24.666 11.3327 26.3327 15.4993 26.3327Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M13.7324 23.1254V21.4004" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M18 23.1258V19.6758" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22.2676 23.1247V17.9414" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22.2658 12.875L21.8824 13.325C19.7574 15.8083 16.9074 17.5667 13.7324 18.3583" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M19.8242 12.875H22.2659V15.3083" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M15.4993 26.3327H20.4993C24.666 26.3327 26.3327 24.666 26.3327 20.4993V15.4993C26.3327 11.3327 24.666 9.66602 20.4993 9.66602H15.4993C11.3327 9.66602 9.66602 11.3327 9.66602 15.4993V20.4993C9.66602 24.666 11.3327 26.3327 15.4993 26.3327Z" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 
 );
@@ -44,12 +44,12 @@ export const UpArrowIcon = () => (
 export const DownArrowIcon = () => (
     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="36" height="36" rx="18" fill="#E8362C" />
-        <path d="M13.7324 12.8746V14.5996" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M18 12.8742V16.3242" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M22.2676 12.8753V18.0586" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M22.2658 23.125L21.8824 22.675C19.7574 20.1917 16.9074 18.4333 13.7324 17.6417" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M19.8242 23.125H22.2659V20.6917" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M15.4993 9.66732H20.4993C24.666 9.66732 26.3327 11.334 26.3327 15.5007V20.5007C26.3327 24.6673 24.666 26.334 20.4993 26.334H15.4993C11.3327 26.334 9.66602 24.6673 9.66602 20.5007V15.5007C9.66602 11.334 11.3327 9.66732 15.4993 9.66732Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M13.7324 12.8746V14.5996" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M18 12.8742V16.3242" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22.2676 12.8753V18.0586" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22.2658 23.125L21.8824 22.675C19.7574 20.1917 16.9074 18.4333 13.7324 17.6417" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M19.8242 23.125H22.2659V20.6917" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M15.4993 9.66732H20.4993C24.666 9.66732 26.3327 11.334 26.3327 15.5007V20.5007C26.3327 24.6673 24.666 26.334 20.4993 26.334H15.4993C11.3327 26.334 9.66602 24.6673 9.66602 20.5007V15.5007C9.66602 11.334 11.3327 9.66732 15.4993 9.66732Z" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 
 );

@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import { ShareBazaarLogo } from "@components/Svgs/Sign-In/IconSvgs";
+import { useToast } from "@components/Toasts/components/Toast";
 
 // Back Arrow Icon
 const BackArrowIcon = () => (
@@ -15,7 +17,20 @@ const BackArrowIcon = () => (
 );
 
 export default function ResetLink() {
-  const router = useRouter();
+  const searchParams = useSearchParams();
+  const channel = searchParams.get("channel") || "email";
+  const toast = useToast();
+  const didShow = useRef(false);
+
+  useEffect(() => {
+    if (channel === "email" && !didShow.current) {
+      didShow.current = true;
+      toast.info({
+        title: "Attention",
+        description: "Check your email for the reset link. Don't forget to check your spam folder.",
+      });
+    }
+  }, [channel, toast]);
 
   return (
     <div className="h-full flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
@@ -48,16 +63,17 @@ export default function ResetLink() {
 
           {/* Description */}
           <p className="text-gray-500 font-normal leading-[140%] tracking-normal mb-8">
-            A reset password link has been sent to your email (abc@gmail.com). Please check your inbox
+            {channel === "email"
+              ? "A reset password link has been sent to your email. Please check your inbox (and spam folder)."
+              : "If an account exists with that number, you will receive an OTP. Enter it on the previous screen."}
           </p>
 
-          {/* Check Inbox Button */}
-          <button 
-            onClick={() => router.push("/sign-in/reset-password")}
-            className="w-full py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors"
+          <Link
+            href="/sign-in"
+            className="block w-full py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors text-center"
           >
-            Check Inbox
-          </button>
+            Back to Sign in
+          </Link>
         </div>
       </div>
     </div>

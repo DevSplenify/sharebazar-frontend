@@ -10,12 +10,12 @@ import AddToWatchlistModal from "./AddToWatchlistModal";
 const LiveMarketIcon = () => (
     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="36" height="36" rx="18" fill="#FF3B30" />
-        <path d="M13.7324 23.1254V21.4004" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M18 23.1258V19.6758" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M22.2676 23.1247V17.9414" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M22.2658 12.875L21.8824 13.325C19.7574 15.8083 16.9074 17.5667 13.7324 18.3583" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M19.8242 12.875H22.2659V15.3083" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M15.4993 26.3327H20.4993C24.666 26.3327 26.3327 24.666 26.3327 20.4993V15.4993C26.3327 11.3327 24.666 9.66602 20.4993 9.66602H15.4993C11.3327 9.66602 9.66602 11.3327 9.66602 15.4993V20.4993C9.66602 24.666 11.3327 26.3327 15.4993 26.3327Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M13.7324 23.1254V21.4004" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M18 23.1258V19.6758" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22.2676 23.1247V17.9414" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22.2658 12.875L21.8824 13.325C19.7574 15.8083 16.9074 17.5667 13.7324 18.3583" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M19.8242 12.875H22.2659V15.3083" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M15.4993 26.3327H20.4993C24.666 26.3327 26.3327 24.666 26.3327 20.4993V15.4993C26.3327 11.3327 24.666 9.66602 20.4993 9.66602H15.4993C11.3327 9.66602 9.66602 11.3327 9.66602 15.4993V20.4993C9.66602 24.666 11.3327 26.3327 15.4993 26.3327Z" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 
 );
@@ -33,7 +33,7 @@ const SearchIcon = () => (
 // Chevron Down Icon
 const ChevronDownIcon = () => (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898" stroke="#010409" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898" stroke="#010409" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 
 );

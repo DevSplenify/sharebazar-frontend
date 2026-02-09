@@ -1,5 +1,7 @@
-import SignIn from "@components/Sign-In/Sign-In";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 
-export default function SignInPage() {
-  return <SignIn />;
+export default async function RootPage() {
+  const session = await auth();
+  redirect(session?.user ? "/dashboard" : "/sign-in");
 }

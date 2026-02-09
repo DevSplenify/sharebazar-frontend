@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
 
 interface ProfileDropdownProps {
     isOpen: boolean;
@@ -89,8 +90,7 @@ export default function ProfileDropdown({ isOpen, onClose }: ProfileDropdownProp
                         <button
                             onClick={() => {
                                 if (item.id === "logout") {
-                                    console.log("Logout clicked");
-                                    // Handle logout logic here
+                                    signOut({ callbackUrl: "/sign-in" });
                                 } else if (item.href) {
                                     router.push(item.href);
                                 }
