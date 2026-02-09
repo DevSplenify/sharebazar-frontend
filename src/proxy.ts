@@ -14,7 +14,11 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   console.log("🛡️ [PROXY] Request to:", pathname);
 
-  const token = await getToken({ req: request, secret: process.env.AUTH_SECRET });
+  const token = await getToken({
+    req: request,
+    secret: process.env.AUTH_SECRET,
+    secureCookie: request.nextUrl.protocol === "https:",
+  });
   const isAuthenticated = !!token;
   console.log("🛡️ [PROXY] Token found:", isAuthenticated);
   if (token) {
