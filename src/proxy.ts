@@ -12,24 +12,35 @@ import { isPublicPath } from "@/auth";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  console.log("🛡️ [PROXY] Request to:", pathname);
+
   const token = await getToken({ req: request, secret: process.env.AUTH_SECRET });
   const isAuthenticated = !!token;
+  console.log("🛡️ [PROXY] Token found:", isAuthenticated);
+  if (token) {
+    console.log("🛡️ [PROXY] Token data:", { id: token.id, email: token.email });
+  }
 
   // Authenticated users shouldn't see sign-in pages
   if (isPublicPath(pathname)) {
+    console.log("🛡️ [PROXY] Public path detected");
     if (isAuthenticated) {
+      console.log("🛡️ [PROXY] Authenticated user on public path, redirecting to dashboard");
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
+    console.log("🛡️ [PROXY] Allowing access to public path");
     return NextResponse.next();
   }
 
   // Unauthenticated users can only see public pages
   if (!isAuthenticated) {
+    console.log("🛡️ [PROXY] Unauthenticated user on protected path, redirecting to sign-in");
     const signInUrl = new URL("/sign-in", request.url);
     signInUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(signInUrl);
   }
 
+  console.log("🛡️ [PROXY] Authenticated user, allowing access");
   return NextResponse.next();
 }
 

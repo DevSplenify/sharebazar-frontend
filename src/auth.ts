@@ -28,17 +28,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
-  cookies: {
-    sessionToken: {
-      name: `__Secure-next-auth.session-token`,
-      options: {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        secure: true,
-      },
-    },
-  },
   pages: {
     signIn: "/sign-in",
   },
@@ -85,20 +74,28 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, account, trigger }) {
+      console.log("🔑 [JWT] Callback triggered", { trigger, hasUser: !!user, hasAccount: !!account });
       if (user) {
+        console.log("🔑 [JWT] User object received:", { id: user.id, email: user.email, name: user.name });
         token.id = user.id;
         token.email = user.email ?? undefined;
         token.name = user.name ?? undefined;
         token.picture = user.image ?? undefined;
+        console.log("🔑 [JWT] Token updated with user data");
       }
+      console.log("🔑 [JWT] Returning token:", { id: token.id, email: token.email });
       return token;
     },
     async session({ session, token }) {
+      console.log("👤 [SESSION] Callback triggered");
+      console.log("👤 [SESSION] Token data:", { id: token.id, email: token.email });
       if (session.user) {
         session.user.id = token.id as string;
         session.user.email = (token.email ?? undefined) as string;
+        console.log("👤 [SESSION] Session updated:", { id: session.user.id, email: session.user.email });
       }
+      console.log("👤 [SESSION] Returning session");
       return session;
     },
   },

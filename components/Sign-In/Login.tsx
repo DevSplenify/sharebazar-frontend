@@ -48,28 +48,39 @@ export default function Login() {
     const toast = useToast();
 
     const handleLogin = async () => {
+        console.log("🔐 [LOGIN] Starting credentials login");
         const emailVal = formData.email.trim();
         const phoneVal = normalizePhone(formData.phone);
+        console.log("🔐 [LOGIN] Auth method:", authMethod);
+        console.log("🔐 [LOGIN] Email:", emailVal || "N/A");
+        console.log("🔐 [LOGIN] Phone:", phoneVal || "N/A");
+
         if (authMethod === "email") {
             if (!emailVal || !formData.password) {
+                console.log("❌ [LOGIN] Validation failed: missing email or password");
                 toast.error({ title: "Error Occurred", description: "Please enter email and password." });
                 return;
             }
         } else {
             if (!phoneVal || !formData.password) {
+                console.log("❌ [LOGIN] Validation failed: missing phone or password");
                 toast.error({ title: "Error Occurred", description: "Please enter phone number and password." });
                 return;
             }
         }
         setLoading(true);
         try {
+            console.log("🔐 [LOGIN] Calling signIn with credentials...");
             const result = await signIn("credentials", {
                 email: authMethod === "email" ? emailVal : undefined,
                 phone: authMethod === "phone" ? phoneVal : undefined,
                 password: formData.password,
                 redirect: false,
             });
+            console.log("🔐 [LOGIN] SignIn result:", result);
+
             if (result?.error) {
+                console.log("❌ [LOGIN] SignIn error:", result.error);
                 toast.error({
                     title: "Error Occurred",
                     description: "Invalid email/phone or password.",
@@ -78,12 +89,16 @@ export default function Login() {
                 return;
             }
             if (result?.ok) {
+                console.log("✅ [LOGIN] SignIn successful!");
+                console.log("🔐 [LOGIN] Redirecting to:", callbackUrl);
                 toast.success({ title: "Signed in", description: "Redirecting you to the dashboard." });
                 router.push(callbackUrl);
                 router.refresh();
                 return;
             }
-        } catch {
+            console.log("⚠️ [LOGIN] SignIn returned unexpected result:", result);
+        } catch (error) {
+            console.error("❌ [LOGIN] Exception during signIn:", error);
             toast.error({
                 title: "Error Occurred",
                 description: "Something went wrong. Please try again later.",
@@ -91,6 +106,7 @@ export default function Login() {
             });
         } finally {
             setLoading(false);
+            console.log("🔐 [LOGIN] Login attempt completed");
         }
     };
 
@@ -117,20 +133,13 @@ export default function Login() {
                         <SocialButton
                             icon={<GoogleIcon />}
                             text="Continue with Google"
-                            onClick={async () => {
-                                try {
-                                    console.log("Google sign-in clicked, callbackUrl:", callbackUrl);
-                                    await signIn("google", {
-                                        callbackUrl,
-                                        redirect: true
-                                    });
-                                } catch (error) {
-                                    console.error("Google sign-in error:", error);
-                                    toast.error({
-                                        title: "Error",
-                                        description: "Failed to initiate Google sign-in"
-                                    });
-                                }
+                            onClick={() => {
+                                console.log("🔵 [GOOGLE] Button clicked");
+                                console.log("🔵 [GOOGLE] CallbackUrl:", callbackUrl);
+                                const url = `/api/auth/signin/google?callbackUrl=${encodeURIComponent(callbackUrl)}`;
+                                console.log("🔵 [GOOGLE] Redirecting to:", url);
+                                window.location.href = url;
+                                console.log("🔵 [GOOGLE] Redirect initiated");
                             }}
                         />
                         <SocialButton icon={<AppleIcon />} text="Continue with Apple" />
