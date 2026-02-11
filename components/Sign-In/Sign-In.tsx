@@ -162,8 +162,21 @@ export default function SignIn() {
             <SocialButton
               icon={<GoogleIcon />}
               text="Continue with Google"
-              onClick={() => {
-                window.location.href = `/api/auth/signin/google?callbackUrl=${encodeURIComponent("/dashboard")}`;
+              onClick={async () => {
+                console.log("🔵 [GOOGLE SIGNUP] Button clicked");
+                try {
+                  console.log("🔵 [GOOGLE SIGNUP] Calling signIn function");
+                  await signIn("google", {
+                    callbackUrl: "/dashboard",
+                  });
+                  console.log("🔵 [GOOGLE SIGNUP] SignIn completed");
+                } catch (error) {
+                  console.error("🔵 [GOOGLE SIGNUP] SignIn error:", error);
+                  toast.error({
+                    title: "Error Occurred",
+                    description: "Failed to sign in with Google. Please try again.",
+                  });
+                }
               }}
             />
             <SocialButton icon={<AppleIcon />} text="Continue with Apple" />
