@@ -26,10 +26,16 @@ export async function POST(request: Request) {
       if (!user) {
         console.log("[forgot-password] No user found for email:", emailVal);
         return NextResponse.json(
-          { message: "If an account exists with this email, you will receive a reset link." }
+          { error: "No account found with this email address." },
+          { status: 404 }
         );
       }
       console.log("[forgot-password] User found:", user.id, "- sending email to:", user.email);
+
+      // Delete any existing email reset tokens for this user
+      await prisma.passwordResetToken.deleteMany({
+        where: { userId: user.id, type: "email" },
+      });
 
       const token = generateToken();
       await prisma.passwordResetToken.create({
@@ -63,7 +69,8 @@ export async function POST(request: Request) {
       const user = await prisma.user.findUnique({ where: { phone: phoneVal } });
       if (!user) {
         return NextResponse.json(
-          { message: "If an account exists with this number, you will receive an OTP." }
+          { error: "No account found with this phone number." },
+          { status: 404 }
         );
       }
 

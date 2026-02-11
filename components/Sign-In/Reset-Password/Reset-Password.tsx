@@ -82,8 +82,12 @@ export default function ResetPassword() {
         title: "Password updated",
         description: "Your password has been reset. You can now sign in.",
       });
-      router.push("/sign-in?reset=success");
-      router.refresh();
+      // Clear reset link toast flag
+      sessionStorage.removeItem("reset-link-toast-shown");
+      setTimeout(() => {
+        router.push("/sign-in?reset=success");
+        router.refresh();
+      }, 800);
     } catch {
       toast.error({
         title: "Error Occurred",

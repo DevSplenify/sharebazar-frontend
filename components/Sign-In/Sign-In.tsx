@@ -107,20 +107,26 @@ export default function SignIn() {
           title: "Account Created!",
           description: "Please check your email to verify your account before logging in.",
         });
-        router.push("/sign-in");
-        router.refresh();
+        setTimeout(() => {
+          router.push("/sign-in");
+          router.refresh();
+        }, 800);
       } else if (data.verificationType === "phone") {
         toast.success({
           title: "Account Created!",
           description: "Please verify your phone number to continue.",
         });
-        router.push(`/sign-in/verify-otp?phone=${encodeURIComponent(data.phone)}&purpose=login`);
-        router.refresh();
+        setTimeout(() => {
+          router.push(`/sign-in/verify-otp?phone=${encodeURIComponent(data.phone)}&purpose=login`);
+          router.refresh();
+        }, 800);
       } else {
         // Fallback (shouldn't happen with new flow)
         toast.success({ title: "Account created", description: "Please sign in with your credentials." });
-        router.push("/sign-in");
-        router.refresh();
+        setTimeout(() => {
+          router.push("/sign-in");
+          router.refresh();
+        }, 800);
       }
     } catch {
       toast.error({

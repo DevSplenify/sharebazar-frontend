@@ -130,15 +130,20 @@ function VerifyOTPContent() {
           title: "OTP Verified!",
           description: "You can now reset your password."
         });
-        router.push(`/sign-in/reset-password?token=${encodeURIComponent(data.token)}`);
+        setTimeout(() => {
+          router.push(`/sign-in/reset-password?token=${encodeURIComponent(data.token)}`);
+          router.refresh();
+        }, 800);
       } else {
         toast.success({
           title: "Phone Verified!",
           description: "Your phone number has been verified successfully."
         });
-        router.push("/dashboard");
+        setTimeout(() => {
+          router.push("/dashboard");
+          router.refresh();
+        }, 800);
       }
-      router.refresh();
     } catch (error) {
       console.error("Verify OTP error:", error);
       toast.error({ title: "Error", description: "Something went wrong. Please try again." });

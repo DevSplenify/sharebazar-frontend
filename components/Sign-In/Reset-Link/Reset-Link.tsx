@@ -23,8 +23,12 @@ export default function ResetLink() {
   const didShow = useRef(false);
 
   useEffect(() => {
-    if (channel === "email" && !didShow.current) {
+    // Use sessionStorage to persist across navigation
+    const hasShownToast = sessionStorage.getItem("reset-link-toast-shown");
+
+    if (channel === "email" && !didShow.current && !hasShownToast) {
       didShow.current = true;
+      sessionStorage.setItem("reset-link-toast-shown", "true");
       toast.info({
         title: "Attention",
         description: "Check your email for the reset link. Don't forget to check your spam folder.",
@@ -58,7 +62,7 @@ export default function ResetLink() {
 
           {/* Title */}
           <h1 className="text-xl md:text-2xl font-semibold text-gray-900 text-left mb-2">
-            Reset Link Has Sent
+            {channel === "email" ? "Reset Link Sent" : "OTP Sent"}
           </h1>
 
           {/* Description */}
@@ -70,6 +74,7 @@ export default function ResetLink() {
 
           <Link
             href="/sign-in"
+            onClick={() => sessionStorage.removeItem("reset-link-toast-shown")}
             className="block w-full py-3 md:py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors text-center"
           >
             Back to Sign in

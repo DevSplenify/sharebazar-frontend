@@ -104,8 +104,10 @@ export default function Login() {
                 console.log("✅ [LOGIN] SignIn successful!");
                 console.log("🔐 [LOGIN] Redirecting to:", callbackUrl);
                 toast.success({ title: "Signed in", description: "Redirecting you to the dashboard." });
-                router.push(callbackUrl);
-                router.refresh();
+                setTimeout(() => {
+                    router.push(callbackUrl);
+                    router.refresh();
+                }, 800);
                 return;
             }
             console.log("⚠️ [LOGIN] SignIn returned unexpected result:", result);

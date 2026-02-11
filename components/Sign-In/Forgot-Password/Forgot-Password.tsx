@@ -79,14 +79,20 @@ export default function ForgotPassword() {
           title: "Password Reset Email Sent",
           description: "A reset link has been sent to your email. Check your inbox (and spam folder).",
         });
-        router.push("/sign-in/reset-link?channel=email");
+        // Small delay before navigation for smooth transition
+        setTimeout(() => {
+          router.push("/sign-in/reset-link?channel=email");
+        }, 800);
         return;
       }
       toast.success({
         title: "Password Reset Code Sent",
         description: "We've sent a 4-digit code to your phone number.",
       });
-      router.push(`/sign-in/verify-otp?phone=${encodeURIComponent(normalizePhone(phone))}&purpose=password_reset`);
+      // Small delay before navigation for smooth transition
+      setTimeout(() => {
+        router.push(`/sign-in/verify-otp?phone=${encodeURIComponent(normalizePhone(phone))}&purpose=password_reset`);
+      }, 800);
     } catch {
       toast.error({
         title: "Error Occurred",
