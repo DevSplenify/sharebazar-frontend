@@ -80,7 +80,7 @@ export async function POST(request: Request) {
         },
       });
 
-      const result = await sendSmsOtp(user.phone!, otp);
+      const result = await sendSmsOtp(user.phone!, otp, "password_reset");
       if (!result.success) {
         await prisma.passwordResetToken.deleteMany({
           where: { token: otp, userId: user.id },

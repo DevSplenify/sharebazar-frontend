@@ -33,36 +33,36 @@ export default function ResetLink() {
   }, [channel, toast]);
 
   return (
-    <div className="h-full flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
+    <div className="min-h-screen flex flex-col lg:flex-row lg:items-stretch bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6 max-w-[1920px] mx-auto">
       {/* Left Side - Logo SVG */}
-      <div className="hidden lg:flex lg:w-[60%] relative rounded-2xl overflow-hidden">
-        <LogoIcon className="w-full h-full object-cover" />
+      <div className="hidden lg:flex lg:w-[60%] items-center justify-center relative overflow-hidden rounded-2xl">
+        <LogoIcon className="w-full h-full object-contain max-w-[800px]" />
       </div>
 
       {/* Right Side - Reset Link Confirmation */}
-      <div className="w-full lg:w-[40%] flex items-start p-6 md:py-8 md:px-8 bg-white rounded-2xl overflow-auto">
-        <div className="w-full max-w-full">
+      <div className="w-full lg:w-[40%] flex items-start justify-center p-6 md:p-8 bg-white rounded-2xl overflow-y-auto">
+        <div className="w-full max-w-md">
           {/* Logo */}
-          <div className="flex justify-start mb-6">
+          <div className="flex justify-start mb-3 md:mb-4">
             <ShareBazaarLogo />
           </div>
 
           {/* Back Link */}
-          <Link 
-            href="/sign-in/forgot-password" 
-            className="inline-flex items-center gap-2 text-gray-900 font-medium mb-8 hover:opacity-70 transition-opacity"
+          <Link
+            href="/sign-in/forgot-password"
+            className="inline-flex items-center gap-2 text-gray-900 font-medium mb-3 md:mb-5 hover:opacity-70 transition-opacity"
           >
             <BackArrowIcon />
             <span>Back</span>
           </Link>
 
           {/* Title */}
-          <h1 className="text-2xl font-semibold text-gray-900 text-left mb-3">
+          <h1 className="text-xl md:text-2xl font-semibold text-gray-900 text-left mb-2">
             Reset Link Has Sent
           </h1>
 
           {/* Description */}
-          <p className="text-gray-500 font-normal leading-[140%] tracking-normal mb-8">
+          <p className="text-gray-500 text-sm font-normal leading-[140%] tracking-normal mb-4 md:mb-6">
             {channel === "email"
               ? "A reset password link has been sent to your email. Please check your inbox (and spam folder)."
               : "If an account exists with that number, you will receive an OTP. Enter it on the previous screen."}
@@ -70,7 +70,7 @@ export default function ResetLink() {
 
           <Link
             href="/sign-in"
-            className="block w-full py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors text-center"
+            className="block w-full py-3 md:py-4 bg-primary hover:bg-primary/90 text-white font-semibold rounded-full transition-colors text-center"
           >
             Back to Sign in
           </Link>

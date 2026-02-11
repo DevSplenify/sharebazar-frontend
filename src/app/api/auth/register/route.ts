@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { hashPassword, normalizePhone } from "@/lib/auth-utils";
+import { hashPassword, normalizePhone, generateToken, generateOtp, hashOtp } from "@/lib/auth-utils";
+import { sendEmailVerification } from "@/lib/email";
+import { sendSmsOtp } from "@/lib/sms";
+import { checkOtpRequestRateLimit } from "@/lib/rate-limit";
 
 const MIN_PASSWORD_LENGTH = 8;
+const EMAIL_VERIFICATION_EXPIRY_MS = 24 * 60 * 60 * 1000; // 24 hours
+const PHONE_OTP_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 
 export async function POST(request: Request) {
   try {
@@ -56,14 +61,104 @@ export async function POST(request: Request) {
     }
 
     const hashed = await hashPassword(password);
+
+    // Create user with unverified status
     const user = await prisma.user.create({
       data: {
         email: emailVal ?? undefined,
         phone: phoneVal ?? undefined,
         password: hashed,
         name: name ? String(name).trim() || undefined : undefined,
+        // Verification status will be null until verified
+        emailVerified: null,
+        phoneVerified: null,
       },
     });
+
+    // Handle email verification
+    if (emailVal) {
+      const token = generateToken();
+
+      // Store verification token
+      await prisma.verificationOTP.create({
+        data: {
+          identifier: emailVal,
+          otpHash: token, // For email, we store the full token
+          userId: user.id,
+          expiresAt: new Date(Date.now() + EMAIL_VERIFICATION_EXPIRY_MS),
+          type: "email_verification",
+        },
+      });
+
+      // Send verification email
+      const emailResult = await sendEmailVerification(emailVal, token);
+      if (!emailResult.success) {
+        // Clean up if email fails
+        await prisma.user.delete({ where: { id: user.id } });
+        await prisma.verificationOTP.deleteMany({
+          where: { identifier: emailVal, type: "email_verification" },
+        });
+        return NextResponse.json(
+          { error: emailResult.error || "Failed to send verification email" },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: "Account created! Please check your email to verify your account.",
+        verificationType: "email",
+        email: emailVal,
+      });
+    }
+
+    // Handle phone verification
+    if (phoneVal) {
+      // Check rate limit
+      const rateLimit = await checkOtpRequestRateLimit(phoneVal, "phone_login");
+      if (!rateLimit.allowed) {
+        await prisma.user.delete({ where: { id: user.id } });
+        return NextResponse.json(
+          { error: "Too many verification attempts. Please try again later." },
+          { status: 429 }
+        );
+      }
+
+      const otp = generateOtp(); // 4-digit cryptographically secure
+      const otpHash = await hashOtp(otp);
+
+      // Store OTP
+      await prisma.verificationOTP.create({
+        data: {
+          identifier: phoneVal,
+          otpHash,
+          userId: user.id,
+          expiresAt: new Date(Date.now() + PHONE_OTP_EXPIRY_MS),
+          type: "phone_login",
+        },
+      });
+
+      // Send OTP via SMS
+      const smsResult = await sendSmsOtp(phoneVal, otp, "verification");
+      if (!smsResult.success) {
+        // Clean up if SMS fails
+        await prisma.user.delete({ where: { id: user.id } });
+        await prisma.verificationOTP.deleteMany({
+          where: { identifier: phoneVal, type: "phone_login" },
+        });
+        return NextResponse.json(
+          { error: smsResult.error || "Failed to send verification SMS" },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: "Account created! Please verify your phone number.",
+        verificationType: "phone",
+        phone: phoneVal,
+      });
+    }
 
     return NextResponse.json({
       id: user.id,

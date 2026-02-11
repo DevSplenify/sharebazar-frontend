@@ -96,41 +96,41 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="h-full flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
+    <div className="min-h-screen flex flex-col lg:flex-row lg:items-stretch bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6 max-w-[1920px] mx-auto">
       {/* Left Side - Logo SVG */}
-      <div className="hidden lg:flex lg:w-[60%] relative rounded-2xl overflow-hidden">
-        <LogoIcon className="w-full h-full object-cover" />
+      <div className="hidden lg:flex lg:w-[60%] items-center justify-center relative overflow-hidden rounded-2xl">
+        <LogoIcon className="w-full h-full object-contain max-w-[800px]" />
       </div>
 
       {/* Right Side - Reset Password Form */}
-      <div className="w-full lg:w-[40%] flex items-start p-6 md:py-8 md:px-8 bg-white rounded-2xl overflow-auto">
-        <div className="w-full max-w-full">
+      <div className="w-full lg:w-[40%] flex items-start justify-center p-6 md:p-8 bg-white rounded-2xl overflow-y-auto">
+        <div className="w-full max-w-md">
           {/* Logo */}
-          <div className="flex justify-start mb-6">
+          <div className="flex justify-start mb-3 md:mb-4">
             <ShareBazaarLogo />
           </div>
 
           {/* Back Link */}
-          <Link 
-            href="/sign-in/reset-link" 
-            className="inline-flex items-center gap-2 text-gray-900 font-medium mb-8 hover:opacity-70 transition-opacity"
+          <Link
+            href="/sign-in/reset-link"
+            className="inline-flex items-center gap-2 text-gray-900 font-medium mb-3 md:mb-5 hover:opacity-70 transition-opacity"
           >
             <BackArrowIcon />
             <span>Back</span>
           </Link>
 
           {/* Title */}
-          <h1 className="text-2xl font-semibold text-gray-900 text-left mb-3">
+          <h1 className="text-xl md:text-2xl font-semibold text-gray-900 text-left mb-2">
             Reset your password
           </h1>
 
           {/* Description */}
-          <p className="text-gray-500 text-sm leading-relaxed mb-8">
+          <p className="text-gray-500 text-sm leading-relaxed mb-3">
             Enter new password and login to your account
           </p>
 
           {/* Password Fields */}
-          <div className="space-y-4 mb-8">
+          <div className="space-y-3 mb-3 md:mb-4">
             {/* Password Input */}
             <div className="relative">
               <div className="absolute left-4 top-1/2 -translate-y-1/2">
@@ -175,7 +175,7 @@ export default function ResetPassword() {
           </div>
 
           {!token && (
-            <p className="text-amber-600 text-sm mb-4">
+            <p className="text-amber-600 text-sm mb-2 md:mb-3">
               No reset token found. Use the link from your email or complete the OTP step for phone.
             </p>
           )}
@@ -184,7 +184,7 @@ export default function ResetPassword() {
           <button
             onClick={handleSaveLogin}
             disabled={loading || !token}
-            className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors"
+            className="w-full py-3 md:py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors"
           >
             {loading ? "Updating…" : "Save & Sign in"}
           </button>

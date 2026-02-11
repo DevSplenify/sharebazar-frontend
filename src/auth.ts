@@ -22,6 +22,7 @@ export function isPublicPath(pathname: string): boolean {
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  basePath: "/api/auth",
   trustHost: true,
   adapter: PrismaAdapter(prisma),
   session: {
@@ -55,6 +56,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           where: email ? { email } : { phone },
         });
         if (!user || !user.password) return null;
+
+        // SECURITY: Check verification status before allowing login
+        if (email && !user.emailVerified) {
+          throw new Error("Email not verified. Please check your inbox for the verification link.");
+        }
+
+        if (phone && !user.phoneVerified) {
+          throw new Error("Phone not verified. Please verify your phone number first.");
+        }
 
         const valid = await compare(password, user.password);
         if (!valid) return null;

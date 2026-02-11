@@ -25,5 +25,19 @@ export function generateToken(): string {
 }
 
 export function generateOtp(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  // Generate cryptographically secure 4-digit OTP (matching UI)
+  const array = new Uint32Array(1);
+  crypto.getRandomValues(array);
+  const otp = (array[0] % 9000) + 1000;
+  return otp.toString();
+}
+
+// Hash OTP for secure storage
+export async function hashOtp(otp: string): Promise<string> {
+  return hash(otp, 10); // Lower rounds for OTP (short-lived)
+}
+
+// Verify OTP against hash
+export async function verifyOtp(otp: string, otpHash: string): Promise<boolean> {
+  return compare(otp, otpHash);
 }

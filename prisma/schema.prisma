@@ -49,10 +49,12 @@ model User {
   image         String?
   password      String?   // hashed; for credentials auth
   phone         String?   @unique // E.164 format for SMS
+  phoneVerified DateTime? @map("phone_verified")
 
   accounts Account[]
   sessions Session[]
   passwordResetTokens PasswordResetToken[]
+  verificationOTPs VerificationOTP[]
 
   @@map("users")
 }
@@ -78,4 +80,22 @@ model PasswordResetToken {
 
   @@index([token, expiresAt])
   @@map("password_reset_tokens")
+}
+
+// Login/Signup OTP verification (phone) and email verification tokens
+model VerificationOTP {
+  id         String   @id @default(cuid())
+  identifier String   // email or phone number
+  otpHash    String   @map("otp_hash") // hashed OTP for security
+  userId     String?  @map("user_id") // optional: link to user if already exists
+  expiresAt  DateTime @map("expires_at")
+  type       String   // "phone_login" | "email_verification"
+  attempts   Int      @default(0) // rate limiting
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([identifier, expiresAt])
+  @@index([otpHash])
+  @@map("verification_otps")
 }

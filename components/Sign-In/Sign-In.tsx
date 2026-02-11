@@ -16,6 +16,7 @@ import {
   ShareBazaarLogo,
 } from "@components/Svgs/Sign-In/IconSvgs";
 import { useToast } from "@components/Toasts/components/Toast";
+import { isValidEmail, getEmailError } from "@/lib/validation";
 
 function normalizePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
@@ -38,6 +39,7 @@ export default function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     email: "",
     phone: "",
@@ -55,6 +57,15 @@ export default function SignIn() {
         toast.error({ title: "Error Occurred", description: "Please fill all fields." });
         return;
       }
+
+      // Validate email format
+      const emailValidationError = getEmailError(emailVal);
+      if (emailValidationError) {
+        setEmailError(emailValidationError);
+        toast.error({ title: "Invalid Email", description: emailValidationError });
+        return;
+      }
+      setEmailError(null);
     } else {
       if (!phoneVal || !formData.password || !formData.confirmPassword) {
         toast.error({ title: "Error Occurred", description: "Please fill all fields." });
@@ -89,21 +100,28 @@ export default function SignIn() {
         });
         return;
       }
-      const signInResult = await signIn("credentials", {
-        email: authMethod === "email" ? emailVal : undefined,
-        phone: authMethod === "phone" ? phoneVal : undefined,
-        password: formData.password,
-        redirect: false,
-      });
-      if (signInResult?.ok) {
-        toast.success({ title: "Account created", description: "Your account has been created. Redirecting to dashboard." });
-        router.push("/dashboard");
+
+      // Handle verification flow
+      if (data.verificationType === "email") {
+        toast.success({
+          title: "Account Created!",
+          description: "Please check your email to verify your account before logging in.",
+        });
+        router.push("/sign-in");
         router.refresh();
-        return;
+      } else if (data.verificationType === "phone") {
+        toast.success({
+          title: "Account Created!",
+          description: "Please verify your phone number to continue.",
+        });
+        router.push(`/sign-in/verify-otp?phone=${encodeURIComponent(data.phone)}&purpose=login`);
+        router.refresh();
+      } else {
+        // Fallback (shouldn't happen with new flow)
+        toast.success({ title: "Account created", description: "Please sign in with your credentials." });
+        router.push("/sign-in");
+        router.refresh();
       }
-      toast.success({ title: "Account created", description: "Please sign in with your credentials." });
-      router.push("/sign-in");
-      router.refresh();
     } catch {
       toast.error({
         title: "Error Occurred",
@@ -116,15 +134,15 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
+    <div className="min-h-screen flex flex-col lg:flex-row lg:items-stretch bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6 max-w-[1920px] mx-auto">
       {/* Left Side - Your Logo SVG */}
-      <div className="hidden lg:block lg:w-[60%] relative overflow-hidden rounded-2xl" style={{ aspectRatio: '785/944' }}>
-        <LogoIcon className="w-full h-full absolute inset-0" />
+      <div className="hidden lg:flex lg:w-[60%] items-center justify-center relative overflow-hidden rounded-2xl">
+        <LogoIcon className="w-full h-full object-contain max-w-[800px]" />
       </div>
 
       {/* Right Side - Sign In Form */}
-      <div className="w-full lg:w-[40%] flex items-center justify-center p-6 md:py-8 md:px-8 bg-white rounded-2xl">
-        <div className="w-full max-w-full">
+      <div className="w-full lg:w-[40%] flex items-start justify-center p-6 md:p-8 bg-white rounded-2xl overflow-y-auto">
+        <div className="w-full max-w-md">
           <div className="flex justify-start mb-6">
             <ShareBazaarLogo />
           </div>
@@ -169,13 +187,28 @@ export default function SignIn() {
 
           {authMethod === "email" ? (
           <div className="space-y-4 mb-6">
-              <input
-                type="email"
-                placeholder="Email address"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 placeholder:font-normal placeholder:text-base placeholder:leading-[140%]"
-              />
+              <div>
+                <input
+                  type="email"
+                  placeholder="Email address"
+                  value={formData.email}
+                  onChange={(e) => {
+                    setFormData({ ...formData, email: e.target.value });
+                    if (emailError) setEmailError(null);
+                  }}
+                  onBlur={(e) => {
+                    const emailVal = e.target.value.trim();
+                    if (emailVal) {
+                      const error = getEmailError(emailVal);
+                      setEmailError(error);
+                    }
+                  }}
+                  className={`w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 placeholder:font-normal placeholder:text-base placeholder:leading-[140%] ${emailError ? "ring-2 ring-red-500" : ""}`}
+                />
+                {emailError && (
+                  <p className="text-red-500 text-sm mt-1 ml-4">{emailError}</p>
+                )}
+              </div>
 
             <div className="relative">
               <input
@@ -267,12 +300,12 @@ export default function SignIn() {
           <button
             onClick={handleSignUp}
             disabled={loading}
-            className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors mb-6"
+            className="w-full py-2.5 md:py-3 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors mb-2 md:mb-3"
           >
             {loading ? "Creating account…" : "Sign Up"}
           </button>
 
-          <p className="text-center text-gray-600">
+          <p className="text-center text-gray-600 text-xs md:text-sm">
             Already have an account?{" "}
             <Link href="/sign-in" className="text-primary font-semibold hover:underline">
               Login

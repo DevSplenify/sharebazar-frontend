@@ -4,14 +4,28 @@ const accountSid = process.env.TWILIO_ACCOUNT_SID;
 const authToken = process.env.TWILIO_AUTH_TOKEN;
 const fromNumber = process.env.TWILIO_PHONE_NUMBER;
 
-export async function sendSmsOtp(phone: string, otp: string): Promise<{ success: boolean; error?: string }> {
+type OtpPurpose = "verification" | "password_reset";
+
+function getOtpMessage(otp: string, purpose: OtpPurpose): string {
+  if (purpose === "password_reset") {
+    return `Your ShareBazaar password reset code is: ${otp}. It expires in 5 minutes.`;
+  }
+  // For first-time verification or login
+  return `Your ShareBazaar verification code is: ${otp}. It expires in 5 minutes.`;
+}
+
+export async function sendSmsOtp(
+  phone: string,
+  otp: string,
+  purpose: OtpPurpose = "verification"
+): Promise<{ success: boolean; error?: string }> {
   if (!accountSid || !authToken || !fromNumber) {
     return { success: false, error: "SMS not configured" };
   }
   const client = twilio(accountSid, authToken);
   try {
     await client.messages.create({
-      body: `Your ShareBazaar password reset code is: ${otp}. It expires in 10 minutes.`,
+      body: getOtpMessage(otp, purpose),
       from: fromNumber,
       to: phone,
     });

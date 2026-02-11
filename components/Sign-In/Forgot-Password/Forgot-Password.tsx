@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { LogoIcon } from "@components/Svgs/Sign-In/LogoIcon";
 import { ShareBazaarLogo } from "@components/Svgs/Sign-In/IconSvgs";
 import { useToast } from "@components/Toasts/components/Toast";
+import { isValidEmail, getEmailError } from "@/lib/validation";
 
 function normalizePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
@@ -27,9 +28,8 @@ export default function ForgotPassword() {
   const [method, setMethod] = useState<"email" | "phone">("email");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [otp, setOtp] = useState("");
-  const [step, setStep] = useState<"request" | "otp">("request");
   const [loading, setLoading] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const router = useRouter();
   const toast = useToast();
 
@@ -39,6 +39,15 @@ export default function ForgotPassword() {
         toast.error({ title: "Error Occurred", description: "Enter your email address." });
         return;
       }
+
+      // Validate email format
+      const emailValidationError = getEmailError(email.trim());
+      if (emailValidationError) {
+        setEmailError(emailValidationError);
+        toast.error({ title: "Invalid Email", description: emailValidationError });
+        return;
+      }
+      setEmailError(null);
     } else {
       if (!normalizePhone(phone)) {
         toast.error({ title: "Error Occurred", description: "Enter your phone number." });
@@ -67,17 +76,17 @@ export default function ForgotPassword() {
       }
       if (method === "email") {
         toast.success({
-          title: "Message Sent",
+          title: "Password Reset Email Sent",
           description: "A reset link has been sent to your email. Check your inbox (and spam folder).",
         });
         router.push("/sign-in/reset-link?channel=email");
         return;
       }
-        toast.success({
-          title: "Message Sent",
-          description: "We've sent a 6-digit code to your phone. Enter it below.",
-        });
-      setStep("otp");
+      toast.success({
+        title: "Password Reset Code Sent",
+        description: "We've sent a 4-digit code to your phone number.",
+      });
+      router.push(`/sign-in/verify-otp?phone=${encodeURIComponent(normalizePhone(phone))}&purpose=password_reset`);
     } catch {
       toast.error({
         title: "Error Occurred",
@@ -89,151 +98,100 @@ export default function ForgotPassword() {
     }
   };
 
-  const handleVerifyOtp = async () => {
-    if (!otp.trim() || otp.length !== 6) {
-      toast.error({ title: "Error Occurred", description: "Enter the 6-digit code we sent." });
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await fetch("/api/auth/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: normalizePhone(phone), otp: otp.trim() }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        toast.error({
-          title: "Error Occurred",
-          description: data.error || "Invalid or expired code.",
-          action: { label: "Try Again", onClick: () => handleVerifyOtp() },
-        });
-        return;
-      }
-      if (data.token) {
-        router.push(`/sign-in/reset-password?token=${encodeURIComponent(data.token)}`);
-        return;
-      }
-    } catch {
-      toast.error({
-        title: "Error Occurred",
-        description: "Verification failed. Please try again later.",
-        action: { label: "Try Again", onClick: () => handleVerifyOtp() },
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
-    <div className="h-full flex flex-col lg:flex-row bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6">
-      <div className="hidden lg:flex lg:w-[60%] relative rounded-2xl overflow-hidden">
-        <LogoIcon className="w-full h-full object-cover" />
+    <div className="min-h-screen flex flex-col lg:flex-row lg:items-stretch bg-[#F8F9FA] p-4 md:p-6 gap-4 md:gap-6 max-w-[1920px] mx-auto">
+      <div className="hidden lg:flex lg:w-[60%] items-center justify-center relative overflow-hidden rounded-2xl">
+        <LogoIcon className="w-full h-full object-contain max-w-[800px]" />
       </div>
 
-      <div className="w-full lg:w-[40%] flex items-start p-6 md:py-8 md:px-8 bg-white rounded-2xl overflow-auto">
-        <div className="w-full max-w-full">
-          <div className="flex justify-start mb-6">
+      <div className="w-full lg:w-[40%] flex items-start justify-center p-6 md:p-8 bg-white rounded-2xl overflow-y-auto">
+        <div className="w-full max-w-md">
+          <div className="flex justify-start mb-3 md:mb-4">
             <ShareBazaarLogo />
           </div>
 
           <Link
-            href={step === "otp" ? "#" : "/sign-in"}
-            onClick={step === "otp" ? () => setStep("request") : undefined}
-            className="inline-flex items-center gap-2 text-gray-900 font-medium mb-8 hover:opacity-70 transition-opacity"
+            href="/sign-in"
+            className="inline-flex items-center gap-2 text-gray-900 font-medium mb-3 md:mb-5 hover:opacity-70 transition-opacity"
           >
             <BackArrowIcon />
             <span>Back</span>
           </Link>
 
-          <h1 className="text-2xl font-semibold text-gray-900 text-left mb-3">
+          <h1 className="text-xl md:text-2xl font-semibold text-gray-900 text-left mb-2">
             Forgot Password?
           </h1>
 
-          {step === "request" ? (
-            <>
-              <p className="text-gray-500 text-sm leading-relaxed mb-6">
-                Enter your registered email or phone to receive a reset link or code
-              </p>
+          <p className="text-gray-500 text-sm leading-relaxed mb-3 md:mb-4">
+            Enter your registered email or phone to receive a reset link or code
+          </p>
 
-              <div className="flex border-b border-gray-200 mb-6">
-                <button
-                  type="button"
-                  onClick={() => setMethod("email")}
-                  className={`flex-1 py-3 border-b-2 transition-colors font-medium ${
-                    method === "email" ? "border-primary text-gray-900" : "border-transparent text-gray-400"
-                  }`}
-                >
-                  Email
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMethod("phone")}
-                  className={`flex-1 py-3 border-b-2 transition-colors font-medium ${
-                    method === "phone" ? "border-primary text-gray-900" : "border-transparent text-gray-400"
-                  }`}
-                >
-                  Phone
-                </button>
-              </div>
+          <div className="flex border-b border-gray-200 mb-3">
+            <button
+              type="button"
+              onClick={() => setMethod("email")}
+              className={`flex-1 py-3 border-b-2 transition-colors font-medium ${
+                method === "email" ? "border-primary text-gray-900" : "border-transparent text-gray-400"
+              }`}
+            >
+              Email
+            </button>
+            <button
+              type="button"
+              onClick={() => setMethod("phone")}
+              className={`flex-1 py-3 border-b-2 transition-colors font-medium ${
+                method === "phone" ? "border-primary text-gray-900" : "border-transparent text-gray-400"
+              }`}
+            >
+              Phone
+            </button>
+          </div>
 
-              {method === "email" ? (
-                <div className="relative mb-6">
-                  <input
-                    type="email"
-                    placeholder="Enter your email address"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400"
-                  />
-                </div>
-              ) : (
-                <div className="mb-6">
-                  <input
-                    type="tel"
-                    placeholder="+92 300 5689123"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value.replace(/[^0-9+\s]/g, ""))}
-                    className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400"
-                  />
-                </div>
+          {method === "email" ? (
+            <div className="relative mb-3 md:mb-4">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailError) setEmailError(null);
+                }}
+                onBlur={(e) => {
+                  const emailVal = e.target.value.trim();
+                  if (emailVal) {
+                    const error = getEmailError(emailVal);
+                    setEmailError(error);
+                  }
+                }}
+                className={`w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 ${
+                  emailError ? "ring-2 ring-red-500" : ""
+                }`}
+              />
+              {emailError && (
+                <p className="text-red-500 text-sm mt-1 ml-4">{emailError}</p>
               )}
-
-              <button
-                onClick={handleRequestReset}
-                disabled={loading}
-                className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors"
-              >
-                {method === "email" ? (loading ? "Sending…" : "Get Link") : (loading ? "Sending…" : "Send OTP")}
-              </button>
-            </>
+            </div>
           ) : (
-            <>
-              <p className="text-gray-500 text-sm leading-relaxed mb-6">
-                Enter the 6-digit code we sent to {normalizePhone(phone)}
-              </p>
-
-              <div className="mb-6">
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  placeholder="000000"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400 text-center text-lg tracking-widest"
-                />
-              </div>
-
-              <button
-                onClick={handleVerifyOtp}
-                disabled={loading}
-                className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors"
-              >
-                {loading ? "Verifying…" : "Verify & Reset Password"}
-              </button>
-            </>
+            <div className="mb-3 md:mb-4">
+              <input
+                type="tel"
+                placeholder="+92 300 5689123"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/[^0-9+\s]/g, ""))}
+                className="w-full px-5 py-3 bg-[#F8F9FA] rounded-full outline-none transition-colors text-gray-700 placeholder:text-gray-400"
+              />
+            </div>
           )}
+
+          <button
+            onClick={handleRequestReset}
+            disabled={loading}
+            className="w-full py-3 md:py-4 bg-primary hover:bg-primary/90 disabled:opacity-70 text-white font-semibold rounded-full transition-colors"
+          >
+            {loading ? "Sending…" : method === "email" ? "Send Reset Link" : "Send Reset Code"}
+          </button>
         </div>
       </div>
     </div>
