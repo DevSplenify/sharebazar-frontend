@@ -1,7 +1,5 @@
-import { redirect } from "next/navigation";
-import { auth } from "@/auth";
+import LandingPage from "@components/Landing-Page/page";
 
-export default async function RootPage() {
-  const session = await auth();
-  redirect(session?.user ? "/dashboard" : "/sign-in");
+export default function RootPage() {
+  return <LandingPage />;
 }

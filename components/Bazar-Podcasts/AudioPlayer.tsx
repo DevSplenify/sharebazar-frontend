@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, forwardRef } from "react";
 import WaveSurfer from "wavesurfer.js";
+
+export interface AudioPlayerHandle {
+  togglePlay: () => void;
+}
 
 interface AudioPlayerProps {
   audioUrl: string;
@@ -9,7 +13,7 @@ interface AudioPlayerProps {
   onPlayPause?: (isPlaying: boolean) => void;
 }
 
-export default function AudioPlayer({ audioUrl, onTimeUpdate, onPlayPause }: AudioPlayerProps) {
+const AudioPlayer = forwardRef<AudioPlayerHandle, AudioPlayerProps>(function AudioPlayer({ audioUrl, onTimeUpdate, onPlayPause }, ref) {
   const waveformRef = useRef<HTMLDivElement>(null);
   const wavesurferRef = useRef<WaveSurfer | null>(null);
   // Track user intent to play/pause, separate from actual player state
@@ -109,6 +113,10 @@ export default function AudioPlayer({ audioUrl, onTimeUpdate, onPlayPause }: Aud
     }
   };
 
+  useImperativeHandle(ref, () => ({
+    togglePlay: togglePlayPause,
+  }));
+
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
@@ -178,5 +186,7 @@ export default function AudioPlayer({ audioUrl, onTimeUpdate, onPlayPause }: Aud
       <span className="text-xs text-gray-400 font-medium shrink-0 w-[35px] text-right">{formatTime(duration)}</span>
     </div>
   );
-}
+});
+
+export default AudioPlayer;
 

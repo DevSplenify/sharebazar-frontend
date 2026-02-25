@@ -30,9 +30,17 @@ interface BazaarAIChatModalProps {
   noFooterBackground?: boolean; // Remove footer background when true
   sphereIconWidth?: number;
   sphereIconHeight?: number;
+  hideHeader?: boolean; // Hide the header bar (for landing page hero)
+  autoTypingText?: string; // Auto-type text into input on mount for landing page effect
+  greetingTitle?: string; // Override "Hey, What's Up" in empty state
+  heroInputStyle?: boolean; // Larger input with border, Ask button label, matching Figma hero
+  sendLabel?: string; // Override "Send" button label
+  spinLogo?: boolean; // Spin the sphere icon in empty state
+  cardBg?: string; // Override card background color
+  darkMode?: boolean; // Enable dark mode styling for landing page hero
 }
 
-export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = false, placeholder = "Tell me about this podcast", noFooterBackground = false, sphereIconWidth = 40, sphereIconHeight = 40 }: BazaarAIChatModalProps) {
+export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = false, placeholder = "Tell me about this podcast", noFooterBackground = false, sphereIconWidth = 40, sphereIconHeight = 40, hideHeader = false, autoTypingText, greetingTitle, heroInputStyle = false, sendLabel = "Send", spinLogo = false, cardBg = "bg-white", darkMode = false }: BazaarAIChatModalProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -60,6 +68,29 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
     }
   }, [messages, isTyping]);
 
+  // Auto-typing effect — loops forever until user types manually
+  const [userTyped, setUserTyped] = useState(false);
+  useEffect(() => {
+    if (!autoTypingText || !isOpen || userTyped) return;
+    let i = 0;
+    let forward = true;
+    let pauseTicks = 0;
+    setInputValue("");
+    const interval = setInterval(() => {
+      if (pauseTicks > 0) { pauseTicks--; return; }
+      if (forward) {
+        i++;
+        setInputValue(autoTypingText.slice(0, i));
+        if (i >= autoTypingText.length) { forward = false; pauseTicks = 20; } // pause at end
+      } else {
+        i--;
+        setInputValue(autoTypingText.slice(0, i));
+        if (i <= 0) { forward = true; pauseTicks = 10; } // short pause before retyping
+      }
+    }, 120);
+    return () => clearInterval(interval);
+  }, [autoTypingText, isOpen, userTyped]);
+
   const handleSend = () => {
     if (!inputValue.trim()) return;
 
@@ -72,6 +103,7 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
 
     setMessages((prev) => [...prev, newUserMessage]);
     setInputValue("");
+    setUserTyped(false);
     setIsTyping(true);
 
     // Simulate AI response
@@ -92,14 +124,15 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
   if (inline && !isOpen) return null;
 
   // Container classes: inline vs fixed modal
+  const borderColor = darkMode ? "border-[#2F2F2F]" : "border-gray-200";
   const containerClasses = inline
-    ? "w-full h-full bg-white rounded-lg flex flex-col  border border-gray-200 overflow-hidden font-sans"
-    : "fixed bottom-8 right-6 z-[60] bg-white rounded-lg w-full max-w-[450px] h-[600px] flex flex-col shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-10 duration-300 font-sans";
+    ? `w-full h-full ${cardBg} rounded-lg flex flex-col border ${borderColor} overflow-hidden font-sans`
+    : `fixed bottom-8 right-6 z-[60] ${cardBg} rounded-lg w-full max-w-[450px] h-[600px] flex flex-col shadow-2xl border ${borderColor} overflow-hidden animate-in fade-in slide-in-from-bottom-10 duration-300 font-sans`;
 
   return (
     <div className={containerClasses}>
       {/* Header */}
-      <div className="flex items-center justify-between px-4 p-6 bg-[#f1f3f4] border-b border-gray-100 shrink-0">
+      {!hideHeader && <div className="flex items-center justify-between px-4 p-6 bg-[#f1f3f4] border-b border-gray-100 shrink-0">
         <div className="flex items-center gap-2">
           <SphereIcon width={sphereIconWidth} height={sphereIconHeight} />
           <span className="font-semibold text-gray-900">Bazaar AI</span>
@@ -117,26 +150,26 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
           </svg>
 
         </button>
-      </div>
+      </div>}
 
       {/* Chat Body */}
       <div
         ref={scrollRef}
-        className={`flex-1 overflow-y-auto ${
+        className={`flex-1 ${hideHeader ? "overflow-hidden" : "overflow-y-auto"} ${
           messages.length === 0 && !podcast
-            ? "bg-white p-6 flex flex-col items-center justify-center gap-4"
-            : "bg-[#f8f9fa] p-4 flex flex-col gap-6"
+            ? `${darkMode ? "bg-[#141414]" : "bg-white"} p-6 flex flex-col items-center justify-center gap-4`
+            : `${darkMode ? "bg-[#141414]" : "bg-[#f8f9fa]"} p-4 flex flex-col gap-6`
         } custom-scrollbar`}
       >
         {/* Initial greeting when no messages */}
         {messages.length === 0 && !podcast && (
           <>
-            <div className="w-24 h-24 flex items-center justify-center">
+            <div className={`w-24 h-24 flex items-center justify-center ${spinLogo ? "animate-spin [animation-duration:6s]" : ""}`}>
               <SphereIcon width={96} height={96} />
             </div>
             <div className="text-center">
-              <p className="text-base font-bold text-gray-900 mb-1">Hey, What's Up</p>
-              <p className="text-sm text-gray-600">How Can i Help you Today?</p>
+              <p className={`text-base font-bold mb-1 ${darkMode ? "text-white" : "text-gray-900"}`}>{greetingTitle ?? "Hey, What's Up"}</p>
+              <p className={`text-sm ${darkMode ? "text-[#A0A0A0]" : "text-gray-600"}`}>How Can i Help you Today?</p>
             </div>
           </>
         )}
@@ -182,21 +215,21 @@ export default function BazaarAIChatModal({ isOpen, onClose, podcast, inline = f
       </div>
 
       {/* Footer Input */}
-      <div className={`px-4 pt-2 pb-4 ${noFooterBackground ? "" : "bg-[#f8f9fa]"} shrink-0`}>
-      <div className={`bg-[#f3f4f6] rounded-md pl-4 pr-0 flex items-center gap-2 ${inline ? "pr-1 py-1" : " rounded-r-2xl"}`}>
-      <input
+      <div className={`px-4 pt-2 pb-4 ${noFooterBackground ? "" : darkMode ? "bg-[#141414]" : "bg-[#f8f9fa]"} shrink-0`}>
+        <div className={`${darkMode ? "bg-[#1E1E1E] border border-[#2F2F2F]" : "bg-[#f3f4f6]"} rounded-md pl-4 pr-0 flex items-center gap-2 ${inline ? "pr-1 py-1" : "rounded-r-2xl"}`}>
+          <input
             type="text"
             placeholder={placeholder}
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            onChange={(e) => { setUserTyped(true); setInputValue(e.target.value); }}
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
-            className="flex-1 bg-transparent border-none outline-none text-xs placeholder:text-gray-400 text-gray-900 h-8"
+            className={`flex-1 bg-transparent border-none outline-none h-8 text-[14px] font-medium leading-6 tracking-[-0.01em] ${darkMode ? "text-white placeholder:text-[#666]" : "text-gray-900 placeholder:text-gray-400"}`}
           />
           <button
             onClick={handleSend}
             className={`px-5 h-8 bg-primary text-white ${inline ? "rounded-md" : "rounded-[20px]"} flex items-center justify-center text-xs font-medium hover:bg-primary/90 transition-colors`}
           >
-            Send
+            {sendLabel}
           </button>
         </div>
       </div>

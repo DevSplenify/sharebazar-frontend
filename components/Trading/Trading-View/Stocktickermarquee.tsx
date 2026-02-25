@@ -11,6 +11,9 @@ interface StockItem {
 interface StockTickerMarqueeProps {
   speed?: number;
   pauseOnHover?: boolean;
+  bg?: string;
+  innerClassName?: string;
+  className?: string;
 }
 
 // Internal stock data
@@ -30,6 +33,9 @@ const defaultStocks: StockItem[] = [
 export default function StockTickerMarquee({
   speed = 30,
   pauseOnHover = true,
+  bg = "bg-[#e6f7f4]",
+  innerClassName = "py-2.5 px-4",
+  className = "",
 }: StockTickerMarqueeProps) {
   const stocks = defaultStocks;
   const formatChange = (change: number) => {
@@ -41,9 +47,9 @@ export default function StockTickerMarquee({
   const duplicatedStocks = [...stocks, ...stocks, ...stocks, ...stocks];
 
   return (
-    <div className="w-full overflow-hidden bg-[#e6f7f4] rounded-sm">
+    <div className={`w-full overflow-hidden rounded-sm ${bg} ${className}`}>
       <div
-        className={`flex whitespace-nowrap py-2.5 px-4 will-change-transform ${pauseOnHover ? "hover:[animation-play-state:paused]" : ""}`}
+        className={`flex whitespace-nowrap will-change-transform ${innerClassName} ${pauseOnHover ? "hover:[animation-play-state:paused]" : ""}`}
         style={{
           animation: `marquee ${speed}s linear infinite`,
         }}

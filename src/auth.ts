@@ -8,6 +8,7 @@ import { normalizePhone } from "@/lib/auth-utils";
 
 /** Only these paths are allowed without a session. All other routes require auth. */
 export const PUBLIC_PATHS = [
+  "/",
   "/sign-in",
   "/sign-in/forgot-password",
   "/sign-in/reset-link",
@@ -81,6 +82,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientId: process.env.AUTH_GOOGLE_ID!,
       clientSecret: process.env.AUTH_GOOGLE_SECRET!,
       allowDangerousEmailAccountLinking: true,
+      authorization: {
+        params: {
+          prompt: "select_account",
+        },
+      },
     }),
   ],
   callbacks: {
