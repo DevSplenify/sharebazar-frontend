@@ -38,7 +38,7 @@ export default function LandingPage() {
 
             {/* Marquee — full width */}
             <div className="relative z-10 w-screen px-4 md:px-8">
-                <StockTickerMarquee bg="bg-transparent" innerClassName="py-2.5" speed={15} />
+                <StockTickerMarquee bg="bg-transparent" innerClassName="py-2.5" speed={20} />
             </div>
 
             {/* All page content */}
