@@ -20,7 +20,7 @@ export default function ToolKit({ isDark = false }: ToolKitProps) {
     const [active, setActive] = useState("super-charts");
 
     return (
-        <section className="relative z-10 px-4 md:px-6 lg:px-10 xl:px-16 pt-8 md:pt-16 pb-20">
+        <section className="relative z-10 px-4 md:px-8 lg:px-12 pt-8 md:pt-16">
             {/* Heading */}
             <div className="text-center mb-14">
                 <h2 className={`text-[26px] md:text-4xl lg:text-[44px] font-bold leading-tight ${isDark ? "text-white" : "text-[#0F0F0F]"}`}>
@@ -34,7 +34,7 @@ export default function ToolKit({ isDark = false }: ToolKitProps) {
             </div>
 
             {/* Nav menu */}
-            <nav className="mb-8 max-w-7xl mx-auto w-full">
+            <nav className="mb-8 max-w-8xl mx-auto w-full">
                 <ul className="space-y-1">
                     {menuItems.map((item) => (
                         <li key={item.id}>
@@ -60,7 +60,7 @@ export default function ToolKit({ isDark = false }: ToolKitProps) {
             </nav>
 
             {/* Content — all sections stacked, nav scrolls to them */}
-            <div className="w-full max-w-7xl mx-auto flex flex-col gap-12">
+            <div className="w-full max-w-8xl mx-auto flex flex-col gap-12">
                 <div id="super-charts"><SuperCharts isDark={isDark} /></div>
                 <div id="super-charts-2"><CompanyResultPage isDark={isDark} /></div>
                 <div id="ai-portfolio" ><PortfolioOverviewPage isDark={isDark} /></div>

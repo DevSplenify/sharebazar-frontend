@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BgSvg, DarkBgSvg } from "./Svgs/Svg";
+import { BgSvg, DarkBgSvg, LightModeBgMobile, DarkModeMobile } from "./Svgs/Svg";
 import NavBar from "./NavBar/page";
 import StockTickerMarquee from "@components/Trading/Trading-View/Stocktickermarquee";
 import HeroSection from "./HeroSection/page";
@@ -9,20 +9,34 @@ import TradeSmarter from "./Trade-Smarter/Home";
 import MarketPodcasts from "./MarketPodcasts/Home";
 import ToolKit from "./ToolKit/Home";
 import TradeAnyWhereSection from "./TradeAnyWhere/Home";
+import Action from "./Action/Home";
+import CardSection from "./CardSection/Home";
+import ShareHolderSection from "./ShareHolder/Home";
+import TrustedByExperts from "./TrustedByExperts/Home";
+import StopGuessing from "./StopGuessing/Home";
+import Questionaire from "./Questionaire/Home";
+import ShareBazarOperates from "./ShareBazarOperates/Home";
+import BlogUpdates from "./BlogUpdates/Home";
+import Footer from "./Footer/Home";
 
 export default function LandingPage() {
     const [isDark, setIsDark] = useState(false);
     const [activeLink, setActiveLink] = useState("Home");
-    const [lang, setLang] = useState<"en" | "ur">("en");
 
     return (
-        <div className="relative min-h-screen w-full">
+        <div className="relative min-h-screen w-full overflow-hidden">
 
-            {/* Background SVG — 200% on mobile so gradient blobs are visible, full width on desktop */}
-            <div className="absolute inset-0 -z-10 overflow-hidden">
+            {/* Background SVG — mobile uses dedicated 360×15878 SVG, desktop uses full-width */}
+            <div className="absolute top-0 left-0 -z-10 pointer-events-none w-full">
                 {isDark
-                    ? <DarkBgSvg className="w-[200%] lg:w-full max-w-none h-auto block" />
-                    : <BgSvg className="w-[200%] lg:w-full max-w-none h-auto block" />
+                    ? <>
+                        <DarkBgSvg className="hidden md:block w-full h-auto" />
+                        <div className="block md:hidden w-full [&_svg]:w-full [&_svg]:h-auto"><DarkModeMobile /></div>
+                      </>
+                    : <>
+                        <BgSvg className="hidden md:block w-full h-auto" />
+                        <div className="block md:hidden w-full [&_svg]:w-full [&_svg]:h-auto"><LightModeBgMobile /></div>
+                      </>
                 }
             </div>
 
@@ -32,8 +46,6 @@ export default function LandingPage() {
                 setIsDark={setIsDark}
                 activeLink={activeLink}
                 setActiveLink={setActiveLink}
-                lang={lang}
-                setLang={setLang}
             />
 
             {/* Marquee — full width */}
@@ -57,12 +69,34 @@ export default function LandingPage() {
                 <ToolKit isDark={isDark} />
 
                 {/* Trade Anywhere Section */}
-                {/* <TradeAnyWhereSection isDark={isDark} /> */}
+                <TradeAnyWhereSection isDark={isDark} />
 
-                {/* Page Content */}
-                <main className="relative z-10">
-                    {/* Landing page sections go here */}
-                </main>
+                {/* Action / Demo Section */}
+                <Action isDark={isDark} />
+
+                  {/* Card Section */}
+                <CardSection isDark={isDark} />
+
+                {/* Trusted By Experts Section */}
+
+                {/* ShareHolder / Filter Section */}
+                <ShareHolderSection isDark={isDark} />
+                <TrustedByExperts isDark={isDark} />
+
+                {/* Stop Guessing Section */}
+                <StopGuessing isDark={isDark} />
+
+                {/* Questionaire Section */}
+                <Questionaire isDark={isDark} />
+
+                {/* ShareBazar Operates Section */}
+                <ShareBazarOperates isDark={isDark} />
+
+                {/* Blog Updates Section */}
+                <BlogUpdates isDark={isDark} />
+
+                {/* Footer */}
+                <Footer isDark={isDark} />
 
             </div>
 

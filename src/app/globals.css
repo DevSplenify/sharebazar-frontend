@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #F2F2F2;
   --foreground: #171717;
   --primary: #069B7E;
 }
@@ -11,6 +11,8 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --font-sans: var(--font-manrope);
+  --container-8xl: 92rem;
+  --breakpoint-3xl: 126rem;
   --animate-slide-in-right: slide-in-right 0.3s ease-out;
 }
 

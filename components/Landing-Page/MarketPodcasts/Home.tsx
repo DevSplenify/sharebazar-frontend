@@ -115,8 +115,8 @@ export default function MarketPodcasts({ isDark = false }: MarketPodcastsProps) 
     };
 
     return (
-        <section className="relative z-10 px-4 md:px-6 lg:px-10 xl:px-16 py-6">
-     <div className={`${isDark ? "bg-[#0F0F0F]" : "bg-white"} rounded-xl p-6 max-w-7xl mx-auto`}>
+        <section className="relative z-10 px-4 md:px-8 lg:px-12 py-6">
+     <div className={`${isDark ? "bg-[#0F0F0F]" : "bg-white"} rounded-xl p-6 max-w-8xl mx-auto`}>
             <audio
                 ref={audioRef}
                 src={selectedPodcast.audioUrl}

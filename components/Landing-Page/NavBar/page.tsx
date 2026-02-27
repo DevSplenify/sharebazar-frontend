@@ -36,11 +36,9 @@ interface NavBarProps {
     setIsDark: (val: boolean) => void;
     activeLink: string;
     setActiveLink: (val: string) => void;
-    lang: "en" | "ur";
-    setLang: (val: "en" | "ur") => void;
 }
 
-export default function NavBar({ isDark, setIsDark, activeLink, setActiveLink, lang, setLang }: NavBarProps) {
+export default function NavBar({ isDark, setIsDark, activeLink, setActiveLink }: NavBarProps) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const handleLinkClick = (link: string) => {
@@ -51,7 +49,7 @@ export default function NavBar({ isDark, setIsDark, activeLink, setActiveLink, l
     return (
         <>
             <nav className="relative bg-transparent z-50 h-[68px] transition-colors duration-300">
-            <div className="w-full h-full flex items-center justify-between px-4 md:px-6 lg:px-10 xl:px-16">
+            <div className="w-full h-full flex items-center justify-between px-4 md:px-8 lg:px-12">
 
                 {/* Left: Hamburger (mobile only) + Logo */}
                 <div className="flex items-center gap-2 min-w-0">
@@ -91,32 +89,6 @@ export default function NavBar({ isDark, setIsDark, activeLink, setActiveLink, l
 
                 {/* Right Controls */}
                 <div className="flex items-center gap-2 md:gap-3">
-
-                    {/* Language Toggle — hidden on mobile/tablet, shown on md+ */}
-                    <div className={`hidden md:flex items-center gap-2 p-1.5 rounded-xl text-sm font-medium ${
-                        isDark ? "bg-[#141414] border border-[#262626]" : "bg-[#F8F8F8] border border-[#E6E6E6]"
-                    }`}>
-                        <button
-                            onClick={() => setLang("en")}
-                            className={`cursor-pointer px-2 py-1.5 rounded-md transition-colors ${
-                                lang === "en"
-                                    ? isDark ? "bg-[#07B491] text-[#0F0F0F]" : "bg-[#07B491] text-white"
-                                    : isDark ? "text-white" : "text-[#161616]"
-                            }`}
-                        >
-                            English
-                        </button>
-                        <button
-                            onClick={() => setLang("ur")}
-                            className={`cursor-pointer px-2 py-1.5 rounded-md transition-colors ${
-                                lang === "ur"
-                                    ? isDark ? "bg-[#07B491] text-[#0F0F0F]" : "bg-[#07B491] text-white"
-                                    : isDark ? "text-white" : "text-[#161616]"
-                            }`}
-                        >
-                            Urdu
-                        </button>
-                    </div>
 
                     {/* Dark / Light Toggle — hidden on mobile/tablet, shown on md+ */}
                     <div className={`hidden md:flex items-center gap-2 p-1.5 rounded-xl ${
@@ -167,7 +139,7 @@ export default function NavBar({ isDark, setIsDark, activeLink, setActiveLink, l
                 >
                     {/* Menu Card */}
                     <div
-                        className={`absolute top-4 w-auto ml-4 rounded-2xl shadow-xl p-5 flex flex-col gap-2 ${
+                        className={`absolute top-4 w-[60%] ml-4 rounded-2xl shadow-xl p-5 flex flex-col gap-2 ${
                             isDark ? "bg-[#141414]" : "bg-white"
                         }`}
                         onClick={e => e.stopPropagation()}
@@ -205,32 +177,6 @@ export default function NavBar({ isDark, setIsDark, activeLink, setActiveLink, l
 
                         {/* Bottom Controls */}
                         <div className="flex items-center gap-3">
-                            {/* Language Toggle */}
-                            <div className={`flex items-center gap-2 p-1.5 rounded-xl text-sm font-medium ${
-                                isDark ? "bg-[#141414] border border-[#262626]" : "bg-[#F8F8F8] border border-[#E6E6E6]"
-                            }`}>
-                                <button
-                                    onClick={() => setLang("en")}
-                                    className={`cursor-pointer px-2 py-1.5 rounded-md transition-colors ${
-                                        lang === "en"
-                                            ? isDark ? "bg-[#07B491] text-[#0F0F0F]" : "bg-[#07B491] text-white"
-                                            : isDark ? "text-white" : "text-[#161616]"
-                                    }`}
-                                >
-                                    English
-                                </button>
-                                <button
-                                    onClick={() => setLang("ur")}
-                                    className={`cursor-pointer px-2 py-1.5 rounded-md transition-colors ${
-                                        lang === "ur"
-                                            ? isDark ? "bg-[#07B491] text-[#0F0F0F]" : "bg-[#07B491] text-white"
-                                            : isDark ? "text-white" : "text-[#161616]"
-                                    }`}
-                                >
-                                    Urdu
-                                </button>
-                            </div>
-
                             {/* Dark / Light Toggle */}
                             <div className={`flex items-center gap-2 p-1.5 rounded-xl ${
                                 isDark ? "bg-[#141414] border border-[#262626]" : "bg-[#F8F8F8] border border-[#E6E6E6]"
