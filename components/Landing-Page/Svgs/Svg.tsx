@@ -3922,7 +3922,7 @@ export const GlobeSvgDark = () => {
 
 export const ShareBazarOperatesDark = () => {
     return (
-        <svg width="1440" height="660" viewBox="0 0 1440 660" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
+        <svg width="100%" height="100%" viewBox="0 0 1440 660" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
             <rect width="1440" height="659.95" fill="url(#pattern0_11_45322)" />
             <defs>
                 <pattern id="pattern0_11_45322" patternContentUnits="objectBoundingBox" width="1" height="1">

@@ -12,10 +12,8 @@ export default function ShareBazarOperates({ isDark = false }: ShareBazarOperate
 
                 {/* Dark mode background SVG */}
                 {isDark && (
-                    <div className="absolute inset-0 z-0" style={{width:"100%",height:"100%"}}>
-                        <div className="w-full h-full [&_svg]:w-full [&_svg]:h-full [&_svg]:max-w-none">
-                            <ShareBazarOperatesDark />
-                        </div>
+                    <div className="absolute inset-0 z-0 w-full h-full">
+                        <ShareBazarOperatesDark />
                     </div>
                 )}
 
