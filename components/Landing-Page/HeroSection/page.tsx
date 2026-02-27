@@ -11,7 +11,6 @@ export default function HeroSection({ isDark }: HeroSectionProps) {
         <section className="relative z-10 px-4 md:px-8 lg:px-12 py-12 md:py-14 lg:py-20">
             <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-8 max-w-8xl mx-auto">
 
-                {/* Left — Text Content */}
                 <div className="w-full lg:flex-1 flex flex-col items-center lg:items-start gap-6 text-center lg:text-left">
                     <h1
                         className={`text-[38px] lg:text-[52px] font-semibold leading-tight w-full ${isDark ? "text-white" : "text-[#0F0F0F]"}`}
