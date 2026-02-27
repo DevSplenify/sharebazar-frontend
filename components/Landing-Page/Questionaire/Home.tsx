@@ -40,8 +40,8 @@ export default function Questionaire({ isDark = false }: QuestionaireProps) {
 
 
     return (
-        <section className="relative z-10 w-full py-16 md:py-12">
-            <div className={`3xl:max-w-8xl mx-auto px-4 md:px-8 lg:px-12 3xl:rounded-2xl py-10 md:py-12 ${bg}`}>
+        <section className="relative z-10 w-full">
+            <div className={`3xl:max-w-8xl mx-auto px-4 md:px-8 lg:px-12 3xl:rounded-2xl py-8 md:py-10 ${bg}`}>
 
                 {/* Heading */}
                 <div className="text-center mb-10">

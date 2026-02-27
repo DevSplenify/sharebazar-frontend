@@ -4,7 +4,7 @@ interface StopGuessingProps { isDark?: boolean; }
 
 export default function StopGuessing({ isDark = false }: StopGuessingProps) {
     return (
-        <section className="relative z-10 w-full py-10 md:py-14">
+        <section className="relative z-10 w-full py-4 md:py-14">
             <div className={`3xl:max-w-8xl mx-auto px-4 md:px-8 lg:px-12 3xl:rounded-2xl py-10 md:py-20 ${isDark ? "bg-[#0F0F0F]" : "bg-white"}`}>
                 <div className="max-w-4xl xl:max-w-5xl mx-auto text-center">
 
