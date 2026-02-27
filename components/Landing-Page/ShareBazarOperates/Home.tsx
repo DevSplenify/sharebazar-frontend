@@ -51,7 +51,7 @@ export default function ShareBazarOperates({ isDark = false }: ShareBazarOperate
                         </div>
 
                         {/* Right — Globe SVG */}
-                        <div className="shrink-0 w-[280px] md:w-[360px] lg:w-[420px] [&_svg]:w-full [&_svg]:h-auto">
+                        <div className="shrink-0 w-[280px] md:w-[360px] lg:w-[420px] [&_svg]:w-full [&_svg]:h-auto self-center md:self-auto mx-auto md:mx-0">
                             {isDark ? <GlobeSvgDark /> : <GlobSvgLight />}
                         </div>
 
