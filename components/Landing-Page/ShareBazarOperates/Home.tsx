@@ -8,17 +8,19 @@ export default function ShareBazarOperates({ isDark = false }: ShareBazarOperate
     return (
         <section className="relative z-10 w-full">
             {/* bg clips at 3xl, full-width below */}
-            <div className={`3xl:max-w-8xl mx-auto 3xl:rounded-2xl overflow-hidden ${isDark ? "bg-[#0F0F0F]" : "bg-white"}`}>
+            <div className={`3xl:max-w-8xl mx-auto 3xl:rounded-2xl overflow-hidden relative ${isDark ? "bg-[#0F0F0F]" : "bg-white"}`}>
 
                 {/* Dark mode background SVG */}
                 {isDark && (
-                    <div className="absolute inset-0 -z-10 [&_svg]:w-full [&_svg]:h-full">
-                        <ShareBazarOperatesDark />
+                    <div className="absolute inset-0 z-0" style={{width:"100%",height:"100%"}}>
+                        <div className="w-full h-full [&_svg]:w-full [&_svg]:h-full [&_svg]:max-w-none">
+                            <ShareBazarOperatesDark />
+                        </div>
                     </div>
                 )}
 
                 {/* content constrained + padded — matches Hero exactly */}
-                <div className="max-w-8xl mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-14">
+                <div className="relative z-10 max-w-8xl mx-auto px-4 md:px-8 lg:px-12 py-10 md:py-14">
                     <div className="flex flex-col md:flex-row items-start justify-between gap-10">
 
                         {/* Left — Text */}
